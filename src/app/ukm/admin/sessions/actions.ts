@@ -1018,8 +1018,8 @@ export async function rerandomizeRepresentative(
     return { success: false, error: 'Gagal memilih perwakilan.' };
   }
 
-  // 6. Save new representative to session_representatives
-  const { error: saveError } = await supabase
+  // 6. Save new representative to session_representatives via adminClient (bypasses RLS after server-side validation)
+  const { error: saveError } = await adminClient
     .from('session_representatives')
     .upsert(
       { session_id: sessionId, role, member_id: chosen.id },
