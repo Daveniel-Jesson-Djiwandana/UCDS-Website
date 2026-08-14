@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { Competition, CompetitionStatus } from '@/lib/types';
 import CompetitionCard from './CompetitionCard';
+import CompetitionCalendar from './CompetitionCalendar';
 import AdminLoginModal from './AdminLoginModal';
 import CompetitionModal from './CompetitionModal';
 import { adminSignOut } from '@/app/competition/actions';
@@ -13,7 +14,7 @@ interface CompetitionListProps {
 }
 
 const FILTER_OPTIONS: { value: CompetitionStatus | 'all'; label: string }[] = [
-  { value: 'all',      label: 'Semua'    },
+  { value: 'all',      label: 'Semua Status' },
   { value: 'upcoming', label: 'Upcoming' },
   { value: 'ongoing',  label: 'Ongoing'  },
   { value: 'closed',   label: 'Closed'   },
@@ -27,6 +28,9 @@ export default function CompetitionList({ competitions, initialAdminEmail }: Com
   const [editTarget, setEditTarget] = useState<Competition | null>(null);
   const [filter, setFilter] = useState<CompetitionStatus | 'all'>('all');
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  // Default view mode is 'calendar' as specified in Phase 6 requirements
+  const [viewMode, setViewMode] = useState<'calendar' | 'list'>('calendar');
 
   const isAdmin = !!adminEmail;
 
@@ -88,59 +92,97 @@ export default function CompetitionList({ competitions, initialAdminEmail }: Com
         </div>
       )}
 
-      {/* ─── Filter Bar ─── */}
-      <div className="flex items-center gap-2 mb-8 flex-wrap">
-        {FILTER_OPTIONS.map(opt => (
+      {/* ─── Top Control Bar: View Switcher & Status Filters ─── */}
+      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8">
+        {/* View Mode Switcher (Calendar Default) */}
+        <div className="inline-flex p-1 rounded-2xl bg-bg-surface border border-border-main self-start">
           <button
-            key={opt.value}
-            onClick={() => setFilter(opt.value)}
-            className={`px-4 py-2 rounded-full text-xs font-semibold font-heading transition-all duration-200 border ${
-              filter === opt.value
-                ? 'bg-brand-primary text-white border-brand-primary shadow-sm'
-                : 'bg-bg-surface text-fg-muted border-border-main hover:border-brand-primary/40 hover:text-brand-primary'
+            onClick={() => setViewMode('calendar')}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl font-heading font-semibold text-xs transition-all duration-200 ${
+              viewMode === 'calendar'
+                ? 'bg-white text-brand-primary shadow-sm border border-border-main/60'
+                : 'text-fg-muted hover:text-fg-primary'
             }`}
           >
-            {opt.label}
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Kalender Visual</span>
           </button>
-        ))}
-        <span className="ml-auto font-body text-xs text-fg-muted">
-          {filtered.length} event{filtered.length !== 1 ? 's' : ''}
-        </span>
+          <button
+            onClick={() => setViewMode('list')}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl font-heading font-semibold text-xs transition-all duration-200 ${
+              viewMode === 'list'
+                ? 'bg-white text-brand-primary shadow-sm border border-border-main/60'
+                : 'text-fg-muted hover:text-fg-primary'
+            }`}
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+            </svg>
+            <span>Tampilan List</span>
+          </button>
+        </div>
+
+        {/* Status Filters */}
+        <div className="flex items-center gap-2 flex-wrap">
+          {FILTER_OPTIONS.map((opt) => (
+            <button
+              key={opt.value}
+              onClick={() => setFilter(opt.value)}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold font-heading transition-all duration-200 border ${
+                filter === opt.value
+                  ? 'bg-brand-primary text-white border-brand-primary shadow-sm'
+                  : 'bg-bg-surface text-fg-muted border-border-main hover:border-brand-primary/40 hover:text-brand-primary'
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
+          <span className="font-body text-xs text-fg-muted ml-1">
+            ({filtered.length} event)
+          </span>
+        </div>
       </div>
 
-      {/* ─── Grid ─── */}
-      {filtered.length === 0 ? (
-        <div className="text-center py-20">
-          <div className="w-14 h-14 rounded-2xl bg-bg-surface border border-border-main flex items-center justify-center mx-auto mb-4">
-            <svg className="w-7 h-7 text-fg-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-1a2 2 0 00-2-2H6a2 2 0 00-2 2v1a2 2 0 002 2zM6 7H4a2 2 0 00-2 2v1a2 2 0 002 2h2M18 7h2a2 2 0 012 2v1a2 2 0 01-2 2h-2M6 7V5a2 2 0 012-2h8a2 2 0 012 2v2M6 7h12" />
-            </svg>
-          </div>
-          <p className="font-heading font-semibold text-fg-primary mb-1">Belum ada event</p>
-          <p className="font-body text-sm text-fg-muted">
-            {filter === 'all'
-              ? isAdmin ? 'Klik "Tambah Event" untuk menambahkan kompetisi pertama.' : 'Belum ada kompetisi yang terdaftar saat ini.'
-              : `Tidak ada event dengan status "${filter}".`}
-          </p>
-        </div>
+      {/* ─── Main Content View ─── */}
+      {viewMode === 'calendar' ? (
+        <CompetitionCalendar competitions={filtered} />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {filtered.map(c => (
-            <CompetitionCard
-              key={c.id}
-              competition={c}
-              isAdmin={isAdmin}
-              onEdit={openEdit}
-            />
-          ))}
-        </div>
+        /* List Mode Grid */
+        filtered.length === 0 ? (
+          <div className="text-center py-20 bg-bg-surface/40 rounded-3xl border border-dashed border-border-main">
+            <div className="w-14 h-14 rounded-2xl bg-white border border-border-main flex items-center justify-center mx-auto mb-4">
+              <svg className="w-7 h-7 text-fg-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-1a2 2 0 00-2-2H6a2 2 0 00-2 2v1a2 2 0 002 2zM6 7H4a2 2 0 00-2 2v1a2 2 0 002 2h2M18 7h2a2 2 0 012 2v1a2 2 0 01-2 2h-2M6 7V5a2 2 0 012-2h8a2 2 0 012 2v2M6 7h12" />
+              </svg>
+            </div>
+            <p className="font-heading font-semibold text-fg-primary mb-1">Belum ada event</p>
+            <p className="font-body text-sm text-fg-muted">
+              {filter === 'all'
+                ? isAdmin ? 'Klik "Tambah Event" untuk menambahkan kompetisi pertama.' : 'Belum ada kompetisi yang terdaftar saat ini.'
+                : `Tidak ada event dengan status "${filter}".`}
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            {filtered.map((c) => (
+              <CompetitionCard
+                key={c.id}
+                competition={c}
+                isAdmin={isAdmin}
+                onEdit={openEdit}
+              />
+            ))}
+          </div>
+        )
       )}
 
       {/* ─── Modals ─── */}
       <AdminLoginModal
         isOpen={showLoginModal}
         onClose={() => setShowLoginModal(false)}
-        onLoginSuccess={email => setAdminEmail(email)}
+        onLoginSuccess={(email) => setAdminEmail(email)}
       />
       <CompetitionModal
         isOpen={showCompModal}

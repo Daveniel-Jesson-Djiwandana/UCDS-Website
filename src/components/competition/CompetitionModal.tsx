@@ -26,6 +26,7 @@ const EMPTY_FORM = {
   location: '',
   description: '',
   reg_link: '',
+  reg_open_date: '',
   reg_deadline: '',
   category: 'BP Debate',
   status: 'upcoming' as CompetitionStatus,
@@ -74,6 +75,7 @@ export default function CompetitionModal({ isOpen, onClose, editData }: Competit
         location: editData.location ?? '',
         description: editData.description ?? '',
         reg_link: editData.reg_link ?? '',
+        reg_open_date: editData.reg_open_date ?? '',
         reg_deadline: editData.reg_deadline ?? '',
         category: editData.category,
         status: editData.status,
@@ -100,6 +102,7 @@ export default function CompetitionModal({ isOpen, onClose, editData }: Competit
       location: form.location || null,
       description: form.description || null,
       reg_link: form.reg_link || null,
+      reg_open_date: form.reg_open_date || null,
       reg_deadline: form.reg_deadline || null,
       category: form.category,
       status: form.status,
@@ -140,11 +143,12 @@ export default function CompetitionModal({ isOpen, onClose, editData }: Competit
             <InputField label="Subtitle" id="comp-subtitle" value={form.subtitle} onChange={field('subtitle')} placeholder="Contoh: National University Debating Championship" />
           </div>
 
-          <InputField label="Tanggal Mulai" id="comp-date-start" type="date" value={form.date_start} onChange={field('date_start')} required />
-          <InputField label="Tanggal Selesai" id="comp-date-end" type="date" value={form.date_end} onChange={field('date_end')} />
+          <InputField label="Tanggal Mulai (Hari-H)" id="comp-date-start" type="date" value={form.date_start} onChange={field('date_start')} required />
+          <InputField label="Tanggal Selesai (Hari-H)" id="comp-date-end" type="date" value={form.date_end} onChange={field('date_end')} />
           <InputField label="Lokasi" id="comp-location" value={form.location} onChange={field('location')} placeholder="Contoh: Universitas Indonesia, Jakarta" />
           <InputField label="Kategori" id="comp-category" value={form.category} onChange={field('category')} placeholder="Contoh: BP Debate" />
           <InputField label="Link Pendaftaran" id="comp-reg-link" value={form.reg_link} onChange={field('reg_link')} placeholder="https://..." />
+          <InputField label="Mulai Registrasi" id="comp-reg-open" type="date" value={form.reg_open_date} onChange={field('reg_open_date')} />
           <InputField label="Deadline Pendaftaran" id="comp-reg-deadline" type="date" value={form.reg_deadline} onChange={field('reg_deadline')} />
         </div>
 

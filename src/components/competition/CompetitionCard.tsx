@@ -79,12 +79,20 @@ export default function CompetitionCard({ competition: c, isAdmin, onEdit }: Com
               <span>{c.location}</span>
             </div>
           )}
-          {c.reg_deadline && (
+          {c.reg_open_date && (
             <div className="flex items-center gap-2 text-sm text-fg-secondary font-body">
-              <svg className="w-4 h-4 text-fg-muted flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+              <svg className="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <span>Daftar sebelum {new Date(c.reg_deadline).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+              <span>Reg. dibuka: {new Date(c.reg_open_date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+            </div>
+          )}
+          {c.reg_deadline && (
+            <div className="flex items-center gap-2 text-sm text-fg-secondary font-body">
+              <svg className="w-4 h-4 text-amber-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Deadline: {new Date(c.reg_deadline).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
             </div>
           )}
         </div>

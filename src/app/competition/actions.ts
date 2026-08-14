@@ -7,14 +7,25 @@ import type { CompetitionInsert, CompetitionUpdate } from '@/lib/types';
 // ─── Auth ──────────────────────────────────────────────────────────────────
 
 export async function adminSignIn(email: string, password: string) {
-  const supabase = await createSupabaseServerClient();
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  try {
+    console.log("=== SUPABASE AUTH DEBUG ===");
+    console.log("URL:", process.env.NEXT_PUBLIC_SUPABASE_URL);
+    console.log("Key Length:", process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.length ?? 0);
+    
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
-  if (error) {
-    return { success: false, error: error.message };
+    if (error) {
+      console.log("Auth Error Details:", error);
+      return { success: false, error: error.message };
+    }
+
+    return { success: true, email: data.user.email };
+  } catch (err: unknown) {
+    console.error("Catch Exception in adminSignIn:", err);
+    const message = err instanceof Error ? err.message : "Terjadi kesalahan internal koneksi.";
+    return { success: false, error: message };
   }
-
-  return { success: true, email: data.user.email };
 }
 
 export async function adminSignOut() {

@@ -55,11 +55,11 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md' }:
 
       {/* Panel */}
       <div
-        className={`relative w-full ${sizeClass} bg-white rounded-3xl border border-border-main shadow-[0_24px_64px_-12px_rgba(0,0,0,0.18)] overflow-hidden`}
+        className={`relative w-full ${sizeClass} bg-white rounded-3xl border border-border-main shadow-[0_24px_64px_-12px_rgba(0,0,0,0.18)] flex flex-col max-h-[90vh]`}
         style={{ animation: 'modal-up 0.22s ease-out both' }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-border-main">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-border-main flex-shrink-0">
           <h3 className="font-heading font-bold text-lg text-fg-primary">{title}</h3>
           <button
             onClick={onClose}
@@ -73,7 +73,7 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md' }:
         </div>
 
         {/* Content */}
-        <div className="px-6 py-6">
+        <div className="px-6 py-6 overflow-y-auto flex-1">
           {children}
         </div>
       </div>
