@@ -148,7 +148,7 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
               <div className="w-6 h-6 rounded-md overflow-hidden bg-white border border-[#18181B]/15 flex items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/Logo UCDS 2027.jpeg"
+                  src="/images/Logo UCDS 2027.png"
                   alt="Logo UCDS"
                   className="w-full h-full object-contain p-0.5"
                 />

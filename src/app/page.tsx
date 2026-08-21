@@ -111,7 +111,7 @@ export default function SplashPage() {
             <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#18181B]/15 bg-white flex items-center justify-center shadow-sm group-hover:border-[#FF5E36] transition-colors duration-300">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/Logo UCDS 2027.jpeg"
+                src="/images/Logo UCDS 2027.png"
                 alt="Logo UCDS"
                 className="w-full h-full object-contain p-0.5"
               />
@@ -268,7 +268,7 @@ export default function SplashPage() {
                 <WashiTape width={56} className="absolute -top-3 left-1/2 -translate-x-1/2" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/Logo UCDS 2027.jpeg"
+                  src="/images/Logo UCDS 2027.png"
                   alt="Logo Universitas Ciputra Debate Society"
                   className="w-full object-contain rounded-sm"
                   style={{ maxHeight: 200 }}
@@ -850,7 +850,7 @@ export default function SplashPage() {
               <div className="w-8 h-8 rounded-lg overflow-hidden border border-white/20 bg-white flex items-center justify-center shadow-sm">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/Logo UCDS 2027.jpeg"
+                  src="/images/Logo UCDS 2027.png"
                   alt="Logo UCDS"
                   className="w-full h-full object-contain p-0.5"
                 />

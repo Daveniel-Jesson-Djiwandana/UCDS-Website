@@ -30,6 +30,11 @@ export const metadata: Metadata = {
   title: "Universitas Ciputra Debate Society | UCDS",
   description:
     "Portal resmi Universitas Ciputra Debate Society (UCDS) — Tempat Argumen Berbicara. Aktivitas, prestasi, event, sumber belajar, dan cara bergabung.",
+  icons: {
+    icon: "/images/Logo UCDS 2027.png",
+    shortcut: "/images/Logo UCDS 2027.png",
+    apple: "/images/Logo UCDS 2027.png",
+  },
 };
 
 export default function RootLayout({
