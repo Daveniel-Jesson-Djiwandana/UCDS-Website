@@ -1,65 +1,243 @@
 @import "tailwindcss";
 
-@theme {
-  --font-heading: var(--font-outfit), sans-serif;
-  --font-body: var(--font-inter), sans-serif;
+/* ─────────────────────────────────────────────────────────────────────────────
+   UCDS Design System v2 — "Organic Argument" (Warm Editorial)
+   Warm linen canvas, bold UCDS royal blue anchor, vivid coral accent.
+───────────────────────────────────────────────────────────────────────────── */
 
+@theme {
+  /* Font families */
+  --font-display: var(--font-display), sans-serif;
+  --font-handwritten: var(--font-handwritten), cursive;
+  --font-body: var(--font-body), sans-serif;
+
+  /* ── Backgrounds ── */
   --color-bg-main: var(--bg-main);
   --color-bg-surface: var(--bg-surface);
-  --color-bg-surface-hover: var(--bg-surface-hover);
+  --color-bg-surface-warm: var(--bg-surface-warm);
 
+  /* ── Foregrounds ── */
   --color-fg-primary: var(--fg-primary);
   --color-fg-secondary: var(--fg-secondary);
   --color-fg-muted: var(--fg-muted);
 
+  /* ── UCDS Brand Blue ── */
   --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-deep: var(--brand-primary-deep);
   --color-brand-primary-hover: var(--brand-primary-hover);
   --color-brand-primary-light: var(--brand-primary-light);
 
-  --color-brand-secondary: var(--brand-secondary);
-  --color-brand-secondary-hover: var(--brand-secondary-hover);
-  --color-brand-secondary-light: var(--brand-secondary-light);
+  /* ── Warm Coral Accent ── */
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-hover: var(--brand-accent-hover);
+  --color-brand-accent-light: var(--brand-accent-light);
 
+  /* ── Yellow Highlight ── */
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-yellow-light: var(--brand-yellow-light);
+
+  /* ── Teal Secondary ── */
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-teal-hover: var(--brand-teal-hover);
+  --color-brand-teal-light: var(--brand-teal-light);
+
+  /* ── Borders ── */
   --color-border-main: var(--border-main);
-  --color-border-hover: var(--border-hover);
+  --color-border-ink: var(--border-ink);
+  --color-border-warm: var(--border-warm);
 
-  --shadow-custom-sm: var(--shadow-sm);
-  --shadow-custom-md: var(--shadow-md);
-  --shadow-custom-lg: var(--shadow-lg);
+  /* ── Custom shadows ── */
+  --shadow-card: var(--shadow-card-val);
+  --shadow-card-hover: var(--shadow-card-hover-val);
+  --shadow-polaroid: var(--shadow-polaroid-val);
 }
 
+/* ─────────────────────────────────────────────────────────────────────────────
+   CSS Custom Properties (Design Tokens)
+───────────────────────────────────────────────────────────────────────────── */
 :root {
-  /* Backgrounds */
-  --bg-main: #ffffff;
-  --bg-surface: #f8fafc;
-  --bg-surface-hover: #f1f5f9;
+  /* Backgrounds — warm organic linen, NOT sterile pure white */
+  --bg-main: #faf8f5;
+  --bg-surface: #fffdf9;
+  --bg-surface-warm: #f4efe6;
 
   /* Foregrounds (Text) */
-  --fg-primary: #0f172a;
-  --fg-secondary: #334155;
-  --fg-muted: #64748b;
+  --fg-primary: #18181b;
+  --fg-secondary: #4b5563;
+  --fg-muted: #9ca3af;
 
-  /* Brand/Accent Colors (Calm & Modern) */
+  /* UCDS Brand Blue — authority, debate logic, structure */
   --brand-primary: #2563eb;
+  --brand-primary-deep: #1e3a8a;
   --brand-primary-hover: #1d4ed8;
   --brand-primary-light: #eff6ff;
 
-  --brand-secondary: #0f766e;
-  --brand-secondary-hover: #115e59;
-  --brand-secondary-light: #f0fdfa;
+  /* Warm Coral/Orange Accent — energetic, human, bold CTAs */
+  --brand-accent: #ff5e36;
+  --brand-accent-hover: #e84b25;
+  --brand-accent-light: #fff2ee;
+
+  /* Sunshine Yellow — highlight backgrounds, sparkle badges */
+  --brand-yellow: #facc15;
+  --brand-yellow-light: #fefce8;
+
+  /* Deep Warm Teal — secondary portal, adjudicator accents */
+  --brand-teal: #0d9488;
+  --brand-teal-hover: #0f766e;
+  --brand-teal-light: #f0fdfa;
 
   /* Borders */
-  --border-main: #e2e8f0;
-  --border-hover: #cbd5e1;
+  --border-main: #e5e0d8;
+  --border-ink: #18181b;
+  --border-warm: #d6cfc4;
 
-  /* Custom Shadow Definitions */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  /* Shadows */
+  --shadow-card-val: 0 2px 8px 0 rgba(24, 24, 27, 0.06), 0 1px 3px 0 rgba(24, 24, 27, 0.04);
+  --shadow-card-hover-val: 0 12px 40px -8px rgba(24, 24, 27, 0.15), 0 4px 12px -4px rgba(24, 24, 27, 0.08);
+  --shadow-polaroid-val: 4px 8px 24px -4px rgba(24, 24, 27, 0.18), 2px 4px 8px -2px rgba(24, 24, 27, 0.1);
 }
 
+/* ─────────────────────────────────────────────────────────────────────────────
+   Base Styles
+───────────────────────────────────────────────────────────────────────────── */
 body {
   background: var(--bg-main);
   color: var(--fg-primary);
   font-family: var(--font-body);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Utility: Font Families
+───────────────────────────────────────────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-handwritten {
+  font-family: var(--font-handwritten);
+}
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Utility: Organic Textures
+───────────────────────────────────────────────────────────────────────────── */
+
+/* Subtle grain overlay for paper-like warmth */
+.bg-grain {
+  position: relative;
+}
+.bg-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='0.04'/%3E%3C/svg%3E");
+  border-radius: inherit;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Utility: Polaroid / Washi-Tape Effects
+───────────────────────────────────────────────────────────────────────────── */
+.polaroid {
+  background: white;
+  border: 2px solid var(--border-ink);
+  box-shadow: var(--shadow-polaroid-val);
+  padding: 10px 10px 28px 10px;
+  position: relative;
+}
+
+.washi-tape-top {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 48px;
+  height: 18px;
+  background: rgba(250, 204, 21, 0.65);
+  border: 1px solid rgba(250, 204, 21, 0.8);
+  z-index: 10;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Utility: Hand-drawn Highlight/Underline
+───────────────────────────────────────────────────────────────────────────── */
+.highlight-word {
+  position: relative;
+  display: inline-block;
+}
+.highlight-word::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: -2px;
+  right: -2px;
+  height: 8px;
+  background: rgba(250, 204, 21, 0.55);
+  z-index: -1;
+  transform: rotate(-1deg);
+  border-radius: 3px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Keyframe Animations
+───────────────────────────────────────────────────────────────────────────── */
+
+/* Gentle floating for decorative doodle elements */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-8px) rotate(1.5deg); }
+  66%       { transform: translateY(4px) rotate(-1deg); }
+}
+
+/* Slow spin for sparkle/star doodles */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Wiggle for accent elements on hover-area entrance */
+@keyframes wiggle-once {
+  0%  { transform: rotate(0deg); }
+  15% { transform: rotate(-4deg); }
+  30% { transform: rotate(3deg); }
+  45% { transform: rotate(-2deg); }
+  60% { transform: rotate(1deg); }
+  100%{ transform: rotate(0deg); }
+}
+
+/* Ripple button effect */
+@keyframes ripple {
+  0%   { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(40); opacity: 0; }
+}
+
+/* Orb drift (kept for subtle hero bg) */
+@keyframes orb-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(-30px, 20px) scale(1.05); }
+  66%       { transform: translate(20px, -15px) scale(0.97); }
+}
+@keyframes orb-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(25px, -20px) scale(1.04); }
+  70%       { transform: translate(-15px, 10px) scale(0.98); }
+}
+
+/* Fade-up entrance */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out forwards;
 }

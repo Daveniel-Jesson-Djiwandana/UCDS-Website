@@ -1,22 +1,35 @@
 import type { Metadata } from "next";
-import { Outfit, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Caveat, Inter } from "next/font/google";
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+// ─── Display / Heading Font: Plus Jakarta Sans ────────────────────────────────
+// High-character, punchy geometric modern font with strong personality.
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-display",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
 });
 
+// ─── Handwritten / Accent Font: Caveat ───────────────────────────────────────
+// Natural hand-lettered style for key word emphasis in headlines.
+const caveat = Caveat({
+  variable: "--font-handwritten",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+// ─── Body Font: Inter ─────────────────────────────────────────────────────────
+// Clean, highly legible text for body copy and UI details.
 const inter = Inter({
-  variable: "--font-inter",
+  variable: "--font-body",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
   title: "Universitas Ciputra Debate Society | UCDS",
-  description: "Welcome to the official portal of Universitas Ciputra Debate Society (UCDS). Cultivating critical thinking, public speaking, and structural debate skills.",
+  description:
+    "Portal resmi Universitas Ciputra Debate Society (UCDS) — Tempat Argumen Berbicara. Aktivitas, prestasi, event, sumber belajar, dan cara bergabung.",
 };
 
 export default function RootLayout({
@@ -26,8 +39,8 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${outfit.variable} ${inter.variable} h-full antialiased`}
+      lang="id"
+      className={`${plusJakartaSans.variable} ${caveat.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg-main text-fg-primary font-body">
         {children}

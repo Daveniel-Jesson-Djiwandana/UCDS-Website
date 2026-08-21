@@ -12,10 +12,10 @@ interface CompetitionModalProps {
 }
 
 const STATUS_OPTIONS: { value: CompetitionStatus; label: string }[] = [
-  { value: 'upcoming', label: 'Upcoming' },
-  { value: 'ongoing',  label: 'Ongoing'  },
-  { value: 'closed',   label: 'Closed'   },
-  { value: 'past',     label: 'Past'     },
+  { value: 'upcoming', label: 'Akan Datang' },
+  { value: 'ongoing',  label: 'Sedang Berlangsung'  },
+  { value: 'closed',   label: 'Pendaftaran Ditutup'   },
+  { value: 'past',     label: 'Selesai'     },
 ];
 
 const EMPTY_FORM = {
@@ -40,8 +40,8 @@ function InputField({
 }) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="font-heading font-medium text-sm text-fg-primary block">
-        {label}{required && <span className="text-brand-primary ml-0.5">*</span>}
+      <label htmlFor={id} className="font-display font-bold text-sm text-[#18181B] block">
+        {label}{required && <span className="text-[#FF5E36] ml-0.5">*</span>}
       </label>
       <input
         id={id}
@@ -50,7 +50,7 @@ function InputField({
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full px-3.5 py-2.5 rounded-xl border border-border-main bg-bg-surface text-fg-primary font-body text-sm placeholder:text-fg-muted transition-colors focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10"
+        className="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#E5E0D8] bg-[#FAF8F5] text-[#18181B] font-body text-sm placeholder:text-[#9CA3AF] transition-colors focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/10"
       />
     </div>
   );
@@ -125,12 +125,12 @@ export default function CompetitionModal({ isOpen, onClose, editData }: Competit
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={isEditing ? 'Edit Competition' : 'Tambah Competition'}
+      title={isEditing ? 'Edit Kompetisi' : 'Tambah Kompetisi'}
       size="lg"
     >
       <form onSubmit={handleSubmit} className="space-y-5">
         {error && (
-          <div className="px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 font-body text-sm">
+          <div className="px-4 py-3 rounded-2xl bg-red-50 border-2 border-red-200 text-red-700 font-body text-sm">
             {error}
           </div>
         )}
@@ -154,30 +154,30 @@ export default function CompetitionModal({ isOpen, onClose, editData }: Competit
 
         {/* Description */}
         <div className="space-y-1.5">
-          <label htmlFor="comp-desc" className="font-heading font-medium text-sm text-fg-primary block">Deskripsi</label>
+          <label htmlFor="comp-desc" className="font-display font-bold text-sm text-[#18181B] block">Deskripsi</label>
           <textarea
             id="comp-desc"
             rows={4}
             value={form.description}
             onChange={e => setForm(prev => ({ ...prev, description: e.target.value }))}
             placeholder="Informasi lengkap tentang kompetisi ini..."
-            className="w-full px-3.5 py-2.5 rounded-xl border border-border-main bg-bg-surface text-fg-primary font-body text-sm placeholder:text-fg-muted transition-colors focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 resize-none"
+            className="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#E5E0D8] bg-[#FAF8F5] text-[#18181B] font-body text-sm placeholder:text-[#9CA3AF] transition-colors focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/10 resize-none"
           />
         </div>
 
         {/* Status */}
         <div className="space-y-1.5">
-          <label className="font-heading font-medium text-sm text-fg-primary block">Status</label>
+          <label className="font-display font-bold text-sm text-[#18181B] block">Status</label>
           <div className="flex flex-wrap gap-2">
             {STATUS_OPTIONS.map(opt => (
               <button
                 key={opt.value}
                 type="button"
                 onClick={() => setForm(prev => ({ ...prev, status: opt.value }))}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold font-heading transition-all duration-200 border ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-display font-bold transition-all duration-200 border-2 ${
                   form.status === opt.value
-                    ? 'bg-brand-primary text-white border-brand-primary'
-                    : 'bg-bg-surface text-fg-muted border-border-main hover:border-brand-primary/50 hover:text-brand-primary'
+                    ? 'bg-[#18181B] text-white border-[#18181B]'
+                    : 'bg-[#FAF8F5] text-[#4B5563] border-[#E5E0D8] hover:border-[#18181B]/30 hover:text-[#18181B]'
                 }`}
               >
                 {opt.label}
@@ -191,18 +191,18 @@ export default function CompetitionModal({ isOpen, onClose, editData }: Competit
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-2.5 rounded-xl border border-border-main text-fg-secondary hover:text-fg-primary hover:border-border-hover font-heading font-medium text-sm transition-all duration-200"
+            className="flex-1 py-3 rounded-full border-2 border-[#E5E0D8] text-[#4B5563] hover:text-[#18181B] hover:border-[#18181B]/30 font-display font-bold text-sm transition-all duration-200"
           >
             Batal
           </button>
           <button
             type="submit"
             disabled={isPending}
-            className="flex-1 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white font-heading font-semibold text-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-60 disabled:pointer-events-none"
+            className="flex-1 py-3 rounded-full bg-[#18181B] hover:bg-[#FF5E36] text-white font-display font-bold text-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-60 disabled:pointer-events-none"
           >
             {isPending
               ? (isEditing ? 'Menyimpan…' : 'Menambahkan…')
-              : (isEditing ? 'Simpan Perubahan' : 'Tambah Competition')}
+              : (isEditing ? 'Simpan Perubahan' : 'Tambah Kompetisi')}
           </button>
         </div>
       </form>

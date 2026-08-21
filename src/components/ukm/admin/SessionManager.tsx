@@ -32,19 +32,19 @@ const ROLE_LABELS: Record<BPRole, string> = {
   CO: 'Closing Opposition',
 };
 const ROLE_COLORS: Record<BPRole, { badge: string; ring: string; header: string }> = {
-  OG: { badge: 'bg-blue-50 text-blue-700 border-blue-200',   ring: 'ring-blue-200',   header: 'bg-blue-50 border-blue-100 text-blue-700' },
-  OO: { badge: 'bg-red-50 text-red-700 border-red-200',      ring: 'ring-red-200',    header: 'bg-red-50 border-red-100 text-red-700'   },
-  CG: { badge: 'bg-teal-50 text-teal-700 border-teal-200',   ring: 'ring-teal-200',   header: 'bg-teal-50 border-teal-100 text-teal-700' },
-  CO: { badge: 'bg-purple-50 text-purple-700 border-purple-200', ring: 'ring-purple-200', header: 'bg-purple-50 border-purple-100 text-purple-700' },
+  OG: { badge: 'bg-[#EFF6FF] text-[#2563EB] border-[#2563EB]', ring: 'ring-[#2563EB]/20', header: 'bg-[#EFF6FF] border-[#18181B] text-[#2563EB]' },
+  OO: { badge: 'bg-[#FFF1F2] text-[#E11D48] border-[#E11D48]', ring: 'ring-[#E11D48]/20', header: 'bg-[#FFF1F2] border-[#18181B] text-[#E11D48]' },
+  CG: { badge: 'bg-[#F0FDFA] text-[#0D9488] border-[#0D9488]', ring: 'ring-[#0D9488]/20', header: 'bg-[#F0FDFA] border-[#18181B] text-[#0D9488]' },
+  CO: { badge: 'bg-[#FAF5FF] text-[#7C3AED] border-[#7C3AED]', ring: 'ring-[#7C3AED]/20', header: 'bg-[#FAF5FF] border-[#18181B] text-[#7C3AED]' },
 };
 
 const ATTENDANCE_CONFIG: Record<
   AttendanceStatus,
   { label: string; icon: string; badge: string; next: AttendanceStatus }
 > = {
-  present: { label: 'Hadir',   icon: '✓', badge: 'bg-emerald-50 text-emerald-700 border-emerald-300', next: 'absent'  },
-  absent:  { label: 'Absen',   icon: '✕', badge: 'bg-red-50 text-red-700 border-red-300',             next: 'pending' },
-  pending: { label: 'Pending', icon: '?', badge: 'bg-slate-50 text-slate-500 border-slate-200',        next: 'present' },
+  present: { label: 'Hadir',   icon: '✓', badge: 'bg-[#F0FDFA] text-[#0D9488] border-[#0D9488]', next: 'absent'  },
+  absent:  { label: 'Absen',   icon: '✕', badge: 'bg-[#FFF1F2] text-[#E11D48] border-[#E11D48]', next: 'pending' },
+  pending: { label: 'Pending', icon: '?', badge: 'bg-[#FAF8F5] text-[#9CA3AF] border-[#18181B]/20', next: 'present' },
 };
 
 interface Props {
@@ -312,75 +312,75 @@ export default function SessionManager({ initialSessions }: Props) {
     <div className="space-y-6">
       {/* ── Flash Messages ── */}
       {(error || successMsg) && (
-        <div className={`p-4 rounded-2xl border text-sm font-body flex items-center justify-between ${
-          error ? 'bg-red-50 border-red-200 text-red-700' : 'bg-teal-50 border-teal-200 text-teal-700'
+        <div className={`p-4 rounded-2xl border-2 border-[#18181B] text-xs sm:text-sm font-body font-bold flex items-center justify-between shadow-[3px_3px_0px_#18181B] ${
+          error ? 'bg-[#FFF1F2] text-[#E11D48]' : 'bg-[#F0FDFA] text-[#0D9488]'
         }`}>
           <span>{error ?? successMsg}</span>
-          <button onClick={() => { setError(null); setSuccessMsg(null); }} className="font-bold ml-4">✕</button>
+          <button onClick={() => { setError(null); setSuccessMsg(null); }} className="font-bold ml-4 p-1">✕</button>
         </div>
       )}
 
       <div className="flex flex-col lg:flex-row gap-6">
         {/* ════════════════ LEFT: Session List ════════════════ */}
-        <aside className="w-full lg:w-72 flex-shrink-0 space-y-3">
+        <aside className="w-full lg:w-72 shrink-0 space-y-3">
           <button
             id="btn-create-session"
             onClick={() => setShowCreateForm((v) => !v)}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-brand-secondary text-white font-heading font-semibold text-sm hover:bg-brand-secondary-hover transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF5E36] text-white font-display font-bold text-xs sm:text-sm border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] hover:bg-[#E84B25] hover:shadow-none hover:translate-x-[1px] hover:translate-y-[1px] active:translate-y-0 transition-all duration-200"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
             </svg>
-            Buat Sesi Baru
+            {showCreateForm ? 'Tutup Form' : 'Buat Sesi Baru'}
           </button>
 
           {showCreateForm && (
-            <div className="rounded-3xl border border-border-main bg-white p-5 shadow-custom-sm space-y-4">
-              <h3 className="font-heading font-bold text-fg-primary text-sm">Sesi Baru</h3>
+            <div className="rounded-2xl border-2 border-[#18181B] bg-white p-5 shadow-[4px_4px_0px_#18181B] space-y-4">
+              <h3 className="font-display font-extrabold text-[#18181B] text-sm">Sesi Baru</h3>
               <div className="space-y-3">
                 <div>
-                  <label className="font-body text-xs text-fg-muted block mb-1">Tanggal *</label>
+                  <label className="font-display text-xs font-bold text-[#18181B] block mb-1">Tanggal <span className="text-[#FF5E36]">*</span></label>
                   <input
                     type="date"
                     value={formDate}
                     onChange={(e) => setFormDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-border-main text-sm font-body text-fg-primary focus:outline-none focus:border-brand-secondary focus:ring-2 focus:ring-brand-secondary/10 transition-all"
+                    className="w-full px-3 py-2 rounded-xl border-2 border-[#18181B] text-xs font-body text-[#18181B] focus:outline-none focus:border-[#FF5E36] transition-all shadow-[1px_1px_0px_#18181B]"
                   />
                 </div>
                 <div>
-                  <label className="font-body text-xs text-fg-muted block mb-1">Jenis Sesi</label>
+                  <label className="font-display text-xs font-bold text-[#18181B] block mb-1">Jenis Sesi</label>
                   <select
                     value={formType}
                     onChange={(e) => setFormType(e.target.value as SessionType)}
-                    className="w-full px-3 py-2 rounded-xl border border-border-main text-sm font-body text-fg-primary focus:outline-none focus:border-brand-secondary focus:ring-2 focus:ring-brand-secondary/10 transition-all bg-white"
+                    className="w-full px-3 py-2 rounded-xl border-2 border-[#18181B] text-xs font-display font-semibold text-[#18181B] focus:outline-none focus:border-[#FF5E36] transition-all bg-white shadow-[1px_1px_0px_#18181B]"
                   >
-                    <option value="sparring">Sparring</option>
-                    <option value="non_sparring">Non-Sparring</option>
+                    <option value="sparring">⚔ Sparring (Debat BP)</option>
+                    <option value="non_sparring">📚 Non-Sparring (Materi/Latihan)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="font-body text-xs text-fg-muted block mb-1">Mosi / Materi</label>
+                  <label className="font-display text-xs font-bold text-[#18181B] block mb-1">Mosi / Materi</label>
                   <textarea
                     value={formMotion}
                     onChange={(e) => setFormMotion(e.target.value)}
-                    placeholder="Opsional..."
+                    placeholder="Mosi atau deskripsi sesi..."
                     rows={3}
-                    className="w-full px-3 py-2 rounded-xl border border-border-main text-sm font-body text-fg-primary placeholder:text-fg-muted focus:outline-none focus:border-brand-secondary focus:ring-2 focus:ring-brand-secondary/10 transition-all resize-none"
+                    className="w-full px-3 py-2 rounded-xl border-2 border-[#18181B] text-xs font-body text-[#18181B] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#FF5E36] transition-all resize-none shadow-[1px_1px_0px_#18181B]"
                   />
                 </div>
               </div>
-              <div className="flex gap-2">
+              <div className="flex gap-2 pt-1">
                 <button
                   id="btn-create-session-submit"
                   onClick={handleCreate}
                   disabled={loadingAction === 'create'}
-                  className="flex-1 py-2 rounded-xl bg-brand-secondary text-white font-heading font-semibold text-xs hover:bg-brand-secondary-hover transition-all disabled:opacity-50"
+                  className="flex-1 py-2 rounded-xl bg-[#FF5E36] text-white border-2 border-[#18181B] font-display font-bold text-xs hover:bg-[#E84B25] shadow-[2px_2px_0px_#18181B] active:translate-y-0.5 transition-all disabled:opacity-50"
                 >
-                  {loadingAction === 'create' ? 'Membuat...' : 'Buat'}
+                  {loadingAction === 'create' ? 'Membuat...' : 'Buat Sesi'}
                 </button>
                 <button
                   onClick={() => setShowCreateForm(false)}
-                  className="px-3 py-2 rounded-xl border border-border-main text-fg-muted font-heading text-xs hover:border-border-hover transition-all"
+                  className="px-3 py-2 rounded-xl border-2 border-[#18181B] text-[#4B5563] font-display font-bold text-xs hover:bg-[#FAF8F5] transition-all"
                 >
                   Batal
                 </button>
@@ -388,46 +388,46 @@ export default function SessionManager({ initialSessions }: Props) {
             </div>
           )}
 
-          <div className="rounded-3xl border border-border-main bg-white shadow-custom-sm overflow-hidden">
+          <div className="rounded-2xl border-2 border-[#18181B] bg-white shadow-[3px_3px_0px_#18181B] overflow-hidden">
             {sessions.length === 0 ? (
               <div className="py-10 text-center">
-                <p className="font-body text-xs text-fg-muted">Belum ada sesi.</p>
+                <p className="font-body text-xs text-[#9CA3AF]">Belum ada sesi.</p>
               </div>
             ) : (
-              <div className="divide-y divide-border-main">
+              <div className="divide-y-2 divide-[#18181B]/10 max-h-[500px] overflow-y-auto">
                 {sessions.map((s) => (
                   <button
                     key={s.id}
                     onClick={() => selectSession(s.id)}
-                    className={`w-full text-left p-4 transition-colors duration-150 hover:bg-bg-surface/70 ${
-                      activeSessionId === s.id ? 'bg-brand-secondary-light' : ''
+                    className={`w-full text-left p-3.5 sm:p-4 transition-colors duration-150 hover:bg-[#FAF8F5] ${
+                      activeSessionId === s.id ? 'bg-[#FFF2EE] border-l-4 border-l-[#FF5E36]' : ''
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <span className="font-heading font-bold text-sm text-fg-primary block truncate">
+                        <span className="font-display font-bold text-xs sm:text-sm text-[#18181B] block truncate">
                           {new Date(s.session_date + 'T00:00:00').toLocaleDateString('id-ID', {
                             weekday: 'short', year: 'numeric', month: 'short', day: 'numeric',
                           })}
                         </span>
-                        <span className="font-body text-xs text-fg-muted truncate block">
-                          {s.session_type === 'sparring' ? 'Sparring' : 'Non-Sparring'}
-                          {s.motion_materi ? ` · ${s.motion_materi.substring(0, 25)}${s.motion_materi.length > 25 ? '…' : ''}` : ''}
+                        <span className="font-body text-[11px] text-[#4B5563] truncate block">
+                          {s.session_type === 'sparring' ? '⚔ Sparring' : '📚 Non-Sparring'}
+                          {s.motion_materi ? ` · ${s.motion_materi.substring(0, 22)}${s.motion_materi.length > 22 ? '…' : ''}` : ''}
                         </span>
                         {s.attendanceSummary && (
-                          <span className={`inline-block mt-1 text-[10px] font-heading font-semibold px-1.5 py-0.5 rounded-full border ${
+                          <span className={`inline-block mt-1 text-[10px] font-display font-bold px-2 py-0.5 rounded-full border-2 ${
                             s.attendanceSummary.presentCount > 0
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                              : 'bg-slate-50 text-slate-400 border-slate-200'
+                              ? 'bg-[#F0FDFA] text-[#0D9488] border-[#0D9488]'
+                              : 'bg-[#FAF8F5] text-[#9CA3AF] border-[#18181B]/20'
                           }`}>
                             {s.attendanceSummary.presentCount}/{s.attendanceSummary.totalActive} hadir
                           </span>
                         )}
                       </div>
-                      <span className={`flex-shrink-0 px-2 py-0.5 rounded-full text-[10px] font-heading font-semibold uppercase ${
+                      <span className={`shrink-0 px-2 py-0.5 rounded-full text-[10px] font-display font-bold uppercase border-2 ${
                         s.status === 'published'
-                          ? 'bg-brand-secondary-light text-brand-secondary border border-brand-secondary/20'
-                          : 'bg-bg-surface text-fg-muted border border-border-main'
+                          ? 'bg-[#F0FDFA] text-[#0D9488] border-[#0D9488]'
+                          : 'bg-[#FEFCE8] text-[#D97706] border-[#D97706]'
                       }`}>
                         {s.status === 'published' ? 'Published' : 'Draft'}
                       </span>
@@ -442,54 +442,54 @@ export default function SessionManager({ initialSessions }: Props) {
         {/* ════════════════ RIGHT: Session Detail ════════════════ */}
         <div className="flex-1 min-w-0">
           {!activeSession ? (
-            <div className="rounded-3xl border border-border-main bg-white p-12 text-center shadow-custom-sm">
-              <div className="w-12 h-12 rounded-2xl bg-bg-surface border border-border-main flex items-center justify-center mx-auto mb-3 text-fg-muted">
+            <div className="rounded-2xl border-2 border-dashed border-[#18181B]/30 bg-white p-12 text-center shadow-[3px_3px_0px_#18181B]">
+              <div className="w-12 h-12 rounded-2xl bg-[#FAF8F5] border-2 border-[#18181B] flex items-center justify-center mx-auto mb-3 text-[#9CA3AF]">
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
               </div>
-              <p className="font-heading font-semibold text-fg-primary text-sm mb-1">Pilih atau buat sesi</p>
-              <p className="font-body text-xs text-fg-muted">Klik sesi dari daftar kiri atau buat sesi baru.</p>
+              <p className="font-display font-bold text-[#18181B] text-sm mb-1">Pilih atau buat sesi</p>
+              <p className="font-body text-xs text-[#4B5563]">Klik sesi dari daftar kiri atau buat sesi baru.</p>
             </div>
           ) : (
             <div className="space-y-5">
               {/* Session Header Card */}
-              <div className="rounded-3xl border border-border-main bg-white p-6 shadow-custom-sm">
+              <div className="rounded-2xl border-2 border-[#18181B] bg-white p-5 sm:p-6 shadow-[4px_4px_0px_#18181B]">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap mb-2">
-                      <span className={`px-2.5 py-1 rounded-full text-[11px] font-heading font-semibold uppercase ${
+                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-display font-bold uppercase border-2 ${
                         activeSession.status === 'published'
-                          ? 'bg-brand-secondary-light text-brand-secondary border border-brand-secondary/20'
-                          : 'bg-yellow-50 text-yellow-700 border border-yellow-200'
+                          ? 'bg-[#F0FDFA] text-[#0D9488] border-[#0D9488]'
+                          : 'bg-[#FEFCE8] text-[#D97706] border-[#D97706]'
                       }`}>
                         {activeSession.status === 'published' ? '✓ Published' : '✎ Draft'}
                       </span>
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-heading font-semibold uppercase bg-bg-surface text-fg-muted border border-border-main">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-display font-bold uppercase bg-[#FAF8F5] text-[#4B5563] border-2 border-[#18181B]/20">
                         {activeSession.session_type === 'sparring' ? '⚔ Sparring' : '📚 Non-Sparring'}
                       </span>
                     </div>
-                    <h2 className="font-heading font-extrabold text-xl text-fg-primary">
+                    <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#18181B]">
                       {new Date(activeSession.session_date + 'T00:00:00').toLocaleDateString('id-ID', {
                         weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
                       })}
                     </h2>
                     {activeSession.motion_materi && (
-                      <p className="font-body text-sm text-fg-secondary mt-1 leading-relaxed">
-                        {activeSession.motion_materi}
+                      <p className="font-body text-xs sm:text-sm text-[#4B5563] mt-2 leading-relaxed bg-[#FAF8F5] p-3 rounded-xl border border-[#18181B]/15">
+                        <strong className="text-[#18181B]">Mosi / Materi:</strong> {activeSession.motion_materi}
                       </p>
                     )}
                   </div>
 
                   {!isSessionPublished && (
-                    <div className="flex flex-col sm:flex-row gap-2 flex-shrink-0 items-start">
-                      <div className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-heading font-semibold ${
+                    <div className="flex flex-col sm:flex-row gap-2 shrink-0 items-start sm:items-center">
+                      <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 text-xs font-display font-bold ${
                         canGenerate
-                          ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                          : 'bg-slate-50 border-slate-200 text-slate-500'
+                          ? 'bg-[#F0FDFA] border-[#0D9488] text-[#0D9488]'
+                          : 'bg-[#FAF8F5] border-[#18181B]/20 text-[#9CA3AF]'
                       }`}>
                         <span>{canGenerate ? '✓' : '○'}</span>
-                        <span>{presentCount} hadir dari {totalActive} aktif</span>
+                        <span>{presentCount} hadir / {totalActive} aktif</span>
                       </div>
 
                       <button
@@ -503,19 +503,19 @@ export default function SessionManager({ initialSessions }: Props) {
                           handleGenerate(activeSession.id);
                         }}
                         disabled={isPending && loadingAction === 'generate-' + activeSession.id}
-                        className={`flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl border font-heading font-semibold text-sm transition-all duration-200 disabled:opacity-50 ${
+                        className={`flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border-2 font-display font-bold text-xs sm:text-sm transition-all duration-200 disabled:opacity-50 ${
                           canGenerate
-                            ? 'border-brand-secondary text-brand-secondary hover:bg-brand-secondary-light'
-                            : 'border-slate-200 text-slate-400 hover:border-amber-300 hover:text-amber-600 hover:bg-amber-50'
+                            ? 'bg-[#FF5E36] hover:bg-[#E84B25] text-white border-[#18181B] shadow-[2px_2px_0px_#18181B] hover:shadow-none'
+                            : 'border-[#18181B]/30 text-[#9CA3AF] hover:border-[#FF5E36] hover:text-[#FF5E36]'
                         }`}
                       >
                         {loadingAction === 'generate-' + activeSession.id ? (
                           <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth={4} />
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                           </svg>
                         ) : (
-                          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                           </svg>
                         )}
@@ -527,9 +527,9 @@ export default function SessionManager({ initialSessions }: Props) {
                           id={`btn-publish-${activeSession.id}`}
                           onClick={() => handlePublish(activeSession.id)}
                           disabled={isPending && loadingAction === 'publish-' + activeSession.id}
-                          className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-brand-secondary text-white hover:bg-brand-secondary-hover font-heading font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md disabled:opacity-50"
+                          className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#0D9488] text-white border-2 border-[#18181B] hover:bg-[#0F766E] font-display font-bold text-xs sm:text-sm shadow-[2px_2px_0px_#18181B] hover:shadow-none transition-all duration-200 disabled:opacity-50"
                         >
-                          {loadingAction === 'publish-' + activeSession.id ? 'Publishing...' : '✓ Publish'}
+                          {loadingAction === 'publish-' + activeSession.id ? 'Publishing...' : '✓ Publish Sesi'}
                         </button>
                       )}
                     </div>
@@ -537,13 +537,13 @@ export default function SessionManager({ initialSessions }: Props) {
                 </div>
 
                 {!isSessionPublished && (
-                  <div className="mt-5 flex gap-1 border-t border-border-main pt-4">
+                  <div className="mt-5 flex gap-2 border-t-2 border-[#18181B]/10 pt-4">
                     <button
                       onClick={() => handleTabSwitch('rolling')}
-                      className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-heading font-semibold transition-all duration-150 ${
+                      className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-display font-bold border-2 transition-all duration-150 ${
                         activeTab === 'rolling'
-                          ? 'bg-brand-secondary text-white shadow-sm'
-                          : 'text-fg-muted hover:text-fg-primary hover:bg-bg-surface border border-border-main'
+                          ? 'bg-[#18181B] text-white border-[#18181B] shadow-[2px_2px_0px_#18181B]'
+                          : 'text-[#4B5563] hover:text-[#18181B] bg-white border-[#18181B]/20'
                       }`}
                     >
                       <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -551,15 +551,15 @@ export default function SessionManager({ initialSessions }: Props) {
                       </svg>
                       Rolling
                       {preview && (
-                        <span className="ml-1 w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
+                        <span className="ml-1 w-2 h-2 rounded-full bg-[#FF5E36] inline-block" />
                       )}
                     </button>
                     <button
                       onClick={() => handleTabSwitch('attendance')}
-                      className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-heading font-semibold transition-all duration-150 ${
+                      className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-display font-bold border-2 transition-all duration-150 ${
                         activeTab === 'attendance'
-                          ? 'bg-brand-secondary text-white shadow-sm'
-                          : 'text-fg-muted hover:text-fg-primary hover:bg-bg-surface border border-border-main'
+                          ? 'bg-[#18181B] text-white border-[#18181B] shadow-[2px_2px_0px_#18181B]'
+                          : 'text-[#4B5563] hover:text-[#18181B] bg-white border-[#18181B]/20'
                       }`}
                     >
                       <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -567,7 +567,7 @@ export default function SessionManager({ initialSessions }: Props) {
                       </svg>
                       Kehadiran
                       {presentCount > 0 && (
-                        <span className="ml-1 px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold border border-emerald-200">
+                        <span className="ml-1 px-1.5 py-0.2 rounded-full bg-[#FF5E36] text-white text-[10px] font-bold">
                           {presentCount}
                         </span>
                       )}
@@ -578,61 +578,61 @@ export default function SessionManager({ initialSessions }: Props) {
 
               {/* ══════ TAB: ATTENDANCE ══════ */}
               {!isSessionPublished && activeTab === 'attendance' && (
-                <div className="rounded-3xl border border-border-main bg-white shadow-custom-sm overflow-hidden">
-                  <div className="px-6 py-4 border-b border-border-main bg-bg-surface/50 flex items-center justify-between">
+                <div className="rounded-2xl border-2 border-[#18181B] bg-white shadow-[4px_4px_0px_#18181B] overflow-hidden">
+                  <div className="px-5 py-4 border-b-2 border-[#18181B] bg-[#FAF8F5] flex items-center justify-between flex-wrap gap-2">
                     <div>
-                      <h3 className="font-heading font-bold text-fg-primary text-sm">Konfirmasi Kehadiran</h3>
-                      <p className="font-body text-xs text-fg-muted mt-0.5">
-                        Klik status untuk mengubah: Pending → Hadir → Absen → Pending
+                      <h3 className="font-display font-extrabold text-[#18181B] text-sm">Konfirmasi Kehadiran Anggota</h3>
+                      <p className="font-body text-xs text-[#4B5563] mt-0.5">
+                        Klik status untuk toggle: Pending → Hadir → Absen → Pending
                       </p>
                     </div>
-                    <div className={`px-3 py-1.5 rounded-xl border text-xs font-heading font-bold ${
+                    <div className={`px-3 py-1 rounded-xl border-2 text-xs font-display font-bold ${
                       canGenerate
-                        ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                        : 'bg-amber-50 border-amber-200 text-amber-700'
+                        ? 'bg-[#F0FDFA] border-[#0D9488] text-[#0D9488]'
+                        : 'bg-[#FFF2EE] border-[#FF5E36] text-[#FF5E36]'
                     }`}>
                       {canGenerate ? '✓' : '⚠'} {presentCount} hadir / {totalActive} aktif
                     </div>
                   </div>
 
                   {loadingAction === 'fetch-attendance-' + activeSession.id ? (
-                    <div className="py-12 flex items-center justify-center gap-3 text-fg-muted">
-                      <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <div className="py-12 flex items-center justify-center gap-3 text-[#4B5563]">
+                      <svg className="w-5 h-5 animate-spin text-[#FF5E36]" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth={4} />
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                       </svg>
-                      <span className="font-body text-sm">Memuat data kehadiran...</span>
+                      <span className="font-body text-sm font-bold">Memuat data kehadiran...</span>
                     </div>
                   ) : !attendanceData ? (
-                    <div className="py-8 text-center font-body text-sm text-fg-muted">
+                    <div className="py-8 text-center font-body text-xs text-[#4B5563]">
                       Belum ada data kehadiran.
                     </div>
                   ) : attendanceData.members.length === 0 ? (
-                    <div className="py-8 text-center font-body text-sm text-fg-muted">
+                    <div className="py-8 text-center font-body text-xs text-[#4B5563]">
                       Belum ada anggota aktif. Aktifkan anggota di halaman{' '}
-                      <a href="/ukm/admin/members" className="text-brand-secondary underline">Kelola Anggota</a>.
+                      <a href="/ukm/admin/members" className="text-[#FF5E36] font-bold underline">Kelola Anggota</a>.
                     </div>
                   ) : (
-                    <div className="divide-y divide-border-main">
+                    <div className="divide-y-2 divide-[#18181B]/10 max-h-[500px] overflow-y-auto">
                       {attendanceData.members.map((member) => {
                         const cfg = ATTENDANCE_CONFIG[member.status];
                         const isLoading = attendanceLoadingId === member.member_id;
                         return (
                           <div
                             key={member.member_id}
-                            className={`flex items-center justify-between gap-3 px-6 py-3.5 transition-colors duration-100 ${
-                              member.status === 'present' ? 'bg-emerald-50/30' : ''
+                            className={`flex items-center justify-between gap-3 px-5 py-3.5 transition-colors duration-100 ${
+                              member.status === 'present' ? 'bg-[#F0FDFA]/50' : ''
                             }`}
                           >
                             <div className="flex items-center gap-3 min-w-0">
-                              <div className={`w-8 h-8 rounded-xl flex items-center justify-center font-heading font-bold text-xs flex-shrink-0 ${cfg.badge} border`}>
+                              <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-display font-extrabold text-xs shrink-0 ${cfg.badge} border-2`}>
                                 {member.full_name.charAt(0).toUpperCase()}
                               </div>
                               <div className="min-w-0">
-                                <span className="font-heading font-semibold text-sm text-fg-primary block truncate">
+                                <span className="font-display font-bold text-sm text-[#18181B] block truncate">
                                   {member.full_name}
                                 </span>
-                                <span className="font-body text-xs text-fg-muted truncate block">
+                                <span className="font-body text-xs text-[#4B5563] truncate block">
                                   {member.email}
                                 </span>
                               </div>
@@ -641,11 +641,11 @@ export default function SessionManager({ initialSessions }: Props) {
                             <button
                               onClick={() => handleToggleAttendance(activeSession.id, member.member_id, member.status)}
                               disabled={isLoading || isPending}
-                              className={`flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-heading font-semibold transition-all duration-150 hover:scale-105 disabled:opacity-50 ${cfg.badge}`}
+                              className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 text-xs font-display font-bold transition-all duration-150 hover:scale-105 disabled:opacity-50 ${cfg.badge}`}
                             >
                               {isLoading ? (
                                 <svg className="w-3 h-3 animate-spin" fill="none" viewBox="0 0 24 24">
-                                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth={4} />
                                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                                 </svg>
                               ) : (
@@ -660,7 +660,7 @@ export default function SessionManager({ initialSessions }: Props) {
                   )}
 
                   {attendanceData && attendanceData.presentCount === 0 && (
-                    <div className="px-6 py-3 border-t border-amber-200 bg-amber-50 flex items-center gap-2 text-amber-700 text-xs font-body">
+                    <div className="px-5 py-3 border-t-2 border-[#FF5E36] bg-[#FFF2EE] flex items-center gap-2 text-[#FF5E36] text-xs font-body font-bold">
                       <span>⚠</span>
                       <span>Tandai setidaknya 1 anggota sebagai <strong>Hadir</strong> agar Generate Rolling bisa dijalankan.</span>
                     </div>
@@ -674,8 +674,8 @@ export default function SessionManager({ initialSessions }: Props) {
                   {preview ? (
                     <>
                       {!isSessionPublished && (
-                        <div className="p-3 rounded-2xl bg-yellow-50 border border-yellow-200 text-yellow-700 text-xs font-body">
-                          <strong>Preview Rolling Berbasis Tim</strong> — Lapis 1 menentukan role per Tim. Lapis 2 (sparring) memilih 1 perwakilan individu. Pindahkan tim dengan tombol role, atau ubah perwakilan via dropdown.
+                        <div className="p-3.5 rounded-2xl bg-[#FFF2EE] border-2 border-[#18181B] text-[#18181B] text-xs font-body shadow-[2px_2px_0px_#18181B]">
+                          <strong className="text-[#FF5E36]">💡 Preview Rolling Berbasis Tim</strong> — Lapis 1 menentukan role per Tim. Lapis 2 (sparring) memilih 1 perwakilan individu. Pindahkan tim dengan tombol role, atau ubah perwakilan via dropdown.
                         </div>
                       )}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -688,26 +688,26 @@ export default function SessionManager({ initialSessions }: Props) {
                           const currentRep = slots.find((s) => s.representative)?.representative ?? null;
 
                           return (
-                            <div key={role} className="rounded-3xl border bg-white shadow-custom-sm overflow-hidden flex flex-col">
+                            <div key={role} className="rounded-2xl border-2 border-[#18181B] bg-white shadow-[3px_3px_0px_#18181B] overflow-hidden flex flex-col">
                               {/* Header */}
-                              <div className={`px-5 py-3 border-b ${colors.header} flex items-center justify-between`}>
+                              <div className={`px-4 sm:px-5 py-3 border-b-2 ${colors.header} flex items-center justify-between`}>
                                 <div>
-                                  <span className="font-heading font-extrabold text-sm">{role}</span>
-                                  <span className="font-body text-xs ml-2 opacity-70">{ROLE_LABELS[role]}</span>
+                                  <span className="font-display font-extrabold text-sm sm:text-base">{role}</span>
+                                  <span className="font-body text-xs ml-2 opacity-80">{ROLE_LABELS[role]}</span>
                                 </div>
-                                <span className={`px-2 py-0.5 rounded-full text-xs font-heading font-bold border ${colors.badge}`}>
+                                <span className={`px-2 py-0.5 rounded-full text-xs font-display font-bold border-2 ${colors.badge}`}>
                                   {slots.length} tim
                                 </span>
                               </div>
 
                               {/* Sparring Representative Box */}
                               {activeSession.session_type === 'sparring' && (
-                                <div className="p-3.5 bg-amber-50/60 border-b border-amber-200/60 flex items-center justify-between gap-2">
+                                <div className="p-3 bg-[#FFFDF0] border-b-2 border-[#18181B] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                   <div className="min-w-0">
-                                    <span className="font-heading font-bold text-xs text-amber-800 flex items-center gap-1">
-                                      ⭐ Perwakilan Sparring:
+                                    <span className="font-display font-bold text-xs text-[#18181B] flex items-center gap-1">
+                                      ⭐ Perwakilan:
                                     </span>
-                                    <span className="font-body text-xs text-amber-900 truncate block font-medium">
+                                    <span className="font-body text-xs text-[#18181B] truncate block font-bold">
                                       {currentRep ? currentRep.full_name : '— Belum Dipilih —'}
                                     </span>
                                   </div>
@@ -724,9 +724,9 @@ export default function SessionManager({ initialSessions }: Props) {
                                         }
                                       }}
                                       disabled={isPending && loadingAction === `rep-${activeSession.id}-${role}`}
-                                      className="text-xs font-heading rounded-xl border border-amber-300 px-2 py-1 bg-white text-amber-900 focus:outline-none focus:ring-2 focus:ring-amber-500/20 max-w-[200px] truncate"
+                                      className="text-xs font-display font-semibold rounded-xl border-2 border-[#18181B] px-2 py-1 bg-white text-[#18181B] focus:outline-none focus:border-[#FF5E36] max-w-full sm:max-w-[200px] truncate"
                                     >
-                                      <option value="__rerandomize__">🎲 Random Pick (Sesuai Aturan)</option>
+                                      <option value="__rerandomize__">🎲 Acak Ulang (Fair Algorithm)</option>
                                       <option value="">— Kosongkan Perwakilan —</option>
                                       <optgroup label="Pilih Anggota Manual">
                                         {allRoleMembers.map((m) => (
@@ -741,33 +741,33 @@ export default function SessionManager({ initialSessions }: Props) {
                               )}
 
                               {/* Teams List */}
-                              <div className="divide-y divide-border-main flex-1">
+                              <div className="divide-y-2 divide-[#18181B]/10 flex-1">
                                 {slots.length === 0 ? (
-                                  <p className="px-5 py-4 text-xs font-body text-fg-muted italic">Tidak ada tim.</p>
+                                  <p className="px-5 py-4 text-xs font-body text-[#9CA3AF] italic">Tidak ada tim.</p>
                                 ) : (
                                   slots.map((slot) => {
                                     const isLoading = loadingAction?.includes(slot.assignment_id ?? '');
                                     return (
-                                      <div key={slot.team_id} className="p-4 space-y-2 hover:bg-bg-surface/50 transition-colors">
+                                      <div key={slot.team_id} className="p-4 space-y-2 hover:bg-[#FAF8F5] transition-colors">
                                         <div className="flex items-center justify-between gap-2">
                                           <div className="flex items-center gap-2 min-w-0">
-                                            <div className={`w-8 h-8 rounded-xl flex items-center justify-center font-heading font-bold text-xs flex-shrink-0 ${colors.badge} border`}>
+                                            <div className={`w-7 h-7 rounded-lg flex items-center justify-center font-display font-extrabold text-xs shrink-0 ${colors.badge} border-2`}>
                                               {slot.team_name.charAt(0).toUpperCase()}
                                             </div>
-                                            <span className="font-heading font-bold text-sm text-fg-primary truncate">
+                                            <span className="font-display font-bold text-sm text-[#18181B] truncate">
                                               {slot.team_name}
                                             </span>
                                           </div>
 
                                           {!isSessionPublished && (
-                                            <div className="flex items-center gap-1 flex-shrink-0">
+                                            <div className="flex items-center gap-1 shrink-0">
                                               {BP_ROLES.filter((r) => r !== role).map((targetRole) => (
                                                 <button
                                                   key={targetRole}
                                                   title={`Pindah ${slot.team_name} ke ${targetRole}`}
                                                   disabled={isLoading}
                                                   onClick={() => handleOverrideTeam(slot, targetRole)}
-                                                  className={`w-7 h-7 rounded-lg text-[10px] font-heading font-bold border transition-all duration-150 hover:scale-105 disabled:opacity-40 ${ROLE_COLORS[targetRole].badge}`}
+                                                  className={`w-6 h-6 rounded-md text-[10px] font-display font-bold border-2 transition-all hover:scale-105 disabled:opacity-40 ${ROLE_COLORS[targetRole].badge}`}
                                                 >
                                                   {targetRole}
                                                 </button>
@@ -776,7 +776,7 @@ export default function SessionManager({ initialSessions }: Props) {
                                                 title="Hapus tim dari sesi"
                                                 disabled={isLoading}
                                                 onClick={() => handleRemoveTeam(slot, role)}
-                                                className="w-7 h-7 rounded-lg text-xs font-bold border bg-bg-surface border-border-main text-fg-muted hover:bg-red-50 hover:border-red-200 hover:text-red-600 transition-all duration-150 hover:scale-105 disabled:opacity-40"
+                                                className="w-6 h-6 rounded-md text-xs font-bold border-2 bg-[#FAF8F5] border-[#18181B] text-[#4B5563] hover:bg-[#FFF1F2] hover:text-[#E11D48] transition-all hover:scale-105 disabled:opacity-40 flex items-center justify-center"
                                               >
                                                 ✕
                                               </button>
@@ -787,17 +787,17 @@ export default function SessionManager({ initialSessions }: Props) {
                                         {/* Member badges inside team */}
                                         <div className="flex flex-wrap gap-1.5 pt-1">
                                           {slot.members.length === 0 ? (
-                                            <span className="text-[11px] font-body text-fg-muted italic">Tidak ada anggota hadir</span>
+                                            <span className="text-[11px] font-body text-[#9CA3AF] italic">Tidak ada anggota hadir</span>
                                           ) : (
                                             slot.members.map((m) => {
                                               const isRep = slot.representative?.member_id === m.member_id;
                                               return (
                                                 <span
                                                   key={m.member_id}
-                                                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-body border ${
+                                                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-body border-2 ${
                                                     isRep
-                                                      ? 'bg-amber-100 border-amber-300 text-amber-900 font-medium shadow-xs'
-                                                      : 'bg-bg-surface border-border-main text-fg-secondary'
+                                                      ? 'bg-[#FFF2EE] border-[#FF5E36] text-[#FF5E36] font-bold shadow-[1px_1px_0px_#18181B]'
+                                                      : 'bg-[#FAF8F5] border-[#18181B]/20 text-[#18181B]'
                                                   }`}
                                                 >
                                                   {isRep && <span>⭐</span>}
@@ -818,14 +818,14 @@ export default function SessionManager({ initialSessions }: Props) {
                       </div>
                     </>
                   ) : (
-                    <div className="rounded-3xl border border-dashed border-border-hover bg-bg-surface p-12 text-center">
-                      <div className="w-12 h-12 rounded-2xl bg-white border border-border-main flex items-center justify-center mx-auto mb-3 text-fg-muted">
+                    <div className="rounded-2xl border-2 border-dashed border-[#18181B]/30 bg-white p-12 text-center shadow-[3px_3px_0px_#18181B]">
+                      <div className="w-12 h-12 rounded-2xl bg-[#FAF8F5] border-2 border-[#18181B] flex items-center justify-center mx-auto mb-3 text-[#9CA3AF]">
                         <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                         </svg>
                       </div>
-                      <p className="font-heading font-semibold text-fg-primary text-sm mb-1">Belum ada rolling</p>
-                      <p className="font-body text-xs text-fg-muted">
+                      <p className="font-display font-bold text-[#18181B] text-sm mb-1">Belum ada rolling</p>
+                      <p className="font-body text-xs text-[#4B5563]">
                         {canGenerate
                           ? <>Klik <strong>Generate Rolling</strong> di atas untuk men-generate pembagian role berbasis tim otomatis.</>
                           : <>Tandai kehadiran di tab <strong>Kehadiran</strong> terlebih dahulu, lalu klik <strong>Generate Rolling</strong>.</>

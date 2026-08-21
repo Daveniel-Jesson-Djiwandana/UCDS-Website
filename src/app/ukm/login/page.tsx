@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useState, useTransition } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { loginMember, getGoogleOAuthUrl } from '../actions';
+import { SmallSparkle, SparkleDoodle, DebateMotifEmblem, WashiTape } from '@/components/handdrawn/Doodles';
 
 function UKMLoginPage() {
   const router = useRouter();
@@ -14,7 +15,9 @@ function UKMLoginPage() {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(oauthError ? 'Login Google gagal. Coba lagi.' : null);
+  const [error, setError] = useState<string | null>(
+    oauthError ? 'Login Google gagal. Coba lagi.' : null
+  );
   const [isPending, startTransition] = useTransition();
   const [isGooglePending, setIsGooglePending] = useState(false);
 
@@ -46,40 +49,70 @@ function UKMLoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-bg-main flex items-center justify-center px-4 py-12">
-      {/* Subtle background orb */}
+    <main className="min-h-screen bg-[#FAF8F5] flex items-center justify-center px-4 py-12 relative overflow-hidden">
+      {/* Dot-pattern background texture */}
       <div
-        className="fixed top-0 left-0 w-[600px] h-[500px] opacity-[0.04] blur-[100px] pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #0f766e 0%, transparent 70%)' }}
+        className="fixed inset-0 pointer-events-none opacity-[0.03]"
+        style={{
+          backgroundImage: 'radial-gradient(circle, #18181B 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
+        }}
       />
 
-      <div className="relative w-full max-w-sm">
+      {/* Floating decorative doodles */}
+      <span className="fixed top-12 left-8 animate-float opacity-30 pointer-events-none" style={{ animationDelay: '0s' }}>
+        <DebateMotifEmblem size={44} color="#18181B" accentColor="#FF5E36" />
+      </span>
+      <span className="fixed top-20 right-12 animate-float opacity-60 pointer-events-none" style={{ animationDelay: '1.2s' }}>
+        <SparkleDoodle size={28} color="#FF5E36" />
+      </span>
+      <span className="fixed bottom-16 right-10 animate-float opacity-30 pointer-events-none" style={{ animationDelay: '2s' }}>
+        <SmallSparkle size={22} color="#FACC15" />
+      </span>
+      <span className="fixed bottom-20 left-12 animate-float opacity-40 pointer-events-none" style={{ animationDelay: '2.8s' }}>
+        <SmallSparkle size={18} color="#FF5E36" />
+      </span>
+
+      <div className="relative w-full max-w-sm z-10">
         {/* Back link */}
         <Link
           href="/ukm"
-          className="inline-flex items-center gap-2 text-fg-muted hover:text-fg-primary font-body text-sm transition-colors duration-200 mb-8 group"
+          className="inline-flex items-center gap-2 text-[#4B5563] hover:text-[#18181B] font-display font-semibold text-sm transition-colors duration-200 mb-6 group"
         >
-          <svg className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg
+            className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5"
+            fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
+          >
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
           </svg>
           Kembali ke UKM UCDS
         </Link>
 
-        {/* Card */}
-        <div className="bg-white rounded-3xl border border-border-main shadow-[0_20px_60px_-10px_rgba(0,0,0,0.08)] p-8">
+        {/* Card with Polaroid style + ink border & offset shadow */}
+        <div className="relative bg-white border-2 border-[#18181B] shadow-[4px_4px_0px_#18181B] p-8 rounded-3xl">
+          {/* Washi tape accent at top */}
+          <WashiTape width={56} className="absolute -top-3 left-1/2 -translate-x-1/2" rotate="1deg" />
+
           {/* Header */}
-          <div className="mb-7">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-secondary-light border border-brand-secondary/20 text-brand-secondary text-[11px] font-semibold tracking-widest uppercase mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand-secondary" />
-              Member Area
+          <div className="mb-6 pt-1">
+            <div className="flex items-center gap-2 mb-3">
+              <SmallSparkle size={13} color="#FF5E36" />
+              <span className="font-display font-bold text-[10px] uppercase tracking-[0.2em] text-[#FF5E36]">
+                Area Member · UCDS
+              </span>
             </div>
-            <h1 className="font-heading font-extrabold text-2xl text-fg-primary mb-1">Masuk ke UCDS</h1>
-            <p className="font-body text-sm text-fg-muted">Selamat datang kembali, debater.</p>
+            <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-[#18181B] tracking-tight mb-1">
+              Masuk ke UCDS
+              <span className="text-[#FF5E36]">.</span>
+            </h1>
+            <p className="font-body text-xs sm:text-sm text-[#4B5563]">
+              Selamat datang kembali, debater. Siapkan argumenmu!
+            </p>
           </div>
 
-          {/* Error */}
+          {/* Error alert */}
           {error && (
-            <div className="mb-5 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 font-body text-sm">
+            <div className="mb-5 px-4 py-3 rounded-2xl bg-[#FFF1F2] border-2 border-[#18181B] text-[#E11D48] font-body text-xs font-bold shadow-[2px_2px_0px_#18181B]">
               {error}
             </div>
           )}
@@ -89,11 +122,11 @@ function UKMLoginPage() {
             type="button"
             onClick={handleGoogleLogin}
             disabled={isGooglePending || isPending}
-            className="w-full flex items-center justify-center gap-3 py-2.5 rounded-xl border border-border-main bg-white hover:bg-bg-surface text-fg-primary font-heading font-semibold text-sm transition-all duration-200 hover:border-border-hover hover:shadow-sm disabled:opacity-60 disabled:pointer-events-none mb-4"
+            className="w-full flex items-center justify-center gap-3 py-3 rounded-full border-2 border-[#18181B] bg-white hover:bg-[#FAF8F5] text-[#18181B] font-display font-bold text-sm transition-all duration-200 shadow-[2px_2px_0px_#18181B] hover:shadow-none hover:translate-x-[1px] hover:translate-y-[1px] disabled:opacity-60 disabled:pointer-events-none mb-4"
           >
             {isGooglePending ? (
               <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth={4} />
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
               </svg>
             ) : (
@@ -109,15 +142,15 @@ function UKMLoginPage() {
 
           {/* Divider */}
           <div className="flex items-center gap-3 mb-4">
-            <div className="flex-1 h-px bg-border-main" />
-            <span className="font-body text-xs text-fg-muted">atau masuk dengan email</span>
-            <div className="flex-1 h-px bg-border-main" />
+            <div className="flex-1 h-px bg-[#18181B]/15" />
+            <span className="font-body text-xs text-[#9CA3AF]">atau dengan email</span>
+            <div className="flex-1 h-px bg-[#18181B]/15" />
           </div>
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
-              <label htmlFor="ukm-login-email" className="font-heading font-medium text-sm text-fg-primary block">
+              <label htmlFor="ukm-login-email" className="font-display font-bold text-xs uppercase tracking-wider text-[#18181B] block">
                 Email
               </label>
               <input
@@ -125,14 +158,14 @@ function UKMLoginPage() {
                 type="email"
                 required
                 value={email}
-                onChange={e => setEmail(e.target.value)}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="email@student.ciputra.ac.id"
-                className="w-full px-4 py-2.5 rounded-xl border border-border-main bg-bg-surface text-fg-primary font-body text-sm placeholder:text-fg-muted focus:outline-none focus:border-brand-secondary focus:ring-2 focus:ring-brand-secondary/10 transition-colors"
+                className="w-full px-4 py-3 rounded-xl border-2 border-[#18181B] bg-[#FAF8F5] text-[#18181B] font-body text-sm placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#FF5E36] focus:ring-2 focus:ring-[#FF5E36]/20 transition-colors shadow-[1px_1px_0px_#18181B]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="ukm-login-password" className="font-heading font-medium text-sm text-fg-primary block">
+              <label htmlFor="ukm-login-password" className="font-display font-bold text-xs uppercase tracking-wider text-[#18181B] block">
                 Password
               </label>
               <input
@@ -140,33 +173,38 @@ function UKMLoginPage() {
                 type="password"
                 required
                 value={password}
-                onChange={e => setPassword(e.target.value)}
+                onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-4 py-2.5 rounded-xl border border-border-main bg-bg-surface text-fg-primary font-body text-sm placeholder:text-fg-muted focus:outline-none focus:border-brand-secondary focus:ring-2 focus:ring-brand-secondary/10 transition-colors"
+                className="w-full px-4 py-3 rounded-xl border-2 border-[#18181B] bg-[#FAF8F5] text-[#18181B] font-body text-sm placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#FF5E36] focus:ring-2 focus:ring-[#FF5E36]/20 transition-colors shadow-[1px_1px_0px_#18181B]"
               />
             </div>
 
             <button
               type="submit"
               disabled={isPending || isGooglePending}
-              className="w-full py-2.5 rounded-xl bg-brand-secondary hover:bg-brand-secondary-hover text-white font-heading font-semibold text-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-60 disabled:pointer-events-none focus:outline-none focus:ring-2 focus:ring-brand-secondary/40 focus:ring-offset-2"
+              className="w-full py-3.5 rounded-full bg-[#FF5E36] hover:bg-[#E84B25] text-white font-display font-bold text-sm transition-all duration-200 border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] hover:shadow-none hover:translate-x-[1px] hover:translate-y-[1px] active:translate-y-0 disabled:opacity-60 disabled:pointer-events-none focus:outline-none"
             >
               {isPending ? (
                 <span className="flex items-center justify-center gap-2">
                   <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth={4} />
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                   </svg>
                   Masuk…
                 </span>
-              ) : 'Masuk'}
+              ) : (
+                'Masuk →'
+              )}
             </button>
           </form>
 
           {/* Register link */}
-          <p className="mt-5 text-center font-body text-sm text-fg-muted">
+          <p className="mt-5 text-center font-body text-xs text-[#4B5563]">
             Belum punya akun?{' '}
-            <Link href="/ukm/register" className="text-brand-secondary hover:text-brand-secondary-hover font-semibold transition-colors duration-200">
+            <Link
+              href="/ukm/register"
+              className="text-[#FF5E36] hover:text-[#E84B25] font-display font-bold underline transition-colors duration-200"
+            >
               Daftar di sini
             </Link>
           </p>

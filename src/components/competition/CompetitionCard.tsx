@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useTransition } from 'react';
 import type { Competition, CompetitionStatus } from '@/lib/types';
 import { deleteCompetition } from '@/app/competition/actions';
+import { SmallSparkle } from '@/components/handdrawn/Doodles';
 
 interface CompetitionCardProps {
   competition: Competition;
@@ -11,16 +12,47 @@ interface CompetitionCardProps {
   onEdit: (c: Competition) => void;
 }
 
-const STATUS_CONFIG: Record<CompetitionStatus, { label: string; dot: string; bg: string; text: string }> = {
-  upcoming:  { label: 'Upcoming',  dot: 'bg-brand-primary',   bg: 'bg-brand-primary-light',   text: 'text-brand-primary'   },
-  ongoing:   { label: 'Ongoing',   dot: 'bg-green-500',       bg: 'bg-green-50',              text: 'text-green-700'       },
-  closed:    { label: 'Closed',    dot: 'bg-amber-500',       bg: 'bg-amber-50',              text: 'text-amber-700'       },
-  past:      { label: 'Past',      dot: 'bg-fg-muted',        bg: 'bg-bg-surface',            text: 'text-fg-muted'        },
+// Status config using new design palette
+const STATUS_CONFIG: Record<CompetitionStatus, {
+  label: string; dot: string; bg: string; text: string; border: string;
+}> = {
+  upcoming: {
+    label: 'Akan Datang',
+    dot: 'bg-[#2563EB]',
+    bg: 'bg-[#EFF6FF]',
+    text: 'text-[#1E3A8A]',
+    border: 'border-[#BFDBFE]',
+  },
+  ongoing: {
+    label: 'Sedang Berlangsung',
+    dot: 'bg-emerald-500',
+    bg: 'bg-emerald-50',
+    text: 'text-emerald-700',
+    border: 'border-emerald-200',
+  },
+  closed: {
+    label: 'Pendaftaran Ditutup',
+    dot: 'bg-amber-500',
+    bg: 'bg-amber-50',
+    text: 'text-amber-700',
+    border: 'border-amber-200',
+  },
+  past: {
+    label: 'Selesai',
+    dot: 'bg-[#9CA3AF]',
+    bg: 'bg-[#F4EFE6]',
+    text: 'text-[#4B5563]',
+    border: 'border-[#E5E0D8]',
+  },
 };
 
 function formatDateRange(start: string, end: string | null): string {
   const fmt = (d: string) =>
-    new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    new Date(d).toLocaleDateString('id-ID', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
   return end ? `${fmt(start)} – ${fmt(end)}` : fmt(start);
 }
 
@@ -35,44 +67,58 @@ export default function CompetitionCard({ competition: c, isAdmin, onEdit }: Com
     });
   }
 
-  return (
-    <div className="group relative flex flex-col h-full rounded-3xl border border-border-main bg-bg-surface hover:bg-white hover:border-brand-primary/20 hover:-translate-y-1.5 hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.10)] transition-all duration-400 ease-out overflow-hidden">
+  const isActive = c.status === 'upcoming' || c.status === 'ongoing';
 
-      {/* Color accent top bar */}
-      <div className={`absolute top-0 left-0 right-0 h-0.5 ${status.dot} opacity-0 group-hover:opacity-100 transition-opacity duration-400`} />
+  return (
+    <div className="group relative flex flex-col h-full bg-[#FFFDF9] border-2 border-[#E5E0D8] hover:border-[#18181B]/20 rounded-3xl hover:-translate-y-1.5 hover:shadow-[0_16px_48px_-12px_rgba(24,24,27,0.12)] transition-all duration-300 ease-out overflow-hidden">
+
+      {/* Top accent strip on hover */}
+      <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#FF5E36] opacity-0 group-hover:opacity-100 transition-all duration-300 scale-x-0 group-hover:scale-x-100" style={{ transformOrigin: 'left' }} />
+
+      {/* Floating sparkle on hover (decorative) */}
+      <SmallSparkle
+        size={14}
+        color="#FF5E36"
+        className="absolute top-4 right-4 opacity-0 group-hover:opacity-50 transition-opacity duration-300"
+      />
 
       <div className="flex flex-col flex-1 p-6">
         {/* Status + Category */}
         <div className="flex items-center gap-2 mb-4 flex-wrap">
-          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border ${status.bg} ${status.text} text-[11px] font-semibold tracking-wide font-heading`}
-            style={{ borderColor: 'transparent' }}>
-            <span className={`w-1.5 h-1.5 rounded-full ${status.dot} ${c.status === 'ongoing' ? 'animate-pulse' : ''}`} />
+          <span
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-display font-bold tracking-wide ${status.bg} ${status.text} ${status.border}`}
+          >
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${status.dot} ${
+                c.status === 'ongoing' ? 'animate-pulse' : ''
+              }`}
+            />
             {status.label}
           </span>
-          <span className="text-[11px] font-semibold font-heading text-fg-muted px-2.5 py-1 rounded-full bg-bg-surface border border-border-main">
+          <span className="text-[11px] font-display font-bold text-[#4B5563] px-2.5 py-1 rounded-full bg-[#F4EFE6] border border-[#E5E0D8]">
             {c.category}
           </span>
         </div>
 
         {/* Title */}
-        <h3 className="font-heading font-bold text-xl text-fg-primary leading-tight mb-1">
+        <h3 className="font-display font-bold text-xl text-[#18181B] leading-tight mb-1">
           {c.title}
         </h3>
         {c.subtitle && (
-          <p className="font-body text-sm text-fg-muted mb-3 leading-snug">{c.subtitle}</p>
+          <p className="font-body text-sm text-[#4B5563] mb-3 leading-snug">{c.subtitle}</p>
         )}
 
-        {/* Meta */}
+        {/* Meta rows */}
         <div className="space-y-1.5 mb-4">
-          <div className="flex items-center gap-2 text-sm text-fg-secondary font-body">
-            <svg className="w-4 h-4 text-fg-muted flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+          <div className="flex items-center gap-2 text-sm text-[#4B5563] font-body">
+            <svg className="w-4 h-4 text-[#9CA3AF] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
             <span>{formatDateRange(c.date_start, c.date_end)}</span>
           </div>
           {c.location && (
-            <div className="flex items-center gap-2 text-sm text-fg-secondary font-body">
-              <svg className="w-4 h-4 text-fg-muted flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+            <div className="flex items-center gap-2 text-sm text-[#4B5563] font-body">
+              <svg className="w-4 h-4 text-[#9CA3AF] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
@@ -80,44 +126,58 @@ export default function CompetitionCard({ competition: c, isAdmin, onEdit }: Com
             </div>
           )}
           {c.reg_open_date && (
-            <div className="flex items-center gap-2 text-sm text-fg-secondary font-body">
+            <div className="flex items-center gap-2 text-sm text-[#4B5563] font-body">
               <svg className="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <span>Reg. dibuka: {new Date(c.reg_open_date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+              <span>
+                Reg. dibuka:{' '}
+                {new Date(c.reg_open_date).toLocaleDateString('id-ID', {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric',
+                })}
+              </span>
             </div>
           )}
           {c.reg_deadline && (
-            <div className="flex items-center gap-2 text-sm text-fg-secondary font-body">
+            <div className="flex items-center gap-2 text-sm text-[#4B5563] font-body">
               <svg className="w-4 h-4 text-amber-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <span>Deadline: {new Date(c.reg_deadline).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+              <span>
+                Deadline:{' '}
+                {new Date(c.reg_deadline).toLocaleDateString('id-ID', {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric',
+                })}
+              </span>
             </div>
           )}
         </div>
 
         {/* Description snippet */}
         {c.description && (
-          <p className="font-body text-sm text-fg-secondary leading-relaxed mb-5 line-clamp-2 flex-1">
+          <p className="font-body text-sm text-[#4B5563] leading-relaxed mb-5 line-clamp-2 flex-1">
             {c.description}
           </p>
         )}
 
-        {/* CTA Row */}
+        {/* CTA row */}
         <div className="flex items-center gap-3 mt-auto pt-2">
           <Link
             href={`/competition/${c.id}`}
-            className="flex-1 text-center py-2.5 rounded-xl bg-brand-primary-light text-brand-primary hover:bg-brand-primary hover:text-white font-heading font-semibold text-sm transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-brand-primary/40 focus:ring-offset-2"
+            className="flex-1 text-center py-2.5 rounded-full border-2 border-[#18181B] text-[#18181B] hover:bg-[#18181B] hover:text-white font-display font-bold text-sm transition-all duration-200 focus:outline-none"
           >
             Lihat Detail
           </Link>
-          {c.reg_link && c.status !== 'past' && c.status !== 'closed' && (
+          {isActive && c.reg_link && (
             <a
               href={c.reg_link}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 text-center py-2.5 rounded-xl bg-brand-primary text-white hover:bg-brand-primary-hover font-heading font-semibold text-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand-primary/40 focus:ring-offset-2"
+              className="flex-1 text-center py-2.5 rounded-full bg-[#FF5E36] text-white hover:bg-[#E84B25] font-display font-bold text-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus:outline-none"
             >
               Daftar Sekarang
             </a>
@@ -125,12 +185,12 @@ export default function CompetitionCard({ competition: c, isAdmin, onEdit }: Com
         </div>
       </div>
 
-      {/* Admin controls (visible only when isAdmin) */}
+      {/* Admin controls */}
       {isAdmin && (
-        <div className="flex items-center gap-2 px-6 py-3 border-t border-border-main bg-bg-surface/50">
+        <div className="flex items-center gap-2 px-6 py-3 border-t-2 border-[#E5E0D8] bg-[#F4EFE6]">
           <button
             onClick={() => onEdit(c)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold font-heading text-brand-secondary hover:bg-brand-secondary-light transition-colors duration-200"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-display font-bold text-[#0D9488] hover:bg-[#F0FDFA] transition-colors duration-200"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -140,7 +200,7 @@ export default function CompetitionCard({ competition: c, isAdmin, onEdit }: Com
           <button
             onClick={handleDelete}
             disabled={isPending}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold font-heading text-red-600 hover:bg-red-50 transition-colors duration-200 disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-display font-bold text-red-600 hover:bg-red-50 transition-colors duration-200 disabled:opacity-50"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />

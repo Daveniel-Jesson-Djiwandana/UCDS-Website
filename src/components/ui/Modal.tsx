@@ -49,31 +49,31 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md' }:
     >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-fg-primary/20 backdrop-blur-sm"
+        className="absolute inset-0 bg-[#18181B]/40 backdrop-blur-sm"
         onClick={onClose}
       />
 
       {/* Panel */}
       <div
-        className={`relative w-full ${sizeClass} bg-white rounded-3xl border border-border-main shadow-[0_24px_64px_-12px_rgba(0,0,0,0.18)] flex flex-col max-h-[90vh]`}
+        className={`relative w-full ${sizeClass} bg-[#FFFDF9] rounded-3xl border-2 border-[#E5E0D8] shadow-[0_24px_64px_-12px_rgba(24,24,27,0.22)] flex flex-col max-h-[90vh] overflow-hidden`}
         style={{ animation: 'modal-up 0.22s ease-out both' }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-border-main flex-shrink-0">
-          <h3 className="font-heading font-bold text-lg text-fg-primary">{title}</h3>
+        <div className="flex items-center justify-between px-6 py-5 border-b-2 border-[#E5E0D8] bg-[#FAF8F5] flex-shrink-0">
+          <h3 className="font-display font-extrabold text-lg text-[#18181B] tracking-tight">{title}</h3>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-fg-muted hover:text-fg-primary hover:bg-bg-surface-hover transition-all duration-200"
-            aria-label="Close modal"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[#9CA3AF] hover:text-[#18181B] hover:bg-[#E5E0D8]/40 transition-all duration-200"
+            aria-label="Tutup modal"
           >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
         {/* Content */}
-        <div className="px-6 py-6 overflow-y-auto flex-1">
+        <div className="px-6 py-6 overflow-y-auto flex-1 bg-[#FFFDF9]">
           {children}
         </div>
       </div>

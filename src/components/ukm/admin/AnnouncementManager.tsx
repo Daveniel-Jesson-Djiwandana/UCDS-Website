@@ -193,10 +193,10 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
       {/* ─── Flash Messages ─── */}
       {(error || successMsg) && (
         <div
-          className={`p-4 rounded-2xl border text-sm font-body flex items-center justify-between transition-all ${
+          className={`p-4 rounded-2xl border-2 border-[#18181B] text-xs sm:text-sm font-body font-bold flex items-center justify-between shadow-[3px_3px_0px_#18181B] ${
             error
-              ? 'bg-red-50 border-red-200 text-red-700'
-              : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+              ? 'bg-[#FFF1F2] text-[#E11D48]'
+              : 'bg-[#F0FDFA] text-[#0D9488]'
           }`}
         >
           <span>{error || successMsg}</span>
@@ -205,7 +205,7 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
               setError(null);
               setSuccessMsg(null);
             }}
-            className="font-bold ml-4 hover:opacity-70"
+            className="font-bold ml-4 p-1 hover:opacity-70"
           >
             ✕
           </button>
@@ -213,7 +213,7 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
       )}
 
       {/* ─── Top Bar: Create Button & Search/Filter ─── */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 flex-wrap">
         <button
           onClick={() => {
             if (showForm && !editingId) {
@@ -223,7 +223,7 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
               setShowForm(true);
             }
           }}
-          className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-brand-secondary text-white font-heading font-semibold text-sm hover:bg-brand-secondary-hover transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+          className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF5E36] text-white font-display font-bold text-xs sm:text-sm border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] hover:bg-[#E84B25] hover:shadow-none hover:translate-x-[1px] hover:translate-y-[1px] active:translate-y-0 transition-all duration-200"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -231,7 +231,7 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
           {showForm && !editingId ? 'Tutup Form' : 'Tambah Pengumuman Baru'}
         </button>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
           {/* Search */}
           <div className="relative">
             <input
@@ -239,10 +239,10 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
               placeholder="Cari pengumuman..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full sm:w-64 pl-9 pr-4 py-2 rounded-xl border border-border-main text-xs font-body text-fg-primary focus:outline-none focus:border-brand-secondary focus:ring-2 focus:ring-brand-secondary/10 bg-white"
+              className="w-full sm:w-60 pl-9 pr-4 py-2 rounded-xl border-2 border-[#18181B] text-xs font-body text-[#18181B] focus:outline-none focus:border-[#FF5E36] bg-white shadow-[2px_2px_0px_#18181B]"
             />
             <svg
-              className="w-4 h-4 text-fg-muted absolute left-3 top-2.5"
+              className="w-4 h-4 text-[#9CA3AF] absolute left-3 top-2.5"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -256,7 +256,7 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
           <select
             value={filterActive}
             onChange={(e) => setFilterActive(e.target.value as 'all' | 'active' | 'inactive')}
-            className="px-3 py-2 rounded-xl border border-border-main text-xs font-heading text-fg-primary bg-white focus:outline-none focus:border-brand-secondary"
+            className="px-3 py-2 rounded-xl border-2 border-[#18181B] text-xs font-display font-bold text-[#18181B] bg-white focus:outline-none focus:border-[#FF5E36] shadow-[2px_2px_0px_#18181B]"
           >
             <option value="all">Semua Status ({announcements.length})</option>
             <option value="active">Aktif ({announcements.filter((a) => a.is_active).length})</option>
@@ -269,17 +269,17 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-3xl border border-brand-secondary/30 bg-white p-6 shadow-custom-sm space-y-4 transition-all"
+          className="rounded-2xl border-2 border-[#18181B] bg-white p-5 sm:p-6 shadow-[4px_4px_0px_#18181B] space-y-4"
         >
-          <div className="flex items-center justify-between border-b border-border-main pb-3">
-            <h3 className="font-heading font-bold text-fg-primary text-base flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-brand-secondary" />
+          <div className="flex items-center justify-between border-b-2 border-[#18181B]/10 pb-3">
+            <h3 className="font-display font-bold text-[#18181B] text-base flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#FF5E36]" />
               {editingId ? 'Edit Pengumuman / Quiz' : 'Pengumuman / Quiz Baru'}
             </h3>
             <button
               type="button"
               onClick={resetForm}
-              className="text-fg-muted hover:text-fg-primary font-heading text-xs"
+              className="text-[#4B5563] hover:text-[#18181B] font-display font-semibold text-xs p-1"
             >
               ✕ Batal
             </button>
@@ -287,8 +287,8 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="font-body text-xs font-semibold text-fg-primary block mb-1">
-                Judul Pengumuman / Quiz *
+              <label className="font-display text-xs font-bold text-[#18181B] block mb-1">
+                Judul Pengumuman / Quiz <span className="text-[#FF5E36]">*</span>
               </label>
               <input
                 type="text"
@@ -296,28 +296,28 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
                 placeholder="Contoh: Quiz Rulebook Sparring Mingguan #1"
                 value={formTitle}
                 onChange={(e) => setFormTitle(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-border-main text-sm font-body text-fg-primary focus:outline-none focus:border-brand-secondary focus:ring-2 focus:ring-brand-secondary/10"
+                className="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#18181B] text-sm font-body text-[#18181B] focus:outline-none focus:border-[#FF5E36] shadow-[1px_1px_0px_#18181B]"
               />
             </div>
 
             <div>
-              <label className="font-body text-xs font-semibold text-fg-primary block mb-1">
-                Link URL (Google Form, Notion, Drive, dll) *
+              <label className="font-display text-xs font-bold text-[#18181B] block mb-1">
+                Link URL (Google Form, Notion, Drive, dll) <span className="text-[#FF5E36]">*</span>
               </label>
               <input
                 type="text"
                 required
-                placeholder="https://forms.google.com/ atau www.google.com"
+                placeholder="https://forms.google.com/..."
                 value={formLinkUrl}
                 onChange={(e) => setFormLinkUrl(e.target.value)}
                 onBlur={() => setFormLinkUrl(normalizeUrl(formLinkUrl))}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-border-main text-sm font-body text-fg-primary focus:outline-none focus:border-brand-secondary focus:ring-2 focus:ring-brand-secondary/10"
+                className="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#18181B] text-sm font-body text-[#18181B] focus:outline-none focus:border-[#FF5E36] shadow-[1px_1px_0px_#18181B]"
               />
             </div>
           </div>
 
           <div>
-            <label className="font-body text-xs font-semibold text-fg-primary block mb-1">
+            <label className="font-display text-xs font-bold text-[#18181B] block mb-1">
               Deskripsi / Petunjuk (Opsional)
             </label>
             <textarea
@@ -325,35 +325,35 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
               placeholder="Jelaskan secara singkat mengenai quiz atau pengumuman ini..."
               value={formDescription}
               onChange={(e) => setFormDescription(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-border-main text-sm font-body text-fg-primary placeholder:text-fg-muted focus:outline-none focus:border-brand-secondary focus:ring-2 focus:ring-brand-secondary/10 resize-none"
+              className="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#18181B] text-sm font-body text-[#18181B] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#FF5E36] resize-none shadow-[1px_1px_0px_#18181B]"
             />
           </div>
 
-          <div className="flex items-center justify-between pt-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
             <label className="flex items-center gap-2 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={formIsActive}
                 onChange={(e) => setFormIsActive(e.target.checked)}
-                className="w-4 h-4 rounded text-brand-secondary focus:ring-brand-secondary border-border-main"
+                className="w-4 h-4 rounded text-[#FF5E36] focus:ring-[#FF5E36] border-2 border-[#18181B]"
               />
-              <span className="font-heading text-xs font-medium text-fg-primary">
+              <span className="font-display text-xs font-semibold text-[#18181B]">
                 Aktifkan sekarang (tampilkan di dashboard member)
               </span>
             </label>
 
-            <div className="flex gap-2">
+            <div className="flex gap-2 self-end sm:self-auto">
               <button
                 type="button"
                 onClick={resetForm}
-                className="px-4 py-2 rounded-xl border border-border-main text-fg-muted font-heading text-xs hover:border-border-hover transition-all"
+                className="px-4 py-2 rounded-xl border-2 border-[#18181B] text-[#4B5563] font-display font-semibold text-xs hover:bg-[#FAF8F5] transition-all"
               >
                 Batal
               </button>
               <button
                 type="submit"
                 disabled={isPending && loadingAction === 'submit'}
-                className="px-5 py-2 rounded-xl bg-brand-secondary text-white font-heading font-semibold text-xs hover:bg-brand-secondary-hover transition-all disabled:opacity-50"
+                className="px-5 py-2 rounded-xl bg-[#FF5E36] text-white border-2 border-[#18181B] font-display font-bold text-xs hover:bg-[#E84B25] shadow-[2px_2px_0px_#18181B] active:translate-y-0.5 transition-all disabled:opacity-50"
               >
                 {loadingAction === 'submit'
                   ? 'Menyimpan...'
@@ -368,18 +368,18 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
 
       {/* ─── List Cards ─── */}
       {filtered.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-border-hover bg-bg-surface p-12 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-white border border-border-main flex items-center justify-center mx-auto mb-3 text-fg-muted">
+        <div className="rounded-2xl border-2 border-dashed border-[#18181B]/30 bg-[#FAF8F5] p-12 text-center">
+          <div className="w-12 h-12 rounded-2xl bg-white border-2 border-[#18181B] flex items-center justify-center mx-auto mb-3 text-[#9CA3AF]">
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
             </svg>
           </div>
-          <p className="font-heading font-semibold text-fg-primary text-sm mb-1">
+          <p className="font-display font-bold text-[#18181B] text-sm mb-1">
             {search || filterActive !== 'all'
               ? 'Tidak ada pengumuman yang sesuai filter'
               : 'Belum ada pengumuman atau quiz'}
           </p>
-          <p className="font-body text-xs text-fg-muted max-w-sm mx-auto">
+          <p className="font-body text-xs text-[#4B5563] max-w-sm mx-auto">
             Klik tombol &ldquo;Tambah Pengumuman Baru&rdquo; di atas untuk membuat pengumuman atau quiz baru bagi anggota.
           </p>
         </div>
@@ -390,22 +390,22 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
             return (
               <div
                 key={item.id}
-                className={`rounded-3xl border bg-white p-5 shadow-custom-sm flex flex-col justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
-                  item.is_active ? 'border-border-main' : 'border-slate-200 opacity-75 bg-slate-50/50'
+                className={`rounded-2xl border-2 border-[#18181B] bg-white p-5 shadow-[3px_3px_0px_#18181B] flex flex-col justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#18181B] ${
+                  item.is_active ? '' : 'opacity-70 bg-[#FAF8F5]'
                 }`}
               >
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <span
-                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-heading font-bold uppercase tracking-wider border ${
+                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-display font-bold uppercase tracking-wider border-2 ${
                         item.is_active
-                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                          : 'bg-slate-100 text-slate-500 border-slate-200'
+                          ? 'bg-[#F0FDFA] text-[#0D9488] border-[#0D9488]'
+                          : 'bg-[#FAF8F5] text-[#9CA3AF] border-[#18181B]/20'
                       }`}
                     >
                       {item.is_active ? '✓ Aktif' : '○ Non-Aktif'}
                     </span>
-                    <span className="font-body text-[11px] text-fg-muted">
+                    <span className="font-body text-[11px] text-[#4B5563]">
                       {new Date(item.created_at).toLocaleDateString('id-ID', {
                         day: 'numeric',
                         month: 'short',
@@ -414,12 +414,12 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
                     </span>
                   </div>
 
-                  <h4 className="font-heading font-extrabold text-base text-fg-primary leading-snug">
+                  <h4 className="font-display font-extrabold text-base text-[#18181B] leading-snug">
                     {item.title}
                   </h4>
 
                   {item.description && (
-                    <p className="font-body text-xs text-fg-secondary leading-relaxed line-clamp-3">
+                    <p className="font-body text-xs text-[#4B5563] leading-relaxed line-clamp-3">
                       {item.description}
                     </p>
                   )}
@@ -428,24 +428,24 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
                     href={item.link_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-heading font-semibold text-brand-secondary hover:underline break-all pt-1"
+                    className="inline-flex items-center gap-1.5 text-xs font-display font-bold text-[#FF5E36] hover:underline break-all pt-1"
                   >
                     <span>🔗 {item.link_url}</span>
-                    <svg className="w-3 h-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <svg className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                     </svg>
                   </a>
                 </div>
 
                 {/* Actions bottom bar */}
-                <div className="flex items-center justify-between border-t border-border-main pt-3 text-xs">
+                <div className="flex items-center justify-between border-t-2 border-[#18181B]/10 pt-3 text-xs">
                   <button
                     onClick={() => handleToggle(item)}
                     disabled={isToggling || isPending}
-                    className={`font-heading font-semibold px-3 py-1 rounded-xl border transition-all ${
+                    className={`font-display font-bold px-3 py-1 rounded-xl border-2 transition-all ${
                       item.is_active
-                        ? 'border-slate-300 text-slate-600 hover:bg-slate-100'
-                        : 'border-emerald-300 text-emerald-700 bg-emerald-50 hover:bg-emerald-100'
+                        ? 'border-[#18181B] text-[#4B5563] hover:bg-[#FFF1F2] hover:text-[#E11D48]'
+                        : 'border-[#0D9488] text-[#0D9488] bg-[#F0FDFA] hover:bg-[#CCFBF1]'
                     }`}
                   >
                     {isToggling ? '...' : item.is_active ? 'Nonaktifkan' : 'Aktifkan'}
@@ -454,13 +454,13 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => startEdit(item)}
-                      className="px-3 py-1 rounded-xl border border-border-main text-fg-secondary hover:text-fg-primary hover:border-border-hover font-heading font-medium transition-colors"
+                      className="px-3 py-1 rounded-xl border-2 border-[#18181B] text-[#18181B] hover:bg-[#FAF8F5] font-display font-bold transition-colors"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => setDeletingItem(item)}
-                      className="px-3 py-1 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 font-heading font-medium transition-colors"
+                      className="px-3 py-1 rounded-xl border-2 border-[#E11D48] text-[#E11D48] hover:bg-[#FFF1F2] font-display font-bold transition-colors"
                     >
                       Hapus
                     </button>
@@ -474,30 +474,30 @@ export default function AnnouncementManager({ initialAnnouncements }: Props) {
 
       {/* ─── Delete Confirmation Modal ─── */}
       {deletingItem && (
-        <div className="fixed inset-0 z-50 bg-fg-primary/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-border-main space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto">
+        <div className="fixed inset-0 z-50 bg-[#18181B]/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl p-6 max-w-sm w-full shadow-[6px_6px_0px_#18181B] border-2 border-[#18181B] space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#FFF1F2] border-2 border-[#18181B] text-[#E11D48] flex items-center justify-center mx-auto shadow-[2px_2px_0px_#18181B]">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
               </svg>
             </div>
             <div className="text-center">
-              <h4 className="font-heading font-bold text-fg-primary text-base">Hapus Pengumuman?</h4>
-              <p className="font-body text-xs text-fg-muted mt-1">
+              <h4 className="font-display font-extrabold text-[#18181B] text-base">Hapus Pengumuman?</h4>
+              <p className="font-body text-xs text-[#4B5563] mt-1 leading-relaxed">
                 Apakah Anda yakin ingin menghapus <strong>&ldquo;{deletingItem.title}&rdquo;</strong>? Pengumuman ini akan hilang dari dashboard member.
               </p>
             </div>
             <div className="flex gap-2 pt-2">
               <button
                 onClick={() => setDeletingItem(null)}
-                className="flex-1 py-2.5 rounded-xl border border-border-main text-fg-muted font-heading font-semibold text-xs hover:border-border-hover transition-all"
+                className="flex-1 py-2.5 rounded-xl border-2 border-[#18181B] text-[#4B5563] font-display font-bold text-xs hover:bg-[#FAF8F5] transition-all"
               >
                 Batal
               </button>
               <button
                 onClick={confirmDelete}
                 disabled={loadingAction === 'delete-' + deletingItem.id}
-                className="flex-1 py-2.5 rounded-xl bg-red-600 text-white font-heading font-semibold text-xs hover:bg-red-700 transition-all disabled:opacity-50"
+                className="flex-1 py-2.5 rounded-xl bg-[#E11D48] text-white border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B] font-display font-bold text-xs hover:bg-[#BE123C] transition-all disabled:opacity-50"
               >
                 {loadingAction === 'delete-' + deletingItem.id ? 'Hapus...' : 'Ya, Hapus'}
               </button>

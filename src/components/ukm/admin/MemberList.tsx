@@ -215,13 +215,13 @@ export default function MemberList({ initialMembers, initialTeams }: MemberListP
     <div className="space-y-6">
       {/* ─── Flash Messages ─── */}
       {(errorMessage || successMessage) && (
-        <div className={`p-4 rounded-2xl border text-sm font-body flex items-center justify-between ${
-          errorMessage ? 'bg-red-50 border-red-200 text-red-700' : 'bg-teal-50 border-teal-200 text-teal-700'
+        <div className={`p-4 rounded-2xl border-2 border-[#18181B] text-xs sm:text-sm font-body font-bold flex items-center justify-between shadow-[3px_3px_0px_#18181B] ${
+          errorMessage ? 'bg-[#FFF1F2] text-[#E11D48]' : 'bg-[#F0FDFA] text-[#0D9488]'
         }`}>
           <span>{errorMessage ?? successMessage}</span>
           <button
             onClick={() => { setErrorMessage(null); setSuccessMessage(null); }}
-            className="font-bold ml-4"
+            className="font-bold ml-4 p-1"
           >
             ✕
           </button>
@@ -229,54 +229,54 @@ export default function MemberList({ initialMembers, initialTeams }: MemberListP
       )}
 
       {/* ─── Metric Cards ─── */}
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div className="rounded-3xl border border-border-main bg-white p-5 flex items-center justify-between shadow-custom-sm">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="rounded-2xl border-2 border-[#18181B] bg-white p-4 sm:p-5 flex items-center justify-between shadow-[3px_3px_0px_#18181B]">
           <div>
-            <span className="font-body text-xs text-fg-muted block mb-0.5">Total Terdaftar</span>
-            <span className="font-heading text-2xl font-extrabold text-fg-primary">{members.length}</span>
+            <span className="font-body text-[10px] sm:text-xs text-[#4B5563] block mb-0.5">Total Terdaftar</span>
+            <span className="font-display text-xl sm:text-2xl font-extrabold text-[#18181B]">{members.length}</span>
           </div>
-          <div className="w-10 h-10 rounded-2xl bg-bg-surface border border-border-main flex items-center justify-center text-fg-muted">
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FAF8F5] border-2 border-[#18181B] flex items-center justify-center text-[#18181B] shrink-0">
+            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
           </div>
         </div>
 
-        <div className="rounded-3xl border border-border-main bg-white p-5 flex items-center justify-between shadow-custom-sm">
+        <div className="rounded-2xl border-2 border-[#18181B] bg-white p-4 sm:p-5 flex items-center justify-between shadow-[3px_3px_0px_#18181B]">
           <div>
-            <span className="font-body text-xs text-fg-muted block mb-0.5">Aktif (Home League)</span>
-            <span className="font-heading text-2xl font-extrabold text-brand-secondary">{activeCount}</span>
+            <span className="font-body text-[10px] sm:text-xs text-[#4B5563] block mb-0.5">Aktif (Home League)</span>
+            <span className="font-display text-xl sm:text-2xl font-extrabold text-[#0D9488]">{activeCount}</span>
           </div>
-          <div className="w-10 h-10 rounded-2xl bg-brand-secondary-light border border-brand-secondary/20 flex items-center justify-center text-brand-secondary">
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F0FDFA] border-2 border-[#18181B] flex items-center justify-center text-[#0D9488] shrink-0">
+            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </div>
         </div>
 
-        <div className="rounded-3xl border border-border-main bg-white p-5 flex items-center justify-between shadow-custom-sm">
+        <div className="rounded-2xl border-2 border-[#18181B] bg-white p-4 sm:p-5 flex items-center justify-between shadow-[3px_3px_0px_#18181B]">
           <div>
-            <span className="font-body text-xs text-fg-muted block mb-0.5">Tidak Aktif</span>
-            <span className="font-heading text-2xl font-extrabold text-fg-muted">{inactiveCount}</span>
+            <span className="font-body text-[10px] sm:text-xs text-[#4B5563] block mb-0.5">Tidak Aktif</span>
+            <span className="font-display text-xl sm:text-2xl font-extrabold text-[#9CA3AF]">{inactiveCount}</span>
           </div>
-          <div className="w-10 h-10 rounded-2xl bg-bg-surface border border-border-main flex items-center justify-center text-fg-muted">
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FAF8F5] border-2 border-[#18181B] flex items-center justify-center text-[#9CA3AF] shrink-0">
+            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
             </svg>
           </div>
         </div>
 
-        <div className="rounded-3xl border border-border-main bg-white p-5 flex items-center justify-between shadow-custom-sm">
+        <div className="rounded-2xl border-2 border-[#18181B] bg-white p-4 sm:p-5 flex items-center justify-between shadow-[3px_3px_0px_#18181B]">
           <div>
-            <span className="font-body text-xs text-fg-muted block mb-0.5">Total Tim</span>
-            <span className="font-heading text-2xl font-extrabold text-brand-primary">{teams.length}</span>
+            <span className="font-body text-[10px] sm:text-xs text-[#4B5563] block mb-0.5">Total Tim</span>
+            <span className="font-display text-xl sm:text-2xl font-extrabold text-[#FF5E36]">{teams.length}</span>
           </div>
           <button
             onClick={() => setShowTeamManager((v) => !v)}
-            className="w-10 h-10 rounded-2xl bg-brand-primary-light border border-brand-primary/20 flex items-center justify-center text-brand-primary hover:bg-brand-primary hover:text-white transition-all duration-200"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FFF2EE] border-2 border-[#18181B] text-[#FF5E36] hover:bg-[#FF5E36] hover:text-white transition-all duration-200 flex items-center justify-center shrink-0 shadow-[1px_1px_0px_#18181B] active:translate-y-0.5"
             title="Kelola Tim"
           >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
@@ -286,41 +286,41 @@ export default function MemberList({ initialMembers, initialTeams }: MemberListP
 
       {/* ─── Team Manager Panel ─── */}
       {showTeamManager && (
-        <div className="rounded-3xl border border-border-main bg-white shadow-custom-sm overflow-hidden">
-          <div className="px-6 py-4 border-b border-border-main bg-bg-surface/50 flex items-center justify-between">
+        <div className="rounded-2xl border-2 border-[#18181B] bg-white shadow-[4px_4px_0px_#18181B] overflow-hidden">
+          <div className="px-5 py-4 border-b-2 border-[#18181B] bg-[#FAF8F5] flex items-center justify-between">
             <div>
-              <h3 className="font-heading font-bold text-fg-primary text-sm">Kelola Tim</h3>
-              <p className="font-body text-xs text-fg-muted mt-0.5">
-                Tambah, rename, atau hapus tim. Assign anggota ke tim via dropdown di tabel anggota.
+              <h3 className="font-display font-extrabold text-[#18181B] text-sm">Kelola Tim Home League</h3>
+              <p className="font-body text-xs text-[#4B5563] mt-0.5">
+                Tambah, ubah nama, atau hapus tim. Penetapan anggota dilakukan via dropdown di tabel anggota.
               </p>
             </div>
             <button
               onClick={() => setShowTeamManager(false)}
-              className="text-fg-muted hover:text-fg-primary font-bold"
+              className="text-[#4B5563] hover:text-[#18181B] font-bold p-1"
             >
               ✕
             </button>
           </div>
 
-          <div className="p-6 space-y-4">
+          <div className="p-5 sm:p-6 space-y-4">
             {/* Add team form */}
-            <div className="flex gap-2">
+            <div className="flex flex-col sm:flex-row gap-2">
               <input
                 type="text"
                 value={newTeamName}
                 onChange={(e) => setNewTeamName(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter') handleCreateTeam(); }}
-                placeholder="Nama tim baru (cth: Tim A)"
-                className="flex-1 px-3 py-2 rounded-xl border border-border-main text-sm font-body text-fg-primary placeholder:text-fg-muted focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 transition-all"
+                placeholder="Nama tim baru (cth: Tim Alpha)"
+                className="flex-1 px-4 py-2.5 rounded-xl border-2 border-[#18181B] text-sm font-body text-[#18181B] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#FF5E36] focus:ring-2 focus:ring-[#FF5E36]/20 shadow-[1px_1px_0px_#18181B]"
               />
               <button
                 onClick={handleCreateTeam}
                 disabled={teamLoadingId === 'create' || isPending}
-                className="px-4 py-2 rounded-xl bg-brand-primary text-white font-heading font-semibold text-sm hover:bg-brand-primary-hover transition-all disabled:opacity-50 flex items-center gap-1.5"
+                className="px-5 py-2.5 rounded-xl bg-[#FF5E36] text-white border-2 border-[#18181B] font-display font-bold text-xs sm:text-sm hover:bg-[#E84B25] transition-all shadow-[2px_2px_0px_#18181B] active:translate-y-0.5 disabled:opacity-50 flex items-center justify-center gap-1.5 shrink-0"
               >
                 {teamLoadingId === 'create' ? (
                   <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth={4} />
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                   </svg>
                 ) : (
@@ -334,69 +334,71 @@ export default function MemberList({ initialMembers, initialTeams }: MemberListP
 
             {/* Teams list */}
             {teams.length === 0 ? (
-              <p className="text-center font-body text-sm text-fg-muted py-4">
+              <p className="text-center font-body text-xs text-[#4B5563] py-4">
                 Belum ada tim. Buat tim pertama di atas.
               </p>
             ) : (
-              <div className="divide-y divide-border-main rounded-2xl border border-border-main overflow-hidden">
+              <div className="divide-y-2 divide-[#18181B]/10 rounded-xl border-2 border-[#18181B] overflow-hidden">
                 {teams.map((team) => {
                   const memberCount = members.filter((m) => m.team_id === team.id).length;
                   const isEditing = editingTeam?.id === team.id;
                   return (
-                    <div key={team.id} className="flex items-center gap-3 px-4 py-3 bg-white hover:bg-bg-surface/50 transition-colors">
-                      <div className="w-8 h-8 rounded-xl bg-brand-primary-light border border-brand-primary/20 flex items-center justify-center text-brand-primary font-heading font-bold text-xs flex-shrink-0">
-                        {team.name.charAt(0).toUpperCase()}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        {isEditing ? (
-                          <div className="flex gap-2">
-                            <input
-                              type="text"
-                              value={editingTeam.name}
-                              onChange={(e) => setEditingTeam({ ...editingTeam, name: e.target.value })}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter') handleUpdateTeam();
-                                if (e.key === 'Escape') setEditingTeam(null);
-                              }}
-                              autoFocus
-                              className="flex-1 px-2 py-1 rounded-lg border border-border-main text-sm font-body text-fg-primary focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/10"
-                            />
-                            <button
-                              onClick={handleUpdateTeam}
-                              disabled={teamLoadingId === 'edit-' + team.id}
-                              className="px-2.5 py-1 rounded-lg bg-brand-secondary text-white font-heading font-semibold text-xs hover:bg-brand-secondary-hover transition-all disabled:opacity-50"
-                            >
-                              Simpan
-                            </button>
-                            <button
-                              onClick={() => setEditingTeam(null)}
-                              className="px-2.5 py-1 rounded-lg border border-border-main text-fg-muted font-heading text-xs hover:text-fg-primary transition-all"
-                            >
-                              Batal
-                            </button>
-                          </div>
-                        ) : (
-                          <div>
-                            <span className="font-heading font-semibold text-sm text-fg-primary">{team.name}</span>
-                            <span className="ml-2 text-xs font-body text-fg-muted">({memberCount} anggota)</span>
-                            {team.leader_name && (
-                              <span className="ml-2 px-2 py-0.5 rounded-full bg-brand-secondary-light text-brand-secondary text-[10px] font-heading font-semibold border border-brand-secondary/20">
-                                👑 Ketua: {team.leader_name}
-                              </span>
-                            )}
-                          </div>
-                        )}
+                    <div key={team.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 bg-white hover:bg-[#FAF8F5] transition-colors">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-8 h-8 rounded-lg bg-[#FFF2EE] border-2 border-[#18181B] flex items-center justify-center text-[#FF5E36] font-display font-extrabold text-xs shrink-0">
+                          {team.name.charAt(0).toUpperCase()}
+                        </div>
+                        <div className="min-w-0">
+                          {isEditing ? (
+                            <div className="flex items-center gap-2">
+                              <input
+                                type="text"
+                                value={editingTeam.name}
+                                onChange={(e) => setEditingTeam({ ...editingTeam, name: e.target.value })}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter') handleUpdateTeam();
+                                  if (e.key === 'Escape') setEditingTeam(null);
+                                }}
+                                autoFocus
+                                className="px-2 py-1 rounded-lg border-2 border-[#18181B] text-xs font-body text-[#18181B] focus:outline-none focus:border-[#FF5E36]"
+                              />
+                              <button
+                                onClick={handleUpdateTeam}
+                                disabled={teamLoadingId === 'edit-' + team.id}
+                                className="px-2.5 py-1 rounded-lg bg-[#0D9488] text-white border border-[#18181B] font-display font-bold text-xs hover:bg-[#0F766E]"
+                              >
+                                Simpan
+                              </button>
+                              <button
+                                onClick={() => setEditingTeam(null)}
+                                className="px-2.5 py-1 rounded-lg border border-[#18181B] text-[#4B5563] font-display text-xs"
+                              >
+                                Batal
+                              </button>
+                            </div>
+                          ) : (
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className="font-display font-bold text-sm text-[#18181B]">{team.name}</span>
+                              <span className="text-xs font-body text-[#4B5563]">({memberCount} anggota)</span>
+                              {team.leader_name && (
+                                <span className="px-2 py-0.5 rounded-full bg-[#FFF2EE] text-[#FF5E36] text-[10px] font-display font-bold border border-[#FF5E36]/30">
+                                  👑 Ketua: {team.leader_name}
+                                </span>
+                              )}
+                            </div>
+                          )}
+                        </div>
                       </div>
 
                       {!isEditing && (
-                        <div className="flex items-center gap-2 flex-shrink-0 flex-wrap">
+                        <div className="flex items-center gap-2 shrink-0 flex-wrap self-end sm:self-auto">
                           <div className="flex items-center gap-1 text-xs">
-                            <span className="text-[10px] font-heading text-fg-muted uppercase">Ketua:</span>
+                            <span className="text-[10px] font-display font-bold text-[#4B5563] uppercase">Ketua:</span>
                             <select
                               value={team.leader_id ?? ''}
                               onChange={(e) => handleAssignLeader(team.id, e.target.value || null)}
                               disabled={teamLoadingId === 'leader-' + team.id || isPending}
-                              className="text-xs font-heading rounded-lg border border-border-main px-2 py-1 bg-white text-fg-primary focus:outline-none focus:border-brand-secondary"
+                              className="text-xs font-display rounded-lg border-2 border-[#18181B] px-2 py-1 bg-white text-[#18181B] focus:outline-none focus:border-[#FF5E36]"
                             >
                               <option value="">— Pilih Ketua Tim —</option>
                               {members.map((m) => (
@@ -409,7 +411,7 @@ export default function MemberList({ initialMembers, initialTeams }: MemberListP
 
                           <button
                             onClick={() => setEditingTeam({ id: team.id, name: team.name })}
-                            className="w-7 h-7 rounded-lg border border-border-main text-fg-muted hover:border-brand-primary hover:text-brand-primary text-xs transition-all duration-150 flex items-center justify-center"
+                            className="w-7 h-7 rounded-lg border-2 border-[#18181B] text-[#18181B] hover:bg-[#FAF8F5] text-xs transition-colors flex items-center justify-center"
                             title="Rename tim"
                           >
                             ✎
@@ -417,12 +419,12 @@ export default function MemberList({ initialMembers, initialTeams }: MemberListP
                           <button
                             onClick={() => handleDeleteTeam(team.id, team.name)}
                             disabled={teamLoadingId === 'delete-' + team.id}
-                            className="w-7 h-7 rounded-lg border border-border-main text-fg-muted hover:border-red-300 hover:text-red-600 hover:bg-red-50 text-xs transition-all duration-150 flex items-center justify-center disabled:opacity-40"
+                            className="w-7 h-7 rounded-lg border-2 border-[#18181B] text-[#E11D48] hover:bg-[#FFF1F2] text-xs transition-colors flex items-center justify-center disabled:opacity-40"
                             title="Hapus tim"
                           >
                             {teamLoadingId === 'delete-' + team.id ? (
                               <svg className="w-3 h-3 animate-spin" fill="none" viewBox="0 0 24 24">
-                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth={4} />
                                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                               </svg>
                             ) : '✕'}
@@ -439,32 +441,32 @@ export default function MemberList({ initialMembers, initialTeams }: MemberListP
       )}
 
       {/* ─── Controls Header ─── */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 flex-wrap">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 flex-wrap">
         {/* Search */}
-        <div className="relative flex-1 min-w-48">
-          <svg className="w-4 h-4 text-fg-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <div className="relative flex-1 min-w-[200px]">
+          <svg className="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <input
             type="text"
-            placeholder="Cari nama atau email..."
+            placeholder="Cari nama atau email anggota..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-border-main bg-white text-fg-primary font-body text-sm placeholder:text-fg-muted focus:outline-none focus:border-brand-secondary focus:ring-2 focus:ring-brand-secondary/10 transition-all shadow-custom-sm"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-[#18181B] bg-white text-[#18181B] font-body text-xs sm:text-sm placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#FF5E36] focus:ring-2 focus:ring-[#FF5E36]/20 transition-all shadow-[2px_2px_0px_#18181B]"
           />
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
           {/* Status Filter */}
-          <div className="flex items-center gap-1 bg-bg-surface p-1 rounded-2xl border border-border-main">
+          <div className="flex items-center gap-1 bg-white p-1 rounded-xl border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B]">
             {(['all', 'active', 'inactive'] as const).map((mode) => (
               <button
                 key={mode}
                 onClick={() => setStatusFilter(mode)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-heading font-semibold transition-all duration-200 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-display font-bold transition-all ${
                   statusFilter === mode
-                    ? 'bg-white text-fg-primary shadow-custom-sm border border-border-main'
-                    : 'text-fg-muted hover:text-fg-primary'
+                    ? 'bg-[#18181B] text-white'
+                    : 'text-[#4B5563] hover:text-[#18181B]'
                 }`}
               >
                 {mode === 'all' ? 'Semua' : mode === 'active' ? 'Aktif' : 'Non-aktif'}
@@ -476,7 +478,7 @@ export default function MemberList({ initialMembers, initialTeams }: MemberListP
           <select
             value={teamFilter}
             onChange={(e) => setTeamFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-border-main text-xs font-heading text-fg-primary bg-white focus:outline-none focus:border-brand-secondary transition-all shadow-custom-sm"
+            className="px-3 py-2 rounded-xl border-2 border-[#18181B] text-xs font-display font-bold text-[#18181B] bg-white focus:outline-none focus:border-[#FF5E36] transition-all shadow-[2px_2px_0px_#18181B]"
           >
             <option value="all">Semua Tim</option>
             <option value="none">Tanpa Tim</option>
@@ -488,20 +490,20 @@ export default function MemberList({ initialMembers, initialTeams }: MemberListP
       </div>
 
       {/* ─── Members Table / Cards ─── */}
-      <div className="rounded-3xl border border-border-main bg-white shadow-custom-sm overflow-hidden">
+      <div className="rounded-2xl border-2 border-[#18181B] bg-white shadow-[4px_4px_0px_#18181B] overflow-hidden">
         {filteredMembers.length === 0 ? (
           <div className="py-16 text-center">
-            <div className="w-12 h-12 rounded-2xl bg-bg-surface border border-border-main flex items-center justify-center mx-auto mb-3 text-fg-muted">
+            <div className="w-12 h-12 rounded-2xl bg-[#FAF8F5] border-2 border-[#18181B] flex items-center justify-center mx-auto mb-3 text-[#9CA3AF]">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
               </svg>
             </div>
-            <p className="font-heading font-semibold text-fg-primary text-sm mb-1">Tidak ada data anggota</p>
-            <p className="font-body text-xs text-fg-muted">Coba ubah kata kunci pencarian atau filter.</p>
+            <p className="font-display font-bold text-[#18181B] text-sm mb-1">Tidak ada data anggota</p>
+            <p className="font-body text-xs text-[#4B5563]">Coba ubah kata kunci pencarian atau filter.</p>
           </div>
         ) : (
-          <div className="divide-y divide-border-main">
+          <div className="divide-y-2 divide-[#18181B]/10">
             {filteredMembers.map((m) => {
               const isToggling = isPending && loadingId === m.id;
               const isAssigningTeam = isPending && loadingId === 'team-' + m.id;
@@ -509,28 +511,28 @@ export default function MemberList({ initialMembers, initialTeams }: MemberListP
               return (
                 <div
                   key={m.id}
-                  className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-bg-surface/50 transition-colors duration-200"
+                  className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 hover:bg-[#FAF8F5]/80 transition-colors"
                 >
                   {/* Left: Avatar & Info */}
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-10 h-10 rounded-2xl bg-brand-secondary-light text-brand-secondary font-heading font-bold text-sm flex items-center justify-center flex-shrink-0">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#FFF2EE] border-2 border-[#18181B] text-[#FF5E36] font-display font-extrabold text-sm flex items-center justify-center shrink-0">
                       {m.full_name.charAt(0).toUpperCase() || 'M'}
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-heading font-bold text-base text-fg-primary truncate">
+                        <span className="font-display font-bold text-sm sm:text-base text-[#18181B] truncate">
                           {m.full_name || 'Anggota Tanpa Nama'}
                         </span>
                         <select
                           value={m.role}
                           onChange={(e) => handleRoleChange(m.id, e.target.value as UserRole)}
                           disabled={isPending && loadingId === 'role-' + m.id}
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-heading font-semibold uppercase border focus:outline-none cursor-pointer transition-all ${
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-display font-bold uppercase border-2 focus:outline-none cursor-pointer transition-all ${
                             m.role === 'admin'
-                              ? 'bg-brand-primary-light text-brand-primary border-brand-primary/20'
+                              ? 'bg-[#FFF2EE] text-[#FF5E36] border-[#FF5E36]'
                               : m.role === 'team_leader'
-                              ? 'bg-brand-secondary-light text-brand-secondary border-brand-secondary/20'
-                              : 'bg-bg-surface text-fg-muted border-border-main'
+                              ? 'bg-[#F0FDFA] text-[#0D9488] border-[#0D9488]'
+                              : 'bg-[#FAF8F5] text-[#4B5563] border-[#18181B]/20'
                           }`}
                         >
                           <option value="member">Member</option>
@@ -538,25 +540,22 @@ export default function MemberList({ initialMembers, initialTeams }: MemberListP
                           <option value="admin">Admin</option>
                         </select>
                       </div>
-                      <span className="font-body text-xs text-fg-muted block truncate">{m.email}</span>
+                      <span className="font-body text-xs text-[#4B5563] block truncate">{m.email}</span>
                     </div>
                   </div>
 
                   {/* Right: Team + Active Toggle */}
-                  <div className="flex items-center gap-3 flex-wrap self-end sm:self-auto">
+                  <div className="flex items-center gap-2 sm:gap-3 flex-wrap self-end sm:self-auto">
                     {/* Team Dropdown */}
-                    <div className="flex items-center gap-1.5">
-                      <svg className="w-3.5 h-3.5 text-fg-muted flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                      </svg>
+                    <div className="flex items-center gap-1">
                       <select
                         value={m.team_id ?? ''}
                         onChange={(e) => handleAssignTeam(m.id, e.target.value || null)}
                         disabled={isAssigningTeam || isPending}
-                        className={`text-xs font-heading rounded-xl border px-2.5 py-1.5 bg-white focus:outline-none focus:border-brand-primary transition-all disabled:opacity-50 ${
+                        className={`text-xs font-display font-semibold rounded-xl border-2 px-2.5 py-1.5 bg-white focus:outline-none focus:border-[#FF5E36] transition-all disabled:opacity-50 ${
                           m.team_id
-                            ? 'border-brand-primary/40 text-brand-primary'
-                            : 'border-border-main text-fg-muted'
+                            ? 'border-[#18181B] text-[#18181B]'
+                            : 'border-[#18181B]/30 text-[#9CA3AF]'
                         }`}
                       >
                         <option value="">— Tanpa Tim —</option>
@@ -565,8 +564,8 @@ export default function MemberList({ initialMembers, initialTeams }: MemberListP
                         ))}
                       </select>
                       {isAssigningTeam && (
-                        <svg className="w-3.5 h-3.5 animate-spin text-brand-primary" fill="none" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                        <svg className="w-3.5 h-3.5 animate-spin text-[#FF5E36]" fill="none" viewBox="0 0 24 24">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth={4} />
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                         </svg>
                       )}
@@ -574,14 +573,14 @@ export default function MemberList({ initialMembers, initialTeams }: MemberListP
 
                     {/* Status Badge */}
                     <span
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-heading font-semibold ${
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-display font-bold border-2 ${
                         m.is_active
-                          ? 'bg-brand-secondary-light text-brand-secondary border border-brand-secondary/20'
-                          : 'bg-bg-surface text-fg-muted border border-border-main'
+                          ? 'bg-[#F0FDFA] text-[#0D9488] border-[#0D9488]'
+                          : 'bg-[#FAF8F5] text-[#9CA3AF] border-[#18181B]/20'
                       }`}
                     >
-                      <span className={`w-1.5 h-1.5 rounded-full ${m.is_active ? 'bg-brand-secondary' : 'bg-fg-muted'}`} />
-                      {m.is_active ? 'Aktif HL' : 'Non-aktif'}
+                      <span className={`w-1.5 h-1.5 rounded-full ${m.is_active ? 'bg-[#0D9488]' : 'bg-[#9CA3AF]'}`} />
+                      {m.is_active ? 'Aktif' : 'Non-aktif'}
                     </span>
 
                     {/* Toggle Button */}
@@ -589,15 +588,15 @@ export default function MemberList({ initialMembers, initialTeams }: MemberListP
                       type="button"
                       onClick={() => handleToggle(m.id, m.is_active)}
                       disabled={isToggling}
-                      className={`px-4 py-2 rounded-xl font-heading font-semibold text-xs transition-all duration-200 flex items-center gap-1.5 disabled:opacity-50 ${
+                      className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-display font-bold text-xs border-2 transition-all duration-200 flex items-center gap-1.5 disabled:opacity-50 ${
                         m.is_active
-                          ? 'bg-bg-surface hover:bg-red-50 text-fg-muted hover:text-red-600 border border-border-main hover:border-red-200'
-                          : 'bg-brand-secondary hover:bg-brand-secondary-hover text-white hover:shadow-custom-sm'
+                          ? 'bg-white hover:bg-[#FFF1F2] text-[#4B5563] hover:text-[#E11D48] border-[#18181B]'
+                          : 'bg-[#FF5E36] hover:bg-[#E84B25] text-white border-[#18181B] shadow-[2px_2px_0px_#18181B] hover:shadow-none'
                       }`}
                     >
                       {isToggling ? (
                         <svg className="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth={4} />
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                         </svg>
                       ) : null}

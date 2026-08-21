@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { verifyAdmin } from '@/app/ukm/admin/members/actions';
 import { getAdminDashboardStats } from './actions';
+import { SmallSparkle } from '@/components/handdrawn/Doodles';
 
 export const metadata: Metadata = {
   title: 'Admin Panel | UKM UCDS',
@@ -21,111 +22,113 @@ export default async function AdminDashboardIndexPage() {
   const stats = await getAdminDashboardStats();
 
   return (
-    <main className="min-h-screen bg-bg-main pb-16">
+    <main className="min-h-screen bg-[#FAF8F5] pb-16">
       {/* ─── Top Nav ─── */}
-      <nav className="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-border-main">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 h-14 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+      <nav className="sticky top-0 z-30 bg-[#FAF8F5]/90 backdrop-blur-md border-b-2 border-[#18181B]/10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 min-w-0">
             <Link
               href="/ukm/dashboard"
-              className="flex items-center gap-2 text-fg-muted hover:text-fg-primary font-heading font-medium text-sm transition-colors duration-200 group"
+              className="flex items-center gap-1.5 text-[#4B5563] hover:text-[#18181B] font-display font-medium text-xs sm:text-sm transition-colors duration-200 group shrink-0"
             >
-              <svg className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
-              Member Dashboard
+              <span className="hidden sm:inline">Member Dashboard</span>
+              <span className="sm:hidden">Dashboard</span>
             </Link>
-            <span className="text-border-hover">/</span>
-            <span className="font-heading font-semibold text-sm text-fg-primary">Admin Panel</span>
+            <span className="text-[#18181B]/30 text-sm">/</span>
+            <span className="font-display font-bold text-xs sm:text-sm text-[#18181B] truncate">Admin Panel</span>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="font-body text-xs text-fg-muted hidden sm:inline">
-              Log masuk sebagai <strong>{adminProfile.full_name}</strong>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="font-body text-xs text-[#4B5563] hidden md:inline">
+              {adminProfile.full_name}
             </span>
-            <span className="px-3 py-1 rounded-full bg-brand-primary-light border border-brand-primary/20 text-brand-primary text-xs font-heading font-semibold">
-              Admin Mode
+            <span className="px-2.5 py-1 rounded-full bg-[#FFF2EE] border-2 border-[#FF5E36] text-[#FF5E36] text-[10px] font-display font-bold uppercase tracking-wider">
+              Admin
             </span>
           </div>
         </div>
       </nav>
 
       {/* ─── Hero Section ─── */}
-      <section className="max-w-6xl mx-auto px-6 sm:px-8 pt-10 pb-6">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-primary-light border border-brand-primary/20 text-brand-primary text-[11px] font-semibold tracking-widest uppercase mb-4">
-          <span className="w-1.5 h-1.5 rounded-full bg-brand-primary animate-pulse" />
-          Pusat Kendali Sistem UKM
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-6">
+        <div className="flex items-center gap-2 mb-4">
+          <SmallSparkle size={13} color="#FF5E36" />
+          <span className="font-display font-bold text-[10px] uppercase tracking-[0.2em] text-[#FF5E36]">
+            Pusat Kendali · UCDS Admin
+          </span>
         </div>
-        <h1 className="font-heading text-3xl sm:text-4xl font-extrabold text-fg-primary tracking-tight mb-2">
-          Admin Panel<span className="text-brand-primary">.</span>
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#18181B] tracking-tight mb-2">
+          Admin Panel<span className="text-[#FF5E36]">.</span>
         </h1>
-        <p className="font-body text-base text-fg-secondary max-w-xl leading-relaxed">
+        <p className="font-body text-sm sm:text-base text-[#4B5563] max-w-xl leading-relaxed">
           Pusat manajemen anggota, sesi mingguan Home League, pengumuman quiz, serta kalender kompetisi UCDS.
         </p>
       </section>
 
       {/* ─── Stats Banner ─── */}
-      <section className="max-w-6xl mx-auto px-6 sm:px-8 mb-8">
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 p-5 rounded-3xl bg-white border border-border-main shadow-custom-sm">
-          <div className="p-3">
-            <span className="font-body text-xs text-fg-muted block mb-1">Anggota Aktif</span>
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-heading font-extrabold text-2xl text-fg-primary">{stats.activeMembers}</span>
-              <span className="font-body text-xs text-fg-muted">/ {stats.totalMembers} total</span>
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+        <div className="grid grid-cols-3 gap-3 sm:gap-4 p-4 sm:p-5 bg-white border-2 border-[#18181B] shadow-[4px_4px_0px_#18181B] rounded-2xl">
+          <div className="p-2 sm:p-3">
+            <span className="font-body text-[10px] sm:text-xs text-[#4B5563] block mb-0.5">Anggota Aktif</span>
+            <div className="flex items-baseline gap-1 flex-wrap">
+              <span className="font-display font-extrabold text-xl sm:text-2xl text-[#18181B]">{stats.activeMembers}</span>
+              <span className="font-body text-[10px] sm:text-xs text-[#4B5563]">/ {stats.totalMembers}</span>
             </div>
           </div>
 
-          <div className="p-3 border-l border-border-main">
-            <span className="font-body text-xs text-fg-muted block mb-1">Sesi Published</span>
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-heading font-extrabold text-2xl text-brand-secondary">{stats.publishedSessions}</span>
-              <span className="font-body text-xs text-fg-muted">/ {stats.totalSessions} sesi</span>
+          <div className="p-2 sm:p-3 border-l-2 border-[#18181B]/10">
+            <span className="font-body text-[10px] sm:text-xs text-[#4B5563] block mb-0.5">Sesi Published</span>
+            <div className="flex items-baseline gap-1 flex-wrap">
+              <span className="font-display font-extrabold text-xl sm:text-2xl text-[#0D9488]">{stats.publishedSessions}</span>
+              <span className="font-body text-[10px] sm:text-xs text-[#4B5563]">/ {stats.totalSessions}</span>
             </div>
           </div>
 
-          <div className="p-3 border-l border-border-main col-span-2 sm:col-span-1">
-            <span className="font-body text-xs text-fg-muted block mb-1">Pengumuman Aktif</span>
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-heading font-extrabold text-2xl text-brand-primary">{stats.activeAnnouncements}</span>
-              <span className="font-body text-xs text-fg-muted">/ {stats.totalAnnouncements} total</span>
+          <div className="p-2 sm:p-3 border-l-2 border-[#18181B]/10">
+            <span className="font-body text-[10px] sm:text-xs text-[#4B5563] block mb-0.5">Pengumuman</span>
+            <div className="flex items-baseline gap-1 flex-wrap">
+              <span className="font-display font-extrabold text-xl sm:text-2xl text-[#FF5E36]">{stats.activeAnnouncements}</span>
+              <span className="font-body text-[10px] sm:text-xs text-[#4B5563]">/ {stats.totalAnnouncements}</span>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 border-t border-border-main py-2" />
-
       {/* ─── Cards Grid Navigation ─── */}
-      <section className="max-w-6xl mx-auto px-6 sm:px-8 py-6">
-        <h2 className="font-heading text-lg font-bold text-fg-primary mb-4">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+        <h2 className="font-display text-base sm:text-lg font-bold text-[#18181B] mb-4 flex items-center gap-2">
+          <span className="w-1 h-5 rounded-full bg-[#FF5E36] inline-block" />
           Modul Manajemen
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
           {/* Card 1: Kelola Anggota */}
           <Link
             href="/ukm/admin/members"
-            className="group rounded-3xl border border-border-main bg-white p-6 shadow-custom-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-brand-primary/40 flex flex-col justify-between"
+            className="group bg-white border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 min-h-[160px]"
           >
             <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200/80 text-blue-600 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+              <div className="flex items-center justify-between mb-3 sm:mb-4">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#EFF6FF] border-2 border-[#18181B] text-[#2563EB] flex items-center justify-center text-lg sm:text-xl font-bold group-hover:scale-105 transition-transform shrink-0">
                   👥
                 </div>
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-heading font-bold bg-blue-50 text-blue-700 border border-blue-200">
-                  {stats.activeMembers} Member Aktif
+                <span className="px-2 py-1 rounded-full text-[10px] font-display font-bold bg-[#EFF6FF] text-[#2563EB] border border-[#2563EB]/30">
+                  {stats.activeMembers} Aktif
                 </span>
               </div>
-              <h3 className="font-heading font-extrabold text-xl text-fg-primary mb-1.5 group-hover:text-brand-primary transition-colors">
+              <h3 className="font-display font-extrabold text-base sm:text-lg text-[#18181B] mb-1">
                 Kelola Anggota
               </h3>
-              <p className="font-body text-sm text-fg-secondary leading-relaxed mb-4">
-                Atur status partisipasi aktif / non-aktif anggota di Home League UCDS, cari profil, dan kelola akun anggota.
+              <p className="font-body text-xs sm:text-sm text-[#4B5563] leading-relaxed">
+                Atur status aktif/non-aktif, kelompokkan ke dalam tim, dan kelola peran akun anggota.
               </p>
             </div>
-            <div className="flex items-center text-xs font-heading font-semibold text-brand-primary group-hover:translate-x-1 transition-transform">
+            <div className="flex items-center text-xs font-display font-bold text-[#FF5E36] mt-3 group-hover:translate-x-1 transition-transform">
               <span>Buka Kelola Anggota</span>
-              <svg className="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="w-3.5 h-3.5 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </div>
@@ -134,27 +137,27 @@ export default async function AdminDashboardIndexPage() {
           {/* Card 2: Kelola Sesi Mingguan */}
           <Link
             href="/ukm/admin/sessions"
-            className="group rounded-3xl border border-border-main bg-white p-6 shadow-custom-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-brand-secondary/40 flex flex-col justify-between"
+            className="group bg-white border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 min-h-[160px]"
           >
             <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-200/80 text-teal-600 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+              <div className="flex items-center justify-between mb-3 sm:mb-4">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#F0FDFA] border-2 border-[#18181B] text-[#0D9488] flex items-center justify-center text-lg sm:text-xl font-bold group-hover:scale-105 transition-transform shrink-0">
                   🗓️
                 </div>
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-heading font-bold bg-teal-50 text-teal-700 border border-teal-200">
-                  {stats.publishedSessions} Sesi Published
+                <span className="px-2 py-1 rounded-full text-[10px] font-display font-bold bg-[#F0FDFA] text-[#0D9488] border border-[#0D9488]/30">
+                  {stats.publishedSessions} Published
                 </span>
               </div>
-              <h3 className="font-heading font-extrabold text-xl text-fg-primary mb-1.5 group-hover:text-brand-secondary transition-colors">
+              <h3 className="font-display font-extrabold text-base sm:text-lg text-[#18181B] mb-1">
                 Kelola Sesi Mingguan
               </h3>
-              <p className="font-body text-sm text-fg-secondary leading-relaxed mb-4">
-                Buat sesi Home League baru, kelola daftar hadir/absensi, generate rolling role BP otomatis, dan publish.
+              <p className="font-body text-xs sm:text-sm text-[#4B5563] leading-relaxed">
+                Buat sesi Home League baru, generate rolling BP otomatis, override manual, dan publish.
               </p>
             </div>
-            <div className="flex items-center text-xs font-heading font-semibold text-brand-secondary group-hover:translate-x-1 transition-transform">
+            <div className="flex items-center text-xs font-display font-bold text-[#FF5E36] mt-3 group-hover:translate-x-1 transition-transform">
               <span>Buka Kelola Sesi</span>
-              <svg className="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="w-3.5 h-3.5 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </div>
@@ -163,27 +166,27 @@ export default async function AdminDashboardIndexPage() {
           {/* Card 3: Kelola Pengumuman & Quiz */}
           <Link
             href="/ukm/admin/announcements"
-            className="group rounded-3xl border border-border-main bg-white p-6 shadow-custom-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-purple-300 flex flex-col justify-between"
+            className="group bg-white border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 min-h-[160px]"
           >
             <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-purple-50 border border-purple-200/80 text-purple-600 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+              <div className="flex items-center justify-between mb-3 sm:mb-4">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#FFF7ED] border-2 border-[#18181B] text-[#FF5E36] flex items-center justify-center text-lg sm:text-xl font-bold group-hover:scale-105 transition-transform shrink-0">
                   📢
                 </div>
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-heading font-bold bg-purple-50 text-purple-700 border border-purple-200">
-                  {stats.activeAnnouncements} Pengumuman Aktif
+                <span className="px-2 py-1 rounded-full text-[10px] font-display font-bold bg-[#FFF2EE] text-[#FF5E36] border border-[#FF5E36]/30">
+                  {stats.activeAnnouncements} Aktif
                 </span>
               </div>
-              <h3 className="font-heading font-extrabold text-xl text-fg-primary mb-1.5 group-hover:text-purple-700 transition-colors">
+              <h3 className="font-display font-extrabold text-base sm:text-lg text-[#18181B] mb-1">
                 Kelola Pengumuman & Quiz
               </h3>
-              <p className="font-body text-sm text-fg-secondary leading-relaxed mb-4">
-                Tambah, edit, atau nonaktifkan pengumuman quiz rulebook, materi latihan, dan tautan aktivitas anggota UKM.
+              <p className="font-body text-xs sm:text-sm text-[#4B5563] leading-relaxed">
+                Tambah, edit, atau nonaktifkan pengumuman quiz dan materi aktivitas anggota UKM.
               </p>
             </div>
-            <div className="flex items-center text-xs font-heading font-semibold text-purple-700 group-hover:translate-x-1 transition-transform">
+            <div className="flex items-center text-xs font-display font-bold text-[#FF5E36] mt-3 group-hover:translate-x-1 transition-transform">
               <span>Buka Kelola Pengumuman</span>
-              <svg className="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="w-3.5 h-3.5 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </div>
@@ -192,27 +195,27 @@ export default async function AdminDashboardIndexPage() {
           {/* Card 4: Kelola Competition */}
           <Link
             href="/competition"
-            className="group rounded-3xl border border-border-main bg-white p-6 shadow-custom-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-amber-300 flex flex-col justify-between"
+            className="group bg-white border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 min-h-[160px]"
           >
             <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200/80 text-amber-600 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+              <div className="flex items-center justify-between mb-3 sm:mb-4">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#FEFCE8] border-2 border-[#18181B] text-[#D97706] flex items-center justify-center text-lg sm:text-xl font-bold group-hover:scale-105 transition-transform shrink-0">
                   🏆
                 </div>
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-heading font-bold bg-amber-50 text-amber-700 border border-amber-200">
-                  Modul Publik & Admin
+                <span className="px-2 py-1 rounded-full text-[10px] font-display font-bold bg-[#FEFCE8] text-[#D97706] border border-[#D97706]/30">
+                  Publik & Admin
                 </span>
               </div>
-              <h3 className="font-heading font-extrabold text-xl text-fg-primary mb-1.5 group-hover:text-amber-700 transition-colors">
+              <h3 className="font-display font-extrabold text-base sm:text-lg text-[#18181B] mb-1">
                 Kelola Competition
               </h3>
-              <p className="font-body text-sm text-fg-secondary leading-relaxed mb-4">
-                Kelola kalender event dan kompetisi debat terbuka UCDS. Tambah event baru, update deadline, dan atur detail lomba.
+              <p className="font-body text-xs sm:text-sm text-[#4B5563] leading-relaxed">
+                Kelola kalender event dan kompetisi debat terbuka UCDS, tambah event baru, update deadline.
               </p>
             </div>
-            <div className="flex items-center text-xs font-heading font-semibold text-amber-700 group-hover:translate-x-1 transition-transform">
+            <div className="flex items-center text-xs font-display font-bold text-[#FF5E36] mt-3 group-hover:translate-x-1 transition-transform">
               <span>Buka Halaman Competition</span>
-              <svg className="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="w-3.5 h-3.5 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </div>
@@ -221,10 +224,10 @@ export default async function AdminDashboardIndexPage() {
       </section>
 
       {/* ─── Footer ─── */}
-      <footer className="border-t border-border-main px-6 sm:px-8 py-5 mt-12">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-body text-fg-muted">
+      <footer className="border-t-2 border-[#18181B]/10 px-4 sm:px-6 lg:px-8 py-5 mt-12">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-body text-[#4B5563]">
           <span>© {new Date().getFullYear()} Universitas Ciputra Debate Society</span>
-          <Link href="/ukm/dashboard" className="hover:text-fg-primary transition-colors duration-200 font-heading">
+          <Link href="/ukm/dashboard" className="hover:text-[#18181B] font-display font-semibold transition-colors duration-200">
             ← Kembali ke Member Dashboard
           </Link>
         </div>

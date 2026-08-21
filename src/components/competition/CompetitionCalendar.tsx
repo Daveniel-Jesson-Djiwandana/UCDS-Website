@@ -188,45 +188,45 @@ export default function CompetitionCalendar({ competitions }: CompetitionCalenda
   return (
     <div className="space-y-6">
       {/* ─── Legend & View Info Bar ─── */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-4 rounded-2xl bg-bg-surface border border-border-main text-xs font-body">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-4 rounded-2xl bg-[#FFFDF9] border-2 border-[#E5E0D8] text-xs font-body">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-heading font-semibold text-fg-primary">Legenda Kalender:</span>
+          <span className="font-display font-bold text-[#18181B]">Legenda Kalender:</span>
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-            <span className="text-fg-secondary">Mulai Registrasi</span>
+            <span className="text-[#4B5563]">Mulai Registrasi</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-            <span className="text-fg-secondary">Deadline Registrasi</span>
+            <span className="text-[#4B5563]">Deadline Registrasi</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-brand-primary" />
-            <span className="text-fg-secondary">Hari-H Event</span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB]" />
+            <span className="text-[#4B5563]">Hari-H Event</span>
           </div>
         </div>
 
         <button
           onClick={resetToDefault}
-          className="text-brand-primary hover:underline font-heading font-semibold text-xs flex items-center gap-1"
+          className="text-[#2563EB] hover:underline font-display font-bold text-xs flex items-center gap-1"
         >
           <span>🎯 Ke Event Terdekat</span>
         </button>
       </div>
 
       {/* ─── Calendar Main Card ─── */}
-      <div className="rounded-3xl border border-border-main bg-white shadow-custom-sm overflow-hidden">
+      <div className="rounded-3xl border-2 border-[#E5E0D8] bg-[#FFFDF9] overflow-hidden shadow-[2px_4px_12px_-2px_rgba(24,24,27,0.06)]">
         {/* Calendar Header: Controls & Month Year */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-border-main bg-bg-surface/50">
+        <div className="flex items-center justify-between px-6 py-4 border-b-2 border-[#E5E0D8] bg-[#FAF8F5]">
           <div className="flex items-center gap-3">
-            <h2 className="font-heading font-extrabold text-xl sm:text-2xl text-fg-primary tracking-tight">
+            <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#18181B] tracking-tight">
               {MONTH_NAMES[currentMonth]} {currentYear}
             </h2>
             {monthEventCount > 0 ? (
-              <span className="px-2.5 py-0.5 rounded-full bg-brand-primary-light border border-brand-primary/20 text-brand-primary font-heading text-xs font-semibold">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E3A8A] font-display text-xs font-bold">
                 {monthEventCount} Event
               </span>
             ) : (
-              <span className="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-500 font-heading text-xs">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#F4EFE6] border border-[#E5E0D8] text-[#9CA3AF] font-display text-xs">
                 Kosong
               </span>
             )}
@@ -235,14 +235,14 @@ export default function CompetitionCalendar({ competitions }: CompetitionCalenda
           <div className="flex items-center gap-1.5">
             <button
               onClick={prevMonth}
-              className="w-9 h-9 rounded-xl border border-border-main hover:border-brand-primary hover:text-brand-primary bg-white flex items-center justify-center text-fg-primary transition-all active:scale-95"
+              className="w-9 h-9 rounded-xl border-2 border-[#E5E0D8] hover:border-[#18181B] bg-white flex items-center justify-center text-[#18181B] font-display font-bold transition-all active:scale-95"
               aria-label="Bulan Sebelumnya"
             >
               ‹
             </button>
             <button
               onClick={nextMonth}
-              className="w-9 h-9 rounded-xl border border-border-main hover:border-brand-primary hover:text-brand-primary bg-white flex items-center justify-center text-fg-primary transition-all active:scale-95"
+              className="w-9 h-9 rounded-xl border-2 border-[#E5E0D8] hover:border-[#18181B] bg-white flex items-center justify-center text-[#18181B] font-display font-bold transition-all active:scale-95"
               aria-label="Bulan Berikutnya"
             >
               ›
@@ -251,14 +251,14 @@ export default function CompetitionCalendar({ competitions }: CompetitionCalenda
         </div>
 
         {/* Calendar Weekday Names */}
-        <div className="grid grid-cols-7 border-b border-border-main bg-slate-50 text-center font-heading text-xs font-bold text-fg-muted py-2.5">
+        <div className="grid grid-cols-7 border-b-2 border-[#E5E0D8] bg-[#F4EFE6] text-center font-display text-xs font-bold text-[#4B5563] py-2.5">
           {WEEKDAYS.map((day) => (
             <div key={day}>{day}</div>
           ))}
         </div>
 
         {/* Calendar Days Grid */}
-        <div className="grid grid-cols-7 divide-x divide-y divide-border-main bg-border-main/20">
+        <div className="grid grid-cols-7 divide-x divide-y divide-[#E5E0D8] bg-[#E5E0D8]/30">
           {calendarDays.map(({ dateStr, dayNum, isCurrentMonth }) => {
             const milestones = dateEventsMap[dateStr] || [];
             const hasEvents = milestones.length > 0;
@@ -277,34 +277,34 @@ export default function CompetitionCalendar({ competitions }: CompetitionCalenda
                     setSelectedDateStr(isSelected ? null : dateStr);
                   }
                 }}
-                className={`min-h-[72px] sm:min-h-[96px] p-1.5 sm:p-2 bg-white transition-all flex flex-col justify-between ${
-                  !isCurrentMonth ? 'opacity-35 bg-slate-50/50' : ''
+                className={`min-h-[72px] sm:min-h-[96px] p-1.5 sm:p-2 bg-[#FFFDF9] transition-all flex flex-col justify-between ${
+                  !isCurrentMonth ? 'opacity-30 bg-[#F4EFE6]' : ''
                 } ${
                   hasEvents
-                    ? 'cursor-pointer hover:bg-brand-primary/5 hover:border-brand-primary/30'
+                    ? 'cursor-pointer hover:bg-[#EFF6FF]/50'
                     : ''
                 } ${
                   isSelected
-                    ? 'ring-2 ring-brand-primary ring-inset bg-brand-primary/5'
+                    ? 'ring-2 ring-[#2563EB] ring-inset bg-[#EFF6FF]/60'
                     : ''
                 }`}
               >
                 {/* Top: Day Number & Today Badge */}
                 <div className="flex items-center justify-between">
                   <span
-                    className={`font-heading text-xs sm:text-sm font-semibold w-6 h-6 rounded-full flex items-center justify-center ${
+                    className={`font-display text-xs sm:text-sm font-bold w-6 h-6 rounded-full flex items-center justify-center ${
                       isToday
-                        ? 'bg-brand-primary text-white font-bold'
+                        ? 'bg-[#FF5E36] text-white'
                         : isCurrentMonth
-                        ? 'text-fg-primary'
-                        : 'text-fg-muted'
+                        ? 'text-[#18181B]'
+                        : 'text-[#9CA3AF]'
                     }`}
                   >
                     {dayNum}
                   </span>
 
                   {hasEvents && (
-                    <span className="text-[10px] font-heading font-bold px-1.5 py-0.5 rounded-full bg-brand-primary/10 text-brand-primary sm:hidden">
+                    <span className="text-[10px] font-display font-bold px-1.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] sm:hidden">
                       {milestones.length}
                     </span>
                   )}
@@ -316,7 +316,7 @@ export default function CompetitionCalendar({ competitions }: CompetitionCalenda
                   <div className="flex items-center gap-1 sm:hidden">
                     {hasRegOpen && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />}
                     {hasRegDeadline && <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />}
-                    {hasEventDay && <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />}
+                    {hasEventDay && <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />}
                   </div>
 
                   {/* Desktop badges */}
@@ -327,7 +327,7 @@ export default function CompetitionCalendar({ competitions }: CompetitionCalenda
                           ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                           : m.type === 'reg_deadline'
                           ? 'bg-amber-50 text-amber-700 border-amber-200'
-                          : 'bg-blue-50 text-blue-700 border-blue-200';
+                          : 'bg-[#EFF6FF] text-[#1E3A8A] border-[#BFDBFE]';
 
                       const label =
                         m.type === 'reg_open'
@@ -348,7 +348,7 @@ export default function CompetitionCalendar({ competitions }: CompetitionCalenda
                     })}
 
                     {milestones.length > 2 && (
-                      <div className="text-[9px] font-heading text-fg-muted font-semibold pl-1">
+                      <div className="text-[9px] font-display text-[#9CA3AF] font-bold pl-1">
                         +{milestones.length - 2} event lagi
                       </div>
                     )}
@@ -361,16 +361,16 @@ export default function CompetitionCalendar({ competitions }: CompetitionCalenda
 
         {/* Empty Month Notice */}
         {monthEventCount === 0 && (
-          <div className="p-8 text-center bg-bg-surface/50 border-t border-border-main">
-            <p className="font-heading font-semibold text-fg-primary text-sm mb-1">
+          <div className="p-8 text-center bg-[#FAF8F5] border-t-2 border-[#E5E0D8]">
+            <p className="font-display font-bold text-[#18181B] text-sm mb-1">
               Tidak ada jadwal kompetisi atau registrasi di bulan {MONTH_NAMES[currentMonth]} {currentYear}
             </p>
-            <p className="font-body text-xs text-fg-muted max-w-sm mx-auto mb-3">
+            <p className="font-body text-xs text-[#4B5563] max-w-sm mx-auto mb-3">
               Gunakan panah navigasi di atas atau klik tombol di bawah untuk melompat ke bulan event terdekat.
             </p>
             <button
               onClick={resetToDefault}
-              className="px-4 py-2 rounded-xl bg-brand-primary text-white font-heading font-semibold text-xs hover:bg-brand-primary-hover transition-all"
+              className="px-4 py-2 rounded-full bg-[#18181B] text-white font-display font-bold text-xs hover:bg-[#FF5E36] transition-all duration-300"
             >
               Lihat Event Terdekat
             </button>
@@ -378,12 +378,12 @@ export default function CompetitionCalendar({ competitions }: CompetitionCalenda
         )}
       </div>
 
-      {/* ─── Selected Date Event Preview Drawer / Popover ─── */}
+      {/* ─── Selected Date Event Preview ─── */}
       {selectedDateStr && (
-        <div className="rounded-3xl border border-brand-primary/30 bg-white p-6 shadow-md space-y-4 animate-fadeIn">
-          <div className="flex items-center justify-between border-b border-border-main pb-3">
-            <h3 className="font-heading font-bold text-fg-primary text-base flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-brand-primary animate-pulse" />
+        <div className="rounded-3xl border-2 border-[#2563EB]/20 bg-[#FFFDF9] p-6 shadow-md space-y-4">
+          <div className="flex items-center justify-between border-b-2 border-[#E5E0D8] pb-3">
+            <h3 className="font-display font-bold text-[#18181B] text-base flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#FF5E36] animate-pulse" />
               Event pada{' '}
               {new Date(selectedDateStr + 'T00:00:00').toLocaleDateString('id-ID', {
                 weekday: 'long',
@@ -394,9 +394,9 @@ export default function CompetitionCalendar({ competitions }: CompetitionCalenda
             </h3>
             <button
               onClick={() => setSelectedDateStr(null)}
-              className="text-fg-muted hover:text-fg-primary font-heading text-xs"
+              className="text-[#9CA3AF] hover:text-[#18181B] font-display font-bold text-xs"
             >
-              ✕ Tutup Preview
+              ✕ Tutup
             </button>
           </div>
 
@@ -415,34 +415,34 @@ export default function CompetitionCalendar({ competitions }: CompetitionCalenda
                   ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                   : m.type === 'reg_deadline'
                   ? 'bg-amber-50 text-amber-700 border-amber-200'
-                  : 'bg-blue-50 text-blue-700 border-blue-200';
+                  : 'bg-[#EFF6FF] text-[#1E3A8A] border-[#BFDBFE]';
 
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-border-main bg-bg-surface p-4 flex flex-col justify-between gap-3 hover:border-brand-primary/40 transition-all"
+                  className="rounded-2xl border-2 border-[#E5E0D8] bg-[#FAF8F5] p-4 flex flex-col justify-between gap-3 hover:border-[#18181B]/20 transition-all"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-heading font-bold border ${typeBadgeColor}`}
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-display font-bold border ${typeBadgeColor}`}
                       >
                         {typeLabel}
                       </span>
-                      <span className="text-[11px] font-heading font-semibold text-fg-muted uppercase">
+                      <span className="text-[11px] font-display font-bold text-[#9CA3AF] uppercase">
                         {c.category}
                       </span>
                     </div>
 
-                    <h4 className="font-heading font-extrabold text-base text-fg-primary leading-snug">
+                    <h4 className="font-display font-extrabold text-base text-[#18181B] leading-snug">
                       {c.title}
                     </h4>
 
                     {c.subtitle && (
-                      <p className="font-body text-xs text-fg-secondary italic">{c.subtitle}</p>
+                      <p className="font-body text-xs text-[#4B5563] italic">{c.subtitle}</p>
                     )}
 
-                    <div className="font-body text-xs text-fg-muted space-y-1 pt-1">
+                    <div className="font-body text-xs text-[#4B5563] space-y-1 pt-1">
                       {c.location && (
                         <div className="flex items-center gap-1.5">
                           <span>📍 {c.location}</span>
@@ -469,7 +469,7 @@ export default function CompetitionCalendar({ competitions }: CompetitionCalenda
 
                   <Link
                     href={`/competition/${c.id}`}
-                    className="inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-xl bg-brand-primary text-white font-heading font-semibold text-xs hover:bg-brand-primary-hover transition-all mt-1"
+                    className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-full bg-[#18181B] text-white font-display font-bold text-xs hover:bg-[#FF5E36] transition-all duration-300 mt-1"
                   >
                     <span>Lihat Detail Event</span>
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

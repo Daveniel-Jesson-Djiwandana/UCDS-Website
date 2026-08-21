@@ -5,6 +5,13 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { logoutMember, selfCheckin } from '../actions';
 import type { MemberDashboardData, BPRole, AttendanceStatus } from '@/lib/types';
+import {
+  SmallSparkle,
+  SparkleDoodle,
+  DebateMotifEmblem,
+  HandwrittenUnderline,
+  WashiTape,
+} from '@/components/handdrawn/Doodles';
 
 interface DashboardMemberViewProps {
   data: MemberDashboardData;
@@ -16,33 +23,33 @@ const ROLE_CONFIG: Record<
 > = {
   OG: {
     name: 'Opening Government',
-    bg: 'bg-blue-50 border-blue-200/80',
-    text: 'text-blue-700',
-    border: 'border-blue-500',
+    bg: 'bg-[#EFF6FF]',
+    text: 'text-[#1E3A8A]',
+    border: 'border-[#18181B]',
     desc: 'Membuka perdebatan, mendefinisikan mosi, dan memberikan argumen awal dari pihak Pemerintah.',
     icon: '🏛️',
   },
   OO: {
     name: 'Opening Opposition',
-    bg: 'bg-amber-50 border-amber-200/80',
-    text: 'text-amber-800',
-    border: 'border-amber-500',
+    bg: 'bg-[#FFFBEB]',
+    text: 'text-[#92400E]',
+    border: 'border-[#18181B]',
     desc: 'Merespon pembukaan Pemerintah, memberikan sanggahan, dan membangun kasus awal Pihak Oposisi.',
     icon: '🛡️',
   },
   CG: {
     name: 'Closing Government',
-    bg: 'bg-emerald-50 border-emerald-200/80',
-    text: 'text-emerald-800',
-    border: 'border-emerald-500',
+    bg: 'bg-[#F0FDFA]',
+    text: 'text-[#115E59]',
+    border: 'border-[#18181B]',
     desc: 'Memperluas kasus Pemerintah (Extension), membawa sudut pandang baru, dan menyimpulkan perdebatan.',
     icon: '⚔️',
   },
   CO: {
     name: 'Closing Opposition',
-    bg: 'bg-rose-50 border-rose-200/80',
-    text: 'text-rose-800',
-    border: 'border-rose-500',
+    bg: 'bg-[#FFF1F2]',
+    text: 'text-[#9F1239]',
+    border: 'border-[#18181B]',
     desc: 'Memperluas kasus Oposisi (Extension), memberikan sanggahan pamungkas, dan merangkum kemenangan Oposisi.',
     icon: '🎯',
   },
@@ -50,7 +57,6 @@ const ROLE_CONFIG: Record<
 
 export default function DashboardMemberView({ data }: DashboardMemberViewProps) {
   const router = useRouter();
-
 
   const {
     profile,
@@ -67,7 +73,9 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
   const isViewingOther = targetMemberProfile.id !== profile.id;
 
   // Self-checkin state (Fase 4d)
-  const [checkinStatus, setCheckinStatus] = useState<AttendanceStatus | null>(myAttendanceStatus ?? null);
+  const [checkinStatus, setCheckinStatus] = useState<AttendanceStatus | null>(
+    myAttendanceStatus ?? null
+  );
   const [checkinPending, startCheckinTransition] = useTransition();
   const [checkinMsg, setCheckinMsg] = useState<string | null>(null);
 
@@ -77,7 +85,11 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
       const res = await selfCheckin(upcomingDraftSession.id, status);
       if (res.success) {
         setCheckinStatus(status);
-        setCheckinMsg(status === 'present' ? '✅ Kehadiran kamu tercatat!' : '📝 Status absen kamu tercatat.');
+        setCheckinMsg(
+          status === 'present'
+            ? '✅ Kehadiran kamu berhasil dicatat!'
+            : '📝 Konfirmasi ketidakhadiran berhasil dicatat.'
+        );
         setTimeout(() => setCheckinMsg(null), 4000);
       } else {
         setCheckinMsg('❌ ' + (res.error ?? 'Gagal menyimpan status kehadiran.'));
@@ -115,13 +127,13 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
   };
 
   return (
-    <main className="min-h-screen bg-bg-main pb-16">
+    <main className="min-h-screen bg-[#FAF8F5] pb-16 flex flex-col">
       {/* ─── Navbar ─── */}
-      <nav className="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-border-main">
-        <div className="max-w-5xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-4">
+      <nav className="sticky top-0 z-30 bg-[#FAF8F5]/90 backdrop-blur-md border-b-2 border-[#18181B]/10">
+        <div className="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="flex items-center gap-2 text-fg-muted hover:text-fg-primary font-heading font-medium text-sm transition-colors duration-200 group"
+            className="flex items-center gap-2 text-[#4B5563] hover:text-[#18181B] font-display font-semibold text-sm transition-colors duration-200 group"
           >
             <svg
               className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5"
@@ -132,15 +144,25 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
             >
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
-            UCDS
+            <div className="flex items-center gap-2">
+              <div className="w-6 h-6 rounded-md overflow-hidden bg-white border border-[#18181B]/15 flex items-center justify-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/Logo UCDS 2027.jpeg"
+                  alt="Logo UCDS"
+                  className="w-full h-full object-contain p-0.5"
+                />
+              </div>
+              <span>UCDS</span>
+            </div>
           </Link>
 
-          {/* User badge + Admin Links */}
+          {/* User badge + Admin / Leader Links */}
           <div className="flex items-center gap-3">
             {isAdmin && (
               <Link
                 href="/ukm/admin"
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-primary text-white hover:bg-brand-primary-hover font-heading font-semibold text-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#18181B] text-white hover:bg-[#FF5E36] hover:border-[#18181B] border-2 border-[#18181B] font-display font-bold text-xs transition-all duration-200 hover:-translate-y-0.5 shadow-[2px_2px_0px_#18181B]"
               >
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -152,18 +174,18 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
             {profile.role === 'team_leader' && (
               <Link
                 href="/ukm/leader/attendance"
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-secondary text-white hover:bg-brand-secondary-hover font-heading font-semibold text-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FF5E36] text-white hover:bg-[#E84B25] border-2 border-[#18181B] font-display font-bold text-xs transition-all duration-200 hover:-translate-y-0.5 shadow-[2px_2px_0px_#18181B]"
               >
                 <span>📋 Input Absensi Tim</span>
               </Link>
             )}
             <div className="text-right hidden sm:block">
-              <span className="font-heading font-semibold text-sm text-fg-primary block">
+              <span className="font-display font-bold text-sm text-[#18181B] block">
                 {profile.full_name}
               </span>
-              <span className="font-body text-xs text-fg-muted capitalize">{profile.role}</span>
+              <span className="font-body text-xs text-[#4B5563] capitalize font-medium">{profile.role}</span>
             </div>
-            <div className="w-8 h-8 rounded-full bg-brand-secondary-light flex items-center justify-center text-brand-secondary font-heading font-bold text-sm flex-shrink-0">
+            <div className="w-9 h-9 rounded-full bg-[#FFF2EE] border-2 border-[#18181B] flex items-center justify-center text-[#FF5E36] font-display font-extrabold text-sm flex-shrink-0 shadow-[1px_1px_0px_#18181B]">
               {profile.full_name.charAt(0).toUpperCase()}
             </div>
           </div>
@@ -172,20 +194,20 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
 
       {/* ─── Admin Preview Switcher (If Admin) ─── */}
       {isAdmin && (
-        <div className="bg-amber-500/10 border-b border-amber-200/60 px-4 sm:px-8 py-2.5">
+        <div className="bg-[#FFFBEB] border-b-2 border-[#18181B] px-4 sm:px-8 py-3">
           <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2 text-amber-900 font-medium">
-              <span className="px-2 py-0.5 rounded bg-amber-200 text-amber-900 font-bold uppercase tracking-wider text-[10px]">
-                Admin Mode
+            <div className="flex items-center gap-2 text-[#18181B] font-medium">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#FDE68A] text-[#92400E] border border-[#18181B] font-display font-bold uppercase tracking-wider text-[10px]">
+                Mode Admin
               </span>
-              <span>Simulasi Tampilan Dashboard Member:</span>
+              <span className="font-body font-semibold">Simulasi Tampilan Dashboard Member:</span>
             </div>
 
             <div className="flex items-center gap-2 w-full sm:w-auto">
               <select
                 value={isViewingOther ? targetMemberProfile.id : ''}
                 onChange={handlePreviewChange}
-                className="px-3 py-1.5 rounded-xl border border-amber-300 bg-white text-fg-primary text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 font-heading w-full sm:w-64"
+                className="px-3.5 py-1.5 rounded-xl border-2 border-[#18181B] bg-white text-[#18181B] text-xs focus:outline-none focus:ring-2 focus:ring-[#FF5E36]/30 font-display font-bold w-full sm:w-64 shadow-[2px_2px_0px_#18181B]"
               >
                 <option value="">-- Diri Sendiri ({profile.full_name}) --</option>
                 {allActiveMembers
@@ -200,7 +222,7 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
               {isViewingOther && (
                 <button
                   onClick={handleResetPreview}
-                  className="px-3 py-1.5 rounded-xl bg-amber-200 hover:bg-amber-300 text-amber-900 font-heading font-semibold text-xs transition-colors duration-200 whitespace-nowrap"
+                  className="px-4 py-1.5 rounded-full bg-[#18181B] text-white hover:bg-[#FF5E36] border-2 border-[#18181B] font-display font-bold text-xs transition-all duration-200 whitespace-nowrap shadow-[2px_2px_0px_#18181B]"
                 >
                   Reset
                 </button>
@@ -211,88 +233,111 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
       )}
 
       {/* ─── Hero / Header Section ─── */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-8 pt-8 pb-6">
+      <section className="max-w-5xl mx-auto px-4 sm:px-8 pt-8 pb-6 w-full relative">
         {isViewingOther && (
-          <div className="mb-4 p-3 rounded-2xl bg-blue-50 border border-blue-200 text-blue-800 text-xs flex items-center justify-between">
-            <span className="font-medium">
+          <div className="mb-5 p-4 rounded-2xl bg-[#EFF6FF] border-2 border-[#18181B] text-[#1E3A8A] text-xs flex items-center justify-between shadow-[3px_3px_0px_#18181B]">
+            <span className="font-body">
               🔍 Menampilkan dashboard sebagai <strong>{targetMemberProfile.full_name}</strong> ({targetMemberProfile.email})
             </span>
             <button
               onClick={handleResetPreview}
-              className="text-blue-600 hover:underline font-bold text-xs"
+              className="text-[#2563EB] hover:text-[#FF5E36] font-display font-bold text-xs underline"
             >
               Kembali ke akun saya
             </button>
           </div>
         )}
 
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-secondary-light border border-brand-secondary/20 text-brand-secondary text-[11px] font-semibold tracking-widest uppercase mb-3">
-          <span className="w-1.5 h-1.5 rounded-full bg-brand-secondary animate-pulse" />
-          Member Dashboard — Home League
+        <div className="flex items-center gap-2 mb-3">
+          <SmallSparkle size={14} color="#FF5E36" />
+          <span className="font-display font-bold text-[10px] uppercase tracking-[0.2em] text-[#FF5E36]">
+            Member Dashboard · Home League
+          </span>
         </div>
 
-        <h1 className="font-heading text-3xl sm:text-4xl font-extrabold text-fg-primary tracking-tight leading-tight mb-2">
-          Halo, {targetMemberProfile.full_name.split(' ')[0]}
-          <span className="text-brand-secondary">.</span>
-        </h1>
-        <p className="font-body text-sm sm:text-base text-fg-secondary max-w-2xl leading-relaxed">
+        <div className="relative">
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#18181B] tracking-tight leading-tight mb-2">
+            Halo, {targetMemberProfile.full_name.split(' ')[0]}{' '}
+            <span className="relative inline-block">
+              <span className="font-handwritten text-[#FF5E36]">Debater</span>
+              <HandwrittenUnderline width={100} color="#FACC15" className="absolute -bottom-1 left-0" />
+            </span>
+            !
+          </h1>
+          <SparkleDoodle size={24} color="#FF5E36" className="absolute -top-3 right-0 sm:right-10 opacity-70 animate-float" />
+        </div>
+
+        <p className="font-body text-sm sm:text-base text-[#4B5563] max-w-2xl leading-relaxed mt-2">
           Berikut adalah rotasi peran debat BP minggu ini, materi diskusi kelompok, dan pengumuman aktivitas UKM UCDS.
         </p>
       </section>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-8 w-full flex-1">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* ─── Left & Middle Column (2 Cols on lg): Active Session & Announcements ─── */}
           <div className="lg:col-span-2 space-y-8">
-          {/* ─── SECTION 0: Self-Checkin Card (Fase 4d) ─── */}
+            {/* ─── SECTION 0: Self-Checkin Card (Fase 4d) ─── */}
             {upcomingDraftSession && !isViewingOther && (
               <section>
-                <div className={`rounded-3xl border p-5 shadow-custom-sm transition-all duration-300 ${
-                  checkinStatus === 'present'
-                    ? 'bg-emerald-50 border-emerald-200'
-                    : checkinStatus === 'absent'
-                    ? 'bg-slate-50 border-slate-200'
-                    : 'bg-amber-50 border-amber-200'
-                }`}>
+                <div
+                  className={`rounded-3xl border-2 border-[#18181B] p-6 shadow-[4px_4px_0px_#18181B] transition-all duration-300 ${
+                    checkinStatus === 'present'
+                      ? 'bg-[#F0FDFA]'
+                      : checkinStatus === 'absent'
+                      ? 'bg-[#F4EFE6]'
+                      : 'bg-[#FFF2EE]'
+                  }`}
+                >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                       <div className="flex items-center gap-2 mb-1.5">
-                        <span className={`w-2 h-2 rounded-full animate-pulse ${
-                          checkinStatus === 'present' ? 'bg-emerald-500' : checkinStatus === 'absent' ? 'bg-slate-400' : 'bg-amber-500'
-                        }`} />
-                        <span className="font-heading font-bold text-xs uppercase tracking-widest text-fg-muted">
-                          Sesi Mendatang
+                        <span
+                          className={`w-2.5 h-2.5 rounded-full border border-[#18181B] ${
+                            checkinStatus === 'present'
+                              ? 'bg-[#10B981]'
+                              : checkinStatus === 'absent'
+                              ? 'bg-[#9CA3AF]'
+                              : 'bg-[#FF5E36] animate-pulse'
+                          }`}
+                        />
+                        <span className="font-display font-bold text-[10px] uppercase tracking-widest text-[#18181B]">
+                          Konfirmasi Kehadiran Sesi Mendatang
                         </span>
                       </div>
-                      <h3 className="font-heading font-extrabold text-base text-fg-primary">
+                      <h3 className="font-display font-extrabold text-lg text-[#18181B]">
                         {new Date(upcomingDraftSession.session_date + 'T00:00:00').toLocaleDateString('id-ID', {
-                          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+                          weekday: 'long',
+                          day: 'numeric',
+                          month: 'long',
+                          year: 'numeric',
                         })}
                       </h3>
-                      <p className="font-body text-xs text-fg-muted mt-0.5">
-                        {upcomingDraftSession.session_type === 'sparring' ? '⚔ Sparring' : '📚 Non-Sparring'}
+                      <p className="font-body text-xs text-[#4B5563] mt-0.5 font-medium">
+                        {upcomingDraftSession.session_type === 'sparring' ? '⚔ Sesi Sparring' : '📚 Sesi Non-Sparring'}
                         {upcomingDraftSession.motion_materi ? ` · ${upcomingDraftSession.motion_materi}` : ''}
                       </p>
 
                       {checkinStatus && (
-                        <div className={`inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-full text-xs font-heading font-semibold border ${
-                          checkinStatus === 'present'
-                            ? 'bg-emerald-100 border-emerald-300 text-emerald-700'
-                            : 'bg-slate-100 border-slate-300 text-slate-600'
-                        }`}>
+                        <div
+                          className={`inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full text-xs font-display font-bold border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B] ${
+                            checkinStatus === 'present'
+                              ? 'bg-[#10B981] text-white'
+                              : 'bg-[#9CA3AF] text-white'
+                          }`}
+                        >
                           {checkinStatus === 'present' ? '✓ Kamu sudah konfirmasi hadir' : '✕ Kamu konfirmasi tidak hadir'}
                         </div>
                       )}
                     </div>
 
-                    <div className="flex gap-2 flex-shrink-0">
+                    <div className="flex gap-2.5 flex-shrink-0">
                       <button
                         onClick={() => handleCheckin('present')}
                         disabled={checkinPending || checkinStatus === 'present'}
-                        className={`flex items-center gap-1.5 px-4 py-2.5 rounded-2xl font-heading font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md disabled:opacity-60 disabled:transform-none ${
+                        className={`flex items-center gap-1.5 px-5 py-2.5 rounded-full font-display font-bold text-xs transition-all duration-200 border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B] hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:transform-none ${
                           checkinStatus === 'present'
-                            ? 'bg-emerald-600 text-white shadow-sm'
-                            : 'bg-white border border-emerald-300 text-emerald-700 hover:bg-emerald-50'
+                            ? 'bg-[#10B981] text-white'
+                            : 'bg-[#FF5E36] text-white hover:bg-[#E84B25]'
                         }`}
                       >
                         ✅ Saya Hadir
@@ -300,10 +345,10 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
                       <button
                         onClick={() => handleCheckin('absent')}
                         disabled={checkinPending || checkinStatus === 'absent'}
-                        className={`flex items-center gap-1.5 px-4 py-2.5 rounded-2xl font-heading font-semibold text-sm transition-all duration-200 disabled:opacity-60 ${
+                        className={`flex items-center gap-1.5 px-4 py-2.5 rounded-full font-display font-bold text-xs transition-all duration-200 border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B] hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 ${
                           checkinStatus === 'absent'
-                            ? 'bg-slate-500 text-white shadow-sm'
-                            : 'bg-white border border-slate-300 text-slate-600 hover:bg-slate-50'
+                            ? 'bg-[#4B5563] text-white'
+                            : 'bg-white text-[#18181B] hover:bg-[#FAF8F5]'
                         }`}
                       >
                         ❌ Tidak Bisa Hadir
@@ -312,7 +357,7 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
                   </div>
 
                   {checkinMsg && (
-                    <div className="mt-3 px-3 py-2 rounded-xl bg-white/70 border border-white text-xs font-body text-fg-secondary">
+                    <div className="mt-3.5 px-4 py-2.5 rounded-2xl bg-white border-2 border-[#18181B] text-xs font-body font-bold text-[#18181B] shadow-[2px_2px_0px_#18181B]">
                       {checkinMsg}
                     </div>
                   )}
@@ -323,35 +368,38 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
             {/* ─── SECTION 1: Active Weekly Session ─── */}
             <section className="space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-heading text-xl font-bold text-fg-primary flex items-center gap-2">
-                  <span>🏛️</span> Sesi Mingguan Aktif
-                </h2>
+                <div className="flex items-center gap-2">
+                  <SmallSparkle size={14} color="#FF5E36" />
+                  <h2 className="font-display text-xl font-extrabold text-[#18181B]">
+                    Sesi Mingguan Aktif
+                  </h2>
+                </div>
                 {activeSessionData && (
-                  <span className="px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-heading font-semibold">
+                  <span className="px-3.5 py-1 rounded-full bg-[#10B981] text-white border-2 border-[#18181B] text-xs font-display font-bold shadow-[2px_2px_0px_#18181B]">
                     Published
                   </span>
                 )}
               </div>
 
               {activeSessionData ? (
-                <div className="rounded-3xl border border-border-main bg-white shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden">
+                <div className="rounded-3xl border-2 border-[#18181B] bg-[#FFFDF9] shadow-[4px_4px_0px_#18181B] overflow-hidden">
                   {/* Session Banner */}
-                  <div className="p-6 sm:p-7 border-b border-border-main bg-gradient-to-br from-bg-surface to-white">
+                  <div className="p-6 sm:p-7 border-b-2 border-[#18181B] bg-[#FAF8F5]">
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                      <div className="flex items-center gap-2 text-xs font-body text-fg-muted">
-                        <svg className="w-4 h-4 text-brand-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <div className="flex items-center gap-2 text-xs font-body text-[#4B5563]">
+                        <svg className="w-4 h-4 text-[#FF5E36]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
-                        <span className="font-heading font-medium text-fg-primary">
+                        <span className="font-display font-bold text-[#18181B]">
                           {formatDate(activeSessionData.session.session_date)}
                         </span>
                       </div>
 
                       <span
-                        className={`px-3 py-1 rounded-full text-xs font-heading font-semibold capitalize ${
+                        className={`px-3.5 py-1 rounded-full text-xs font-display font-bold capitalize border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B] ${
                           activeSessionData.session.session_type === 'sparring'
-                            ? 'bg-amber-100 text-amber-800 border border-amber-200'
-                            : 'bg-blue-100 text-blue-800 border border-blue-200'
+                            ? 'bg-[#FF5E36] text-white'
+                            : 'bg-[#EFF6FF] text-[#1E3A8A]'
                         }`}
                       >
                         {activeSessionData.session.session_type === 'sparring'
@@ -362,12 +410,12 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
 
                     {/* Motion / Topic */}
                     <div className="mb-6">
-                      <span className="text-[11px] font-heading font-semibold uppercase tracking-wider text-fg-muted block mb-1">
+                      <span className="text-[11px] font-display font-bold uppercase tracking-wider text-[#4B5563] block mb-1.5">
                         {activeSessionData.session.session_type === 'sparring'
                           ? 'Mosi Debat Sparring'
                           : 'Materi / Topik Diskusi'}
                       </span>
-                      <blockquote className="font-heading font-bold text-lg sm:text-xl text-fg-primary leading-snug border-l-4 border-brand-primary pl-4 py-1 bg-brand-primary-light/30 rounded-r-2xl">
+                      <blockquote className="font-display font-bold text-lg sm:text-xl text-[#18181B] leading-snug border-l-4 border-[#FF5E36] pl-4 py-2.5 bg-[#FFF2EE] border-2 border-r-[#18181B] border-y-[#18181B] rounded-r-2xl shadow-[2px_2px_0px_#18181B]">
                         {activeSessionData.session.motion_materi || 'Materi/Mosi belum ditentukan.'}
                       </blockquote>
                     </div>
@@ -380,23 +428,23 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
                         return (
                           <div className="space-y-4">
                             <div
-                              className={`p-5 rounded-2xl border ${roleConfig.bg} ${roleConfig.border} flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4`}
+                              className={`p-5 rounded-2xl border-2 border-[#18181B] ${roleConfig.bg} shadow-[3px_3px_0px_#18181B] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4`}
                             >
                               <div className="flex items-start gap-3.5">
                                 <span className="text-3xl">{roleConfig.icon}</span>
                                 <div>
                                   <div className="flex items-center gap-2 flex-wrap mb-1">
-                                    <span className="font-heading font-extrabold text-2xl tracking-tight text-fg-primary">
+                                    <span className="font-display font-extrabold text-2xl tracking-tight text-[#18181B]">
                                       {info.role}
                                     </span>
-                                    <span className={`font-heading font-bold text-sm px-2.5 py-0.5 rounded-lg ${roleConfig.text} bg-white/80 border border-current`}>
+                                    <span className={`font-display font-bold text-xs px-2.5 py-0.5 rounded-lg ${roleConfig.text} bg-white border-2 border-[#18181B]`}>
                                       {roleConfig.name}
                                     </span>
-                                    <span className="px-2.5 py-0.5 rounded-lg bg-brand-primary-light text-brand-primary border border-brand-primary/20 font-heading font-bold text-xs">
+                                    <span className="px-2.5 py-0.5 rounded-lg bg-[#FF5E36] text-white border-2 border-[#18181B] font-display font-bold text-xs shadow-[1px_1px_0px_#18181B]">
                                       {info.team_name}
                                     </span>
                                   </div>
-                                  <p className="font-body text-xs text-fg-secondary mt-1 max-w-md leading-relaxed">
+                                  <p className="font-body text-xs text-[#4B5563] mt-1 max-w-md leading-relaxed font-medium">
                                     {roleConfig.desc}
                                   </p>
                                 </div>
@@ -405,13 +453,13 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
 
                             {/* Representative Special Indicator */}
                             {info.is_representative && (
-                              <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-sm flex items-center gap-3">
-                                <span className="text-2xl">⭐</span>
+                              <div className="p-5 rounded-2xl bg-[#FF5E36] text-white border-2 border-[#18181B] shadow-[4px_4px_0px_#18181B] flex items-center gap-3.5">
+                                <span className="text-3xl">⭐</span>
                                 <div>
-                                  <h4 className="font-heading font-extrabold text-sm tracking-wide">
+                                  <h4 className="font-display font-extrabold text-sm tracking-wide text-white">
                                     Kamu Maju Sparring Minggu Ini!
                                   </h4>
-                                  <p className="font-body text-xs text-amber-100 opacity-90 mt-0.5">
+                                  <p className="font-body text-xs text-white/90 mt-0.5 leading-relaxed">
                                     Kamu terpilih sebagai perwakilan utama untuk membawakan role <strong>{info.role}</strong> dari tim <strong>{info.team_name}</strong> di sesi sparring. Persiapkan argumen terbaikmu!
                                   </p>
                                 </div>
@@ -421,7 +469,7 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
                         );
                       })()
                     ) : (
-                      <div className="p-4 rounded-2xl bg-yellow-50 border border-yellow-200 text-yellow-800 text-xs font-body">
+                      <div className="p-4 rounded-2xl bg-[#FFFBEB] border-2 border-[#18181B] text-[#92400E] text-xs font-body font-semibold">
                         Tim kamu belum mendapatkan role assignment untuk sesi ini, atau kamu belum terdaftar dalam tim.
                       </div>
                     )}
@@ -429,18 +477,18 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
 
                   {/* Teammates & Co-Role Teams Section */}
                   {activeSessionData.teamRoleInfo && (
-                    <div className="p-6 bg-white space-y-4">
+                    <div className="p-6 bg-[#FFFDF9] space-y-5">
                       {/* My Team Members */}
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-xs font-heading font-semibold text-fg-primary">
-                          <svg className="w-4 h-4 text-brand-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <div className="space-y-2.5">
+                        <div className="flex items-center gap-2 text-xs font-display font-bold text-[#18181B]">
+                          <svg className="w-4 h-4 text-[#FF5E36]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                           </svg>
                           <span>Anggota {activeSessionData.teamRoleInfo.team_name} ({activeSessionData.teamRoleInfo.role})</span>
                         </div>
 
-                        <p className="font-body text-xs text-fg-muted bg-bg-surface p-3 rounded-xl border border-border-main">
-                          💡 <strong>Instruksi Sistem:</strong> Seluruh anggota tim di-assign ke role <em>{activeSessionData.teamRoleInfo.role}</em>. Berdiskusilah bersama untuk mempersiapkan materi perdebatan.
+                        <p className="font-body text-xs text-[#4B5563] bg-[#FAF8F5] p-3.5 rounded-2xl border-2 border-[#18181B]/10">
+                          💡 <strong>Instruksi Tim:</strong> Seluruh anggota tim berada di role <em>{activeSessionData.teamRoleInfo.role}</em>. Berdiskusilah bersama untuk menyusun argumen dan case building.
                         </p>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -450,26 +498,26 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
                             return (
                               <div
                                 key={tm.member_id}
-                                className={`p-3 rounded-2xl border flex items-center justify-between gap-3 ${
+                                className={`p-3.5 rounded-2xl border-2 border-[#18181B] flex items-center justify-between gap-3 shadow-[2px_2px_0px_#18181B] ${
                                   isSelf
-                                    ? 'bg-brand-primary-light/40 border-brand-primary/30'
-                                    : 'bg-bg-surface border-border-main'
+                                    ? 'bg-[#FFF2EE]'
+                                    : 'bg-[#FAF8F5]'
                                 }`}
                               >
                                 <div className="flex items-center gap-2.5 overflow-hidden">
-                                  <div className="w-8 h-8 rounded-full bg-brand-secondary-light flex items-center justify-center text-brand-secondary font-heading font-bold text-xs flex-shrink-0">
+                                  <div className="w-8 h-8 rounded-full bg-[#18181B] text-white flex items-center justify-center font-display font-extrabold text-xs flex-shrink-0">
                                     {tm.full_name.charAt(0).toUpperCase()}
                                   </div>
                                   <div className="truncate">
-                                    <span className="font-heading font-semibold text-xs text-fg-primary block truncate">
-                                      {tm.full_name} {isSelf && <span className="text-brand-primary font-bold">(Kamu)</span>}
+                                    <span className="font-display font-bold text-xs text-[#18181B] block truncate">
+                                      {tm.full_name} {isSelf && <span className="text-[#FF5E36] font-bold">(Kamu)</span>}
                                     </span>
                                   </div>
                                 </div>
 
                                 {isRep && (
-                                  <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-heading font-bold flex items-center gap-1 shrink-0">
-                                    ⭐ Representative
+                                  <span className="px-2.5 py-0.5 rounded-full bg-[#FF5E36] border border-[#18181B] text-white text-[10px] font-display font-bold flex items-center gap-1 shrink-0 shadow-[1px_1px_0px_#18181B]">
+                                    ⭐ Rep
                                   </span>
                                 )}
                               </div>
@@ -480,15 +528,15 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
 
                       {/* Other Teams in Same Role */}
                       {activeSessionData.teamRoleInfo.coRoleTeams.length > 0 && (
-                        <div className="pt-3 border-t border-border-main space-y-2">
-                          <span className="text-xs font-heading font-semibold text-fg-muted block">
+                        <div className="pt-3 border-t-2 border-[#18181B]/10 space-y-2">
+                          <span className="text-xs font-display font-bold text-[#4B5563] block">
                             Tim Lain yang Mendapat Role {activeSessionData.teamRoleInfo.role}:
                           </span>
                           <div className="flex flex-wrap gap-2">
                             {activeSessionData.teamRoleInfo.coRoleTeams.map((coTeam) => (
-                              <div key={coTeam.team_id} className="px-3 py-2 rounded-xl bg-bg-surface border border-border-main text-xs">
-                                <span className="font-heading font-bold text-fg-primary block">{coTeam.team_name}</span>
-                                <span className="font-body text-fg-muted text-[11px]">
+                              <div key={coTeam.team_id} className="px-3.5 py-2 rounded-xl bg-[#FAF8F5] border-2 border-[#18181B]/20 text-xs">
+                                <span className="font-display font-bold text-[#18181B] block">{coTeam.team_name}</span>
+                                <span className="font-body text-[#4B5563] text-[11px]">
                                   {coTeam.members.map((m) => m.full_name).join(', ') || 'Tidak ada anggota'}
                                 </span>
                               </div>
@@ -500,16 +548,14 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
                   )}
                 </div>
               ) : (
-                <div className="rounded-3xl border border-dashed border-border-hover bg-bg-surface p-8 text-center space-y-3">
-                  <div className="w-12 h-12 rounded-2xl bg-brand-primary-light flex items-center justify-center text-brand-primary mx-auto">
-                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
+                <div className="rounded-3xl border-2 border-dashed border-[#18181B]/30 bg-[#FFFDF9] p-8 text-center space-y-3">
+                  <div className="w-14 h-14 rounded-2xl bg-[#FFF2EE] border-2 border-[#18181B] flex items-center justify-center mx-auto shadow-[2px_2px_0px_#18181B]">
+                    <DebateMotifEmblem size={30} color="#2563EB" accentColor="#FF5E36" />
                   </div>
-                  <h3 className="font-heading font-bold text-base text-fg-primary">
+                  <h3 className="font-display font-bold text-base text-[#18181B]">
                     Belum Ada Sesi Mingguan Aktif
                   </h3>
-                  <p className="font-body text-xs text-fg-muted max-w-md mx-auto leading-relaxed">
+                  <p className="font-body text-xs text-[#4B5563] max-w-md mx-auto leading-relaxed">
                     Admin belum mempublikasikan jadwal rotasi peran Home League untuk minggu ini. Silakan cek kembali dalam waktu dekat.
                   </p>
                 </div>
@@ -519,10 +565,13 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
             {/* ─── SECTION 2: Quiz & Aktivitas (Announcements) ─── */}
             <section className="space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-heading text-xl font-bold text-fg-primary flex items-center gap-2">
-                  <span>🧩</span> Quiz & Aktivitas
-                </h2>
-                <span className="text-xs font-body text-fg-muted">Fase 5 Ready</span>
+                <div className="flex items-center gap-2">
+                  <SmallSparkle size={14} color="#FF5E36" />
+                  <h2 className="font-display text-xl font-extrabold text-[#18181B]">
+                    Quiz &amp; Aktivitas
+                  </h2>
+                </div>
+                <span className="text-xs font-display font-bold text-[#4B5563]">Pengumuman</span>
               </div>
 
               {announcements.length > 0 ? (
@@ -533,30 +582,30 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
                       href={ann.link_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group p-5 rounded-3xl border border-border-main bg-white hover:border-brand-primary/40 hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+                      className="group p-5 rounded-3xl border-2 border-[#18181B] bg-[#FFFDF9] shadow-[3px_3px_0px_#18181B] hover:shadow-[5px_5px_0px_#FF5E36] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
                     >
                       <div className="space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="w-8 h-8 rounded-xl bg-brand-secondary-light flex items-center justify-center text-brand-secondary">
+                          <span className="w-9 h-9 rounded-xl bg-[#FFF2EE] border-2 border-[#18181B] flex items-center justify-center text-[#FF5E36] shadow-[1px_1px_0px_#18181B]">
                             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                               <path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                             </svg>
                           </span>
-                          <svg className="w-4 h-4 text-fg-muted group-hover:text-brand-primary transition-colors duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <svg className="w-4 h-4 text-[#4B5563] group-hover:text-[#FF5E36] transition-colors duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                           </svg>
                         </div>
-                        <h3 className="font-heading font-bold text-base text-fg-primary group-hover:text-brand-primary transition-colors duration-200">
+                        <h3 className="font-display font-bold text-base text-[#18181B] group-hover:text-[#FF5E36] transition-colors duration-200">
                           {ann.title}
                         </h3>
                         {ann.description && (
-                          <p className="font-body text-xs text-fg-secondary leading-relaxed line-clamp-3">
+                          <p className="font-body text-xs text-[#4B5563] leading-relaxed line-clamp-3">
                             {ann.description}
                           </p>
                         )}
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-border-main flex items-center justify-between text-xs font-heading font-semibold text-brand-primary">
+                      <div className="mt-4 pt-3 border-t-2 border-[#18181B]/10 flex items-center justify-between text-xs font-display font-bold text-[#FF5E36]">
                         <span>Buka Link Aktivitas</span>
                         <span>→</span>
                       </div>
@@ -564,16 +613,16 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
                   ))}
                 </div>
               ) : (
-                <div className="rounded-3xl border border-dashed border-border-hover bg-bg-surface p-6 flex flex-col items-center justify-center text-center gap-2">
-                  <div className="w-10 h-10 rounded-xl bg-brand-secondary-light flex items-center justify-center text-brand-secondary">
+                <div className="rounded-3xl border-2 border-dashed border-[#18181B]/30 bg-[#FFFDF9] p-6 flex flex-col items-center justify-center text-center gap-2">
+                  <div className="w-10 h-10 rounded-xl bg-[#FFF2EE] border-2 border-[#18181B] flex items-center justify-center text-[#FF5E36]">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                   </div>
-                  <h3 className="font-heading font-bold text-sm text-fg-primary">
+                  <h3 className="font-display font-bold text-sm text-[#18181B]">
                     Belum Ada Quiz atau Aktivitas Aktif
                   </h3>
-                  <p className="font-body text-xs text-fg-muted max-w-sm">
+                  <p className="font-body text-xs text-[#4B5563] max-w-sm">
                     Link quiz atau pengumuman aktivitas dari admin akan muncul di section ini.
                   </p>
                 </div>
@@ -583,30 +632,34 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
 
           {/* ─── Right Column (1 Col on lg): History & Profile ─── */}
           <div className="space-y-8">
-            {/* Profile Info Card */}
-            <div className="rounded-3xl border border-border-main bg-white p-6 shadow-sm space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-brand-secondary-light flex items-center justify-center text-brand-secondary font-heading font-extrabold text-lg shrink-0">
+            {/* Profile Info Card — Polaroid style with Washi Tape */}
+            <div className="relative rounded-3xl border-2 border-[#18181B] bg-white p-6 shadow-[4px_4px_0px_#18181B] space-y-4">
+              <WashiTape width={52} className="absolute -top-3 left-1/2 -translate-x-1/2" />
+
+              <div className="flex items-center gap-3 pt-2">
+                <div className="w-14 h-14 rounded-2xl bg-[#FFF2EE] border-2 border-[#18181B] flex items-center justify-center text-[#FF5E36] font-display font-extrabold text-xl shrink-0 shadow-[2px_2px_0px_#18181B]">
                   {targetMemberProfile.full_name.charAt(0).toUpperCase()}
                 </div>
                 <div className="overflow-hidden">
-                  <h3 className="font-heading font-bold text-base text-fg-primary truncate">
+                  <h3 className="font-display font-bold text-base text-[#18181B] truncate">
                     {targetMemberProfile.full_name}
                   </h3>
-                  <p className="font-body text-xs text-fg-muted truncate">{targetMemberProfile.email}</p>
+                  <p className="font-body text-xs text-[#4B5563] truncate">{targetMemberProfile.email}</p>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-border-main space-y-2 text-xs font-body">
+              <div className="pt-2 border-t-2 border-[#18181B]/10 space-y-2 text-xs font-body">
                 <div className="flex justify-between items-center">
-                  <span className="text-fg-muted">Role Pengguna</span>
-                  <span className={`font-heading font-semibold px-2 py-0.5 rounded-full text-[11px] capitalize ${
-                    targetMemberProfile.role === 'admin'
-                      ? 'bg-brand-primary-light text-brand-primary border border-brand-primary/20'
-                      : targetMemberProfile.role === 'team_leader'
-                      ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                      : 'bg-brand-secondary-light text-brand-secondary'
-                  }`}>
+                  <span className="text-[#4B5563] font-medium">Role Akun</span>
+                  <span
+                    className={`font-display font-bold px-3 py-1 rounded-full text-[11px] capitalize border-2 border-[#18181B] shadow-[1px_1px_0px_#18181B] ${
+                      targetMemberProfile.role === 'admin'
+                        ? 'bg-[#18181B] text-white'
+                        : targetMemberProfile.role === 'team_leader'
+                        ? 'bg-[#FF5E36] text-white'
+                        : 'bg-[#F0FDFA] text-[#0D9488]'
+                    }`}
+                  >
                     {targetMemberProfile.role === 'team_leader' ? 'Team Leader' : targetMemberProfile.role}
                   </span>
                 </div>
@@ -616,7 +669,7 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
                 <form action={logoutMember} className="pt-2">
                   <button
                     type="submit"
-                    className="w-full py-2 rounded-xl border border-border-main text-fg-muted hover:text-fg-primary hover:border-border-hover font-heading font-medium text-xs transition-all duration-200"
+                    className="w-full py-2.5 rounded-full border-2 border-[#18181B] text-[#18181B] hover:bg-[#18181B] hover:text-white font-display font-bold text-xs transition-all duration-200 shadow-[2px_2px_0px_#18181B] hover:shadow-none hover:translate-x-[1px] hover:translate-y-[1px]"
                   >
                     Logout
                   </button>
@@ -625,12 +678,15 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
             </div>
 
             {/* ─── SECTION 3: Riwayat Peran (Role History) ─── */}
-            <section className="rounded-3xl border border-border-main bg-white p-6 shadow-sm space-y-4">
+            <section className="rounded-3xl border-2 border-[#18181B] bg-[#FFFDF9] p-6 shadow-[4px_4px_0px_#18181B] space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-heading font-bold text-base text-fg-primary flex items-center gap-2">
-                  <span>📜</span> Riwayat Peran
-                </h3>
-                <span className="text-[11px] font-heading text-fg-muted">Histori</span>
+                <div className="flex items-center gap-2">
+                  <SmallSparkle size={14} color="#FF5E36" />
+                  <h3 className="font-display font-bold text-base text-[#18181B]">
+                    Riwayat Peran
+                  </h3>
+                </div>
+                <span className="text-[11px] font-display font-bold text-[#4B5563]">Histori</span>
               </div>
 
               {historyAssignments.length > 0 ? (
@@ -640,24 +696,24 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
                     return (
                       <div
                         key={h.id}
-                        className="p-3.5 rounded-2xl bg-bg-surface border border-border-main flex items-center justify-between gap-3 text-xs"
+                        className="p-3.5 rounded-2xl bg-[#FAF8F5] border-2 border-[#18181B]/20 flex items-center justify-between gap-3 text-xs shadow-[1px_1px_0px_#18181B]"
                       >
                         <div className="space-y-1 overflow-hidden">
                           <div className="flex items-center gap-2">
-                            <span className={`font-heading font-extrabold text-sm px-2 py-0.5 rounded-md ${cfg.bg} ${cfg.text} border border-current`}>
+                            <span className={`font-display font-extrabold text-xs px-2 py-0.5 rounded-md border-2 border-[#18181B] ${cfg.bg} ${cfg.text}`}>
                               {h.role}
                             </span>
-                            <span className="font-heading font-semibold text-fg-primary truncate">
+                            <span className="font-display font-bold text-[#18181B] truncate">
                               {cfg.name}
                             </span>
                           </div>
-                          <p className="font-body text-[11px] text-fg-muted truncate">
+                          <p className="font-body text-[11px] text-[#4B5563] truncate">
                             {formatDate(h.session_date)} • {h.session_type === 'sparring' ? 'Sparring' : 'Non-Sparring'}
                           </p>
                         </div>
 
                         {h.is_representative && (
-                          <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-heading font-bold shrink-0">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#FF5E36] border border-[#18181B] text-white text-[10px] font-display font-bold shrink-0 shadow-[1px_1px_0px_#18181B]">
                             ⭐ Rep
                           </span>
                         )}
@@ -666,8 +722,8 @@ export default function DashboardMemberView({ data }: DashboardMemberViewProps) 
                   })}
                 </div>
               ) : (
-                <div className="p-4 rounded-2xl bg-bg-surface border border-dashed border-border-main text-center">
-                  <p className="font-body text-xs text-fg-muted">
+                <div className="p-4 rounded-2xl bg-[#FAF8F5] border-2 border-dashed border-[#18181B]/20 text-center">
+                  <p className="font-body text-xs text-[#4B5563]">
                     Belum ada histori rotasi peran di minggu-minggu sebelumnya.
                   </p>
                 </div>
