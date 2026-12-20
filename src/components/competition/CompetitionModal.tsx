@@ -30,6 +30,7 @@ const EMPTY_FORM = {
   reg_deadline: '',
   category: 'BP Debate',
   status: 'upcoming' as CompetitionStatus,
+  poster_url: '',
 };
 
 function InputField({
@@ -79,6 +80,7 @@ export default function CompetitionModal({ isOpen, onClose, editData }: Competit
         reg_deadline: editData.reg_deadline ?? '',
         category: editData.category,
         status: editData.status,
+        poster_url: editData.poster_url ?? '',
       });
     } else {
       setForm(EMPTY_FORM);
@@ -106,6 +108,11 @@ export default function CompetitionModal({ isOpen, onClose, editData }: Competit
       reg_deadline: form.reg_deadline || null,
       category: form.category,
       status: form.status,
+      // Only send poster_url when it's used, so saving still works before the
+      // poster_url column migration (scripts/migration-fase7-poster-url.sql) is run.
+      ...(form.poster_url || editData?.poster_url
+        ? { poster_url: form.poster_url.trim() || null }
+        : {}),
     };
 
     startTransition(async () => {
@@ -150,6 +157,12 @@ export default function CompetitionModal({ isOpen, onClose, editData }: Competit
           <InputField label="Link Pendaftaran" id="comp-reg-link" value={form.reg_link} onChange={field('reg_link')} placeholder="https://..." />
           <InputField label="Mulai Registrasi" id="comp-reg-open" type="date" value={form.reg_open_date} onChange={field('reg_open_date')} />
           <InputField label="Deadline Pendaftaran" id="comp-reg-deadline" type="date" value={form.reg_deadline} onChange={field('reg_deadline')} />
+          <div className="sm:col-span-2 space-y-1.5">
+            <InputField label="Poster (link gambar)" id="comp-poster" value={form.poster_url} onChange={field('poster_url')} placeholder="/posters/nama-event.jpg atau https://…" />
+            <p className="font-body text-xs text-[#9CA3AF]">
+              Pakai file JPG/PNG (bukan PDF). Taruh di folder <code>public/posters/</code> lalu isi <code>/posters/nama-file.jpg</code>, atau tempel link gambar langsung.
+            </p>
+          </div>
         </div>
 
         {/* Description */}

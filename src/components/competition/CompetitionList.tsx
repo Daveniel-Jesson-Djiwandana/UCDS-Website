@@ -30,7 +30,7 @@ export default function CompetitionList({ competitions, initialAdminEmail }: Com
   const [filter, setFilter] = useState<CompetitionStatus | 'all'>('all');
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
-  // Default view mode is 'calendar' as per Phase 6 requirements
+  // Calendar stays the default view (Fase 6 requirement)
   const [viewMode, setViewMode] = useState<'calendar' | 'list'>('calendar');
 
   const isAdmin = !!adminEmail;
@@ -59,7 +59,7 @@ export default function CompetitionList({ competitions, initialAdminEmail }: Com
     <>
       {/* ─── Admin Banner ─── */}
       {isAdmin && (
-        <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-5 py-4 rounded-3xl bg-[#F0FDFA] border-2 border-[#99F6E4]">
+        <div className="mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-5 py-4 rounded-3xl bg-[#F0FDFA] border-2 border-[#0D9488]">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-xl bg-[#0D9488] flex items-center justify-center">
               <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -92,57 +92,60 @@ export default function CompetitionList({ competitions, initialAdminEmail }: Com
         </div>
       )}
 
-      {/* ─── Control Bar: View Switcher & Filters ─── */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8">
-
-        {/* View Mode Switcher */}
-        <div className="inline-flex p-1 rounded-2xl bg-[#FFFDF9] border-2 border-[#E5E0D8] self-start">
-          <button
-            onClick={() => setViewMode('calendar')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl font-display font-bold text-xs transition-all duration-200 ${
-              viewMode === 'calendar'
-                ? 'bg-[#18181B] text-white shadow-sm'
-                : 'text-[#4B5563] hover:text-[#18181B]'
-            }`}
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            <span>Kalender Visual</span>
-          </button>
-          <button
-            onClick={() => setViewMode('list')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl font-display font-bold text-xs transition-all duration-200 ${
-              viewMode === 'list'
-                ? 'bg-[#18181B] text-white shadow-sm'
-                : 'text-[#4B5563] hover:text-[#18181B]'
-            }`}
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
-            </svg>
-            <span>Tampilan List</span>
-          </button>
+      {/* ─── Section heading + controls ─── */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
+        <div>
+          <div className="flex items-center gap-2 mb-2">
+            <SmallSparkle size={14} color="#2563EB" />
+            <span className="font-display font-bold text-[11px] uppercase tracking-[0.18em] text-[#4B5563]">
+              Jadwal lengkap
+            </span>
+          </div>
+          <h2 className="font-display font-extrabold text-3xl tracking-tight text-[#18181B]">
+            Semua{' '}
+            <span className="font-handwritten text-4xl text-[#2563EB]">event</span>
+          </h2>
         </div>
 
-        {/* Status Filters */}
-        <div className="flex items-center gap-2 flex-wrap">
-          {FILTER_OPTIONS.map((opt) => (
-            <button
-              key={opt.value}
-              onClick={() => setFilter(opt.value)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-display font-bold transition-all duration-200 border-2 ${
-                filter === opt.value
-                  ? 'bg-[#18181B] text-white border-[#18181B]'
-                  : 'bg-[#FFFDF9] text-[#4B5563] border-[#E5E0D8] hover:border-[#18181B]/30 hover:text-[#18181B]'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
-          <span className="font-body text-xs text-[#9CA3AF] ml-1">
-            ({filtered.length} event)
-          </span>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          {/* Filters */}
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {FILTER_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                onClick={() => setFilter(opt.value)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-display font-bold transition-all duration-200 border-2 ${
+                  filter === opt.value
+                    ? 'bg-[#18181B] text-white border-[#18181B]'
+                    : 'bg-[#FFFDF9] text-[#4B5563] border-[#E5E0D8] hover:border-[#18181B] hover:text-[#18181B]'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          {/* View switcher */}
+          <div className="inline-flex p-1 rounded-full bg-[#FFFDF9] border-2 border-[#18181B] self-start">
+            {([
+              { v: 'calendar', label: 'Kalender', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
+              { v: 'list', label: 'Daftar', icon: 'M4 6h16M4 12h16M4 18h10' },
+            ] as const).map((o) => (
+              <button
+                key={o.v}
+                onClick={() => setViewMode(o.v)}
+                aria-pressed={viewMode === o.v}
+                className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full font-display font-bold text-xs transition-all duration-200 ${
+                  viewMode === o.v ? 'bg-[#FF5E36] text-white' : 'text-[#4B5563] hover:text-[#18181B]'
+                }`}
+              >
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d={o.icon} />
+                </svg>
+                {o.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -150,7 +153,7 @@ export default function CompetitionList({ competitions, initialAdminEmail }: Com
       {viewMode === 'calendar' ? (
         <CompetitionCalendar competitions={filtered} />
       ) : filtered.length === 0 ? (
-        <div className="text-center py-20 bg-[#FFFDF9] rounded-3xl border-2 border-dashed border-[#E5E0D8]">
+        <div className="text-center py-20 bg-[#FFFDF9] rounded-3xl border-2 border-dashed border-[#D6CFC4]">
           <div className="w-16 h-16 rounded-2xl bg-[#F4EFE6] border-2 border-[#E5E0D8] flex items-center justify-center mx-auto mb-4">
             <DebateMotifEmblem size={32} color="#2563EB" accentColor="#FF5E36" className="opacity-40" />
           </div>
@@ -160,15 +163,22 @@ export default function CompetitionList({ competitions, initialAdminEmail }: Com
               ? isAdmin
                 ? 'Klik "Tambah Event" untuk menambahkan kompetisi pertama.'
                 : 'Belum ada kompetisi yang terdaftar saat ini.'
-              : `Tidak ada event dengan status "${filter}".`}
+              : `Tidak ada event dengan status "${FILTER_OPTIONS.find((f) => f.value === filter)?.label}".`}
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {filtered.map((c) => (
-            <CompetitionCard key={c.id} competition={c} isAdmin={isAdmin} onEdit={openEdit} />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+          {filtered.map((c, i) => (
+            <CompetitionCard key={c.id} competition={c} isAdmin={isAdmin} onEdit={openEdit} index={i} />
           ))}
         </div>
+      )}
+
+      {/* ─── Admin: event cards with edit/delete live in "Daftar" ─── */}
+      {isAdmin && viewMode === 'calendar' && competitions.length > 0 && (
+        <p className="mt-4 font-body text-xs text-[#0D9488]">
+          Mode admin: buka tampilan <button onClick={() => setViewMode('list')} className="underline font-bold">Daftar</button> untuk edit atau hapus event.
+        </p>
       )}
 
       {/* ─── Modals ─── */}

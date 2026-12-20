@@ -2,6 +2,9 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { fetchCompetitions, getAdminSession } from './actions';
 import CompetitionList from '@/components/competition/CompetitionList';
+import FeaturedEvent from '@/components/competition/FeaturedEvent';
+import { pickFeatured } from '@/lib/competition-utils';
+import type { Competition } from '@/lib/types';
 import { SmallSparkle, DebateMotifEmblem, HandwrittenUnderline } from '@/components/handdrawn/Doodles';
 
 export const metadata: Metadata = {
@@ -17,6 +20,8 @@ export default async function CompetitionPage() {
     fetchCompetitions(),
     getAdminSession(),
   ]);
+
+  const featured = pickFeatured(competitions as Competition[]);
 
   const activeCount = competitions.filter(
     (c) => c.status === 'upcoming' || c.status === 'ongoing'
@@ -84,27 +89,27 @@ export default async function CompetitionPage() {
                 </span>
               </h1>
               <p className="font-body text-lg text-[#4B5563] leading-relaxed max-w-xl">
-                Daftar event lomba debat yang diikuti atau diselenggarakan oleh UCDS.
-                Klik kartu event untuk detail lengkap dan link pendaftaran.
+                Lomba debat yang diselenggarakan atau diikuti UCDS — lengkap dengan
+                poster, jadwal registrasi, dan link pendaftaran.
               </p>
             </div>
 
             {/* Right — Stats */}
-            <div className="flex items-center gap-6 flex-shrink-0 bg-[#FFFDF9] border-2 border-[#E5E0D8] rounded-3xl px-6 py-4">
+            <div className="relative flex items-center gap-6 flex-shrink-0 self-start sm:self-auto bg-[#FEFCE8] border-2 border-[#18181B] rounded-2xl px-6 py-4 rotate-[2deg] shadow-[4px_4px_0_0_#18181B]">
               <div className="text-center">
                 <span className="font-display font-extrabold text-3xl text-[#FF5E36] block">
                   {activeCount}
                 </span>
                 <span className="font-body text-xs text-[#4B5563]">Event Aktif</span>
               </div>
-              <div className="w-px h-10 bg-[#E5E0D8]" />
+              <div className="w-px h-10 bg-[#18181B]/15" />
               <div className="text-center">
                 <span className="font-display font-extrabold text-3xl text-[#18181B] block">
                   {competitions.length}
                 </span>
                 <span className="font-body text-xs text-[#4B5563]">Total Event</span>
               </div>
-              <DebateMotifEmblem size={32} color="#2563EB" accentColor="#FF5E36" className="opacity-40" />
+              <DebateMotifEmblem size={32} color="#2563EB" accentColor="#FF5E36" className="opacity-70" />
             </div>
           </div>
         </div>
@@ -118,8 +123,9 @@ export default async function CompetitionPage() {
       </div>
 
       {/* ─── COMPETITION LIST ─── */}
-      <section className="bg-[#F4EFE6] flex-1 px-6 sm:px-8 py-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-[#F4EFE6] flex-1 px-6 sm:px-8 pt-10 pb-20">
+        <div className="max-w-7xl mx-auto space-y-16">
+          {featured && <FeaturedEvent competition={featured} />}
           <CompetitionList
             competitions={competitions}
             initialAdminEmail={adminUser?.email ?? null}

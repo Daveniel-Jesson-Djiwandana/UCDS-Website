@@ -39,3 +39,20 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI agent instructions & local agent folders (kept local, not committed)
+AGENTS.md
+CLAUDE.md
+PROJECT_CONTEXT.md
+PROJECT_CONTEXT.md
+GEMINI.md
+.claude/
+.gemini/
+.agent/
+.agents/
+.antigravity/
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.github/copilot-instructions.md

@@ -15,6 +15,8 @@ export interface Competition {
   reg_deadline: string | null;
   category: string;
   status: CompetitionStatus;
+  /** Poster image: full URL or a path in /public (e.g. /posters/nama-event.jpg). Optional. */
+  poster_url?: string | null;
   created_at: string;
   updated_at: string;
 }

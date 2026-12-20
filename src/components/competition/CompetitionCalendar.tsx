@@ -1,487 +1,385 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { Competition } from '@/lib/types';
+import {
+  addDays,
+  dateParts,
+  fmtShort,
+  MONTH_NAMES,
+  todayWIB,
+  ymd,
+} from '@/lib/competition-utils';
+import { SmallSparkle } from '@/components/handdrawn/Doodles';
 
 interface CompetitionCalendarProps {
   competitions: Competition[];
 }
 
-interface EventMilestone {
+const WEEKDAYS = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+const MAX_ROWS = 2; // event lanes shown per day cell
+
+type Milestone = {
+  date: string;
+  type: 'reg_open' | 'reg_deadline' | 'event_start';
   competition: Competition;
-  type: 'reg_open' | 'reg_deadline' | 'event_day';
+};
+
+const MILESTONE_STYLE: Record<Milestone['type'], { label: string; color: string; chip: string }> = {
+  reg_open:     { label: 'Registrasi dibuka', color: '#10B981', chip: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  reg_deadline: { label: 'Deadline registrasi', color: '#F59E0B', chip: 'bg-amber-50 text-amber-700 border-amber-200' },
+  event_start:  { label: 'Hari-H', color: '#FF5E36', chip: 'bg-[#FFF2EE] text-[#C2410C] border-[#FF5E36]/30' },
+};
+
+function monthKey(date: string) {
+  return date.slice(0, 7);
 }
 
-const WEEKDAYS = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
-
-const MONTH_NAMES = [
-  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
-];
-
 export default function CompetitionCalendar({ competitions }: CompetitionCalendarProps) {
-  // ─── 1. Determine Default Month/Year ───────────────────────────────────────
-  const defaultMonthYear = useMemo(() => {
-    const todayStr = new Date().toISOString().split('T')[0];
+  const today = todayWIB();
 
-    // Find all upcoming competitions based on earliest date (reg_open_date or date_start)
-    const upcoming = competitions
-      .map((c) => {
-        const earliestDate = c.reg_open_date || c.date_start;
-        return { competition: c, earliestDate };
+  // ─── Milestones (for the agenda + default month) ───────────────────────────
+  const milestones = useMemo<Milestone[]>(() => {
+    const list: Milestone[] = [];
+    for (const c of competitions) {
+      if (c.reg_open_date) list.push({ date: c.reg_open_date, type: 'reg_open', competition: c });
+      if (c.reg_deadline) list.push({ date: c.reg_deadline, type: 'reg_deadline', competition: c });
+      list.push({ date: c.date_start, type: 'event_start', competition: c });
+    }
+    return list.sort((a, b) => a.date.localeCompare(b.date));
+  }, [competitions]);
+
+  // Default: this month if something happens in it, otherwise the next month that has a milestone.
+  const defaultMonth = useMemo(() => {
+    const thisMonth = monthKey(today);
+    const coversThisMonth = competitions.some((c) => {
+      const from = monthKey(c.reg_open_date || c.date_start);
+      const to = monthKey(c.date_end || c.date_start);
+      return from <= thisMonth && thisMonth <= to;
+    });
+    const key = coversThisMonth
+      ? thisMonth
+      : milestones.find((m) => m.date >= today)?.date.slice(0, 7) ?? thisMonth;
+    const [y, m] = key.split('-').map(Number);
+    return { year: y, month: m - 1 };
+  }, [competitions, milestones, today]);
+
+  const [view, setView] = useState(defaultMonth);
+  const { year, month } = view;
+  const currentKey = `${year}-${String(month + 1).padStart(2, '0')}`;
+
+  function shift(delta: number) {
+    const d = new Date(Date.UTC(year, month + delta, 1));
+    setView({ year: d.getUTCFullYear(), month: d.getUTCMonth() });
+  }
+  function jumpTo(date: string) {
+    const [y, m] = date.split('-').map(Number);
+    setView({ year: y, month: m - 1 });
+  }
+
+  // ─── Grid days (always full weeks, timezone-safe) ──────────────────────────
+  const days = useMemo(() => {
+    const first = ymd(year, month, 1);
+    const firstWeekday = new Date(Date.UTC(year, month, 1)).getUTCDay();
+    const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+    const cells = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+    const start = addDays(first, -firstWeekday);
+    return Array.from({ length: cells }, (_, i) => {
+      const date = addDays(start, i);
+      return { date, inMonth: date.slice(0, 7) === currentKey, weekday: i % 7 };
+    });
+  }, [year, month, currentKey]);
+
+  // ─── Lanes: events that touch this grid get a fixed row so bars line up ────
+  const lanes = useMemo(() => {
+    const gridStart = days[0].date;
+    const gridEnd = days[days.length - 1].date;
+    return competitions
+      .filter((c) => {
+        const from = c.reg_open_date || c.date_start;
+        const to = c.date_end || c.date_start;
+        return from <= gridEnd && to >= gridStart;
       })
-      .filter((item) => item.earliestDate >= todayStr)
-      .sort((a, b) => a.earliestDate.localeCompare(b.earliestDate));
+      .sort((a, b) => (a.reg_open_date || a.date_start).localeCompare(b.reg_open_date || b.date_start));
+  }, [competitions, days]);
 
-    if (upcoming.length > 0) {
-      const targetDate = new Date(upcoming[0].earliestDate + 'T00:00:00');
-      return { month: targetDate.getMonth(), year: targetDate.getFullYear() };
-    }
-
-    // Fallback: If no upcoming event, search for any latest event or use current month
-    if (competitions.length > 0) {
-      const sortedAll = [...competitions].sort((a, b) =>
-        (a.reg_open_date || a.date_start).localeCompare(b.reg_open_date || b.date_start)
-      );
-      const targetDate = new Date((sortedAll[0].reg_open_date || sortedAll[0].date_start) + 'T00:00:00');
-      return { month: targetDate.getMonth(), year: targetDate.getFullYear() };
-    }
-
-    const now = new Date();
-    return { month: now.getMonth(), year: now.getFullYear() };
-  }, [competitions]);
-
-  const [currentMonth, setCurrentMonth] = useState(defaultMonthYear.month);
-  const [currentYear, setCurrentYear] = useState(defaultMonthYear.year);
-  const [selectedDateStr, setSelectedDateStr] = useState<string | null>(null);
-
-  // ─── 2. Month Navigation ───────────────────────────────────────────────────
-  function prevMonth() {
-    if (currentMonth === 0) {
-      setCurrentMonth(11);
-      setCurrentYear((y) => y - 1);
-    } else {
-      setCurrentMonth((m) => m - 1);
-    }
-    setSelectedDateStr(null);
-  }
-
-  function nextMonth() {
-    if (currentMonth === 11) {
-      setCurrentMonth(0);
-      setCurrentYear((y) => y + 1);
-    } else {
-      setCurrentMonth((m) => m + 1);
-    }
-    setSelectedDateStr(null);
-  }
-
-  function resetToDefault() {
-    setCurrentMonth(defaultMonthYear.month);
-    setCurrentYear(defaultMonthYear.year);
-    setSelectedDateStr(null);
-  }
-
-  // ─── 3. Build Calendar Days Matrix ─────────────────────────────────────────
-  const calendarDays = useMemo(() => {
-    const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay();
-    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-
-    const days: { dateStr: string; dayNum: number; isCurrentMonth: boolean }[] = [];
-
-    // Previous month padding
-    const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
-    for (let i = firstDayOfMonth - 1; i >= 0; i--) {
-      const dayNum = prevMonthDays - i;
-      const prevDate = new Date(currentYear, currentMonth - 1, dayNum);
-      const dateStr = prevDate.toISOString().split('T')[0];
-      days.push({ dateStr, dayNum, isCurrentMonth: false });
-    }
-
-    // Current month days
-    for (let d = 1; d <= daysInMonth; d++) {
-      const padD = String(d).padStart(2, '0');
-      const padM = String(currentMonth + 1).padStart(2, '0');
-      const dateStr = `${currentYear}-${padM}-${padD}`;
-      days.push({ dateStr, dayNum: d, isCurrentMonth: true });
-    }
-
-    // Next month padding to fill grid 35 or 42
-    const totalCells = days.length <= 35 ? 35 : 42;
-    const remaining = totalCells - days.length;
-    for (let d = 1; d <= remaining; d++) {
-      const padD = String(d).padStart(2, '0');
-      const nextM = currentMonth + 1 === 12 ? 1 : currentMonth + 2;
-      const nextY = currentMonth + 1 === 12 ? currentYear + 1 : currentYear;
-      const padM = String(nextM).padStart(2, '0');
-      const dateStr = `${nextY}-${padM}-${padD}`;
-      days.push({ dateStr, dayNum: d, isCurrentMonth: false });
-    }
-
-    return days;
-  }, [currentMonth, currentYear]);
-
-  // ─── 4. Map Dates to Events & Milestones ──────────────────────────────────
-  const dateEventsMap = useMemo(() => {
-    const map: Record<string, EventMilestone[]> = {};
-
-    competitions.forEach((c) => {
-      // 1. Reg Open Date
-      if (c.reg_open_date) {
-        if (!map[c.reg_open_date]) map[c.reg_open_date] = [];
-        map[c.reg_open_date].push({ competition: c, type: 'reg_open' });
-      }
-
-      // 2. Reg Deadline
-      if (c.reg_deadline) {
-        if (!map[c.reg_deadline]) map[c.reg_deadline] = [];
-        map[c.reg_deadline].push({ competition: c, type: 'reg_deadline' });
-      }
-
-      // 3. Event Days (date_start to date_end)
-      if (c.date_start) {
-        const start = new Date(c.date_start + 'T00:00:00');
-        const end = c.date_end ? new Date(c.date_end + 'T00:00:00') : start;
-
-        // Iterate through range (max 14 days safety limit)
-        const curr = new Date(start);
-        let count = 0;
-        while (curr <= end && count < 14) {
-          const dateStr = curr.toISOString().split('T')[0];
-          if (!map[dateStr]) map[dateStr] = [];
-          // Avoid duplicate milestone entry if already listed as reg_open/deadline
-          const exists = map[dateStr].some(
-            (m) => m.competition.id === c.id && m.type === 'event_day'
-          );
-          if (!exists) {
-            map[dateStr].push({ competition: c, type: 'event_day' });
-          }
-          curr.setDate(curr.getDate() + 1);
-          count++;
-        }
-      }
-    });
-
-    return map;
-  }, [competitions]);
-
-  // Total events in selected month
-  const monthEventCount = useMemo(() => {
-    const padM = String(currentMonth + 1).padStart(2, '0');
-    const prefix = `${currentYear}-${padM}`;
-
-    const uniqueCompIds = new Set<string>();
-    Object.keys(dateEventsMap).forEach((dateStr) => {
-      if (dateStr.startsWith(prefix)) {
-        dateEventsMap[dateStr].forEach((m) => uniqueCompIds.add(m.competition.id));
-      }
-    });
-    return uniqueCompIds.size;
-  }, [currentMonth, currentYear, dateEventsMap]);
-
-  // Selected date's events
-  const selectedDateEvents = selectedDateStr ? dateEventsMap[selectedDateStr] || [] : [];
-
-  const todayStr = new Date().toISOString().split('T')[0];
+  const monthMilestones = milestones.filter((m) => monthKey(m.date) === currentKey);
+  const nextMilestone = milestones.find((m) => monthKey(m.date) > currentKey);
+  const prevMilestone = [...milestones].reverse().find((m) => monthKey(m.date) < currentKey);
 
   return (
-    <div className="space-y-6">
-      {/* ─── Legend & View Info Bar ─── */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-4 rounded-2xl bg-[#FFFDF9] border-2 border-[#E5E0D8] text-xs font-body">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="font-display font-bold text-[#18181B]">Legenda Kalender:</span>
-          <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-            <span className="text-[#4B5563]">Mulai Registrasi</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-            <span className="text-[#4B5563]">Deadline Registrasi</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB]" />
-            <span className="text-[#4B5563]">Hari-H Event</span>
-          </div>
-        </div>
-
-        <button
-          onClick={resetToDefault}
-          className="text-[#2563EB] hover:underline font-display font-bold text-xs flex items-center gap-1"
-        >
-          <span>🎯 Ke Event Terdekat</span>
-        </button>
-      </div>
-
-      {/* ─── Calendar Main Card ─── */}
-      <div className="rounded-3xl border-2 border-[#E5E0D8] bg-[#FFFDF9] overflow-hidden shadow-[2px_4px_12px_-2px_rgba(24,24,27,0.06)]">
-        {/* Calendar Header: Controls & Month Year */}
-        <div className="flex items-center justify-between px-6 py-4 border-b-2 border-[#E5E0D8] bg-[#FAF8F5]">
-          <div className="flex items-center gap-3">
-            <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#18181B] tracking-tight">
-              {MONTH_NAMES[currentMonth]} {currentYear}
-            </h2>
-            {monthEventCount > 0 ? (
-              <span className="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E3A8A] font-display text-xs font-bold">
-                {monthEventCount} Event
-              </span>
-            ) : (
-              <span className="px-2.5 py-0.5 rounded-full bg-[#F4EFE6] border border-[#E5E0D8] text-[#9CA3AF] font-display text-xs">
-                Kosong
-              </span>
+    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] gap-6 items-start">
+      {/* ─── Calendar ─── */}
+      <div className="rounded-3xl border-2 border-[#18181B] bg-[#FFFDF9] shadow-[4px_4px_0_0_#18181B] overflow-hidden">
+        {/* Header */}
+        <div className="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b-2 border-[#18181B]">
+          <h2 className="flex items-baseline gap-2 font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#18181B]">
+            {MONTH_NAMES[month]}
+            <span className="font-handwritten font-bold text-3xl sm:text-4xl text-[#FF5E36]">{year}</span>
+          </h2>
+          <div className="flex items-center gap-2">
+            {currentKey !== monthKey(today) && (
+              <button
+                onClick={() => jumpTo(today)}
+                className="hidden sm:inline-flex px-3 py-1.5 rounded-full border-2 border-[#18181B]/15 hover:border-[#18181B] font-display font-bold text-xs text-[#4B5563] hover:text-[#18181B] transition-colors"
+              >
+                Hari ini
+              </button>
             )}
-          </div>
-
-          <div className="flex items-center gap-1.5">
             <button
-              onClick={prevMonth}
-              className="w-9 h-9 rounded-xl border-2 border-[#E5E0D8] hover:border-[#18181B] bg-white flex items-center justify-center text-[#18181B] font-display font-bold transition-all active:scale-95"
-              aria-label="Bulan Sebelumnya"
+              onClick={() => shift(-1)}
+              className="w-9 h-9 rounded-full border-2 border-[#18181B] bg-white hover:bg-[#18181B] hover:text-white flex items-center justify-center transition-colors active:scale-95"
+              aria-label="Bulan sebelumnya"
             >
-              ‹
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
             </button>
             <button
-              onClick={nextMonth}
-              className="w-9 h-9 rounded-xl border-2 border-[#E5E0D8] hover:border-[#18181B] bg-white flex items-center justify-center text-[#18181B] font-display font-bold transition-all active:scale-95"
-              aria-label="Bulan Berikutnya"
+              onClick={() => shift(1)}
+              className="w-9 h-9 rounded-full border-2 border-[#18181B] bg-white hover:bg-[#18181B] hover:text-white flex items-center justify-center transition-colors active:scale-95"
+              aria-label="Bulan berikutnya"
             >
-              ›
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
             </button>
           </div>
         </div>
 
-        {/* Calendar Weekday Names */}
-        <div className="grid grid-cols-7 border-b-2 border-[#E5E0D8] bg-[#F4EFE6] text-center font-display text-xs font-bold text-[#4B5563] py-2.5">
-          {WEEKDAYS.map((day) => (
-            <div key={day}>{day}</div>
+        {/* Weekdays */}
+        <div className="grid grid-cols-7 bg-[#F4EFE6] border-b border-[#E5E0D8]">
+          {WEEKDAYS.map((d, i) => (
+            <div
+              key={d}
+              className={`py-2 text-center font-display font-bold text-[11px] uppercase tracking-widest ${
+                i === 0 ? 'text-[#FF5E36]' : 'text-[#4B5563]'
+              }`}
+            >
+              {d}
+            </div>
           ))}
         </div>
 
-        {/* Calendar Days Grid */}
-        <div className="grid grid-cols-7 divide-x divide-y divide-[#E5E0D8] bg-[#E5E0D8]/30">
-          {calendarDays.map(({ dateStr, dayNum, isCurrentMonth }) => {
-            const milestones = dateEventsMap[dateStr] || [];
-            const hasEvents = milestones.length > 0;
-            const isToday = dateStr === todayStr;
-            const isSelected = dateStr === selectedDateStr;
-
-            const hasRegOpen = milestones.some((m) => m.type === 'reg_open');
-            const hasRegDeadline = milestones.some((m) => m.type === 'reg_deadline');
-            const hasEventDay = milestones.some((m) => m.type === 'event_day');
-
+        {/* Days */}
+        <div className="grid grid-cols-7">
+          {days.map(({ date, inMonth, weekday }) => {
+            const isToday = date === today;
+            const dayNum = Number(date.slice(8));
             return (
               <div
-                key={dateStr}
-                onClick={() => {
-                  if (hasEvents) {
-                    setSelectedDateStr(isSelected ? null : dateStr);
-                  }
-                }}
-                className={`min-h-[72px] sm:min-h-[96px] p-1.5 sm:p-2 bg-[#FFFDF9] transition-all flex flex-col justify-between ${
-                  !isCurrentMonth ? 'opacity-30 bg-[#F4EFE6]' : ''
-                } ${
-                  hasEvents
-                    ? 'cursor-pointer hover:bg-[#EFF6FF]/50'
-                    : ''
-                } ${
-                  isSelected
-                    ? 'ring-2 ring-[#2563EB] ring-inset bg-[#EFF6FF]/60'
-                    : ''
-                }`}
+                key={date}
+                className={`relative min-h-[64px] sm:min-h-[92px] border-b border-r border-[#E5E0D8] ${
+                  weekday === 6 ? 'border-r-0' : ''
+                } ${inMonth ? 'bg-[#FFFDF9]' : 'bg-[#FAF8F5]'}`}
               >
-                {/* Top: Day Number & Today Badge */}
-                <div className="flex items-center justify-between">
-                  <span
-                    className={`font-display text-xs sm:text-sm font-bold w-6 h-6 rounded-full flex items-center justify-center ${
-                      isToday
-                        ? 'bg-[#FF5E36] text-white'
-                        : isCurrentMonth
-                        ? 'text-[#18181B]'
-                        : 'text-[#9CA3AF]'
-                    }`}
-                  >
-                    {dayNum}
+                <span
+                  className={`absolute top-1.5 left-1.5 sm:top-2 sm:left-2 w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center font-display font-bold text-xs sm:text-sm ${
+                    isToday
+                      ? 'bg-[#18181B] text-white'
+                      : inMonth
+                      ? 'text-[#18181B]'
+                      : 'text-[#D6CFC4]'
+                  }`}
+                >
+                  {dayNum}
+                </span>
+                {isToday && (
+                  <span className="hidden sm:block absolute top-2 right-2 font-handwritten text-base leading-none text-[#1E3A8A]">
+                    hari ini
                   </span>
+                )}
 
-                  {hasEvents && (
-                    <span className="text-[10px] font-display font-bold px-1.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] sm:hidden">
-                      {milestones.length}
+                {/* Event lanes */}
+                <div className="absolute left-0 right-0 bottom-1.5 sm:bottom-2 flex flex-col gap-1">
+                  {lanes.slice(0, MAX_ROWS).map((c) => (
+                    <Lane key={c.id} competition={c} date={date} weekday={weekday} inMonth={inMonth} />
+                  ))}
+                  {lanes.length > MAX_ROWS && (
+                    <span className="hidden sm:block px-2 text-[10px] font-display font-bold text-[#9CA3AF]">
+                      +{lanes.length - MAX_ROWS} lagi
                     </span>
                   )}
-                </div>
-
-                {/* Bottom: Milestone Badges (Desktop & Tablet) */}
-                <div className="space-y-1 mt-1">
-                  {/* Dots indicator on small mobile */}
-                  <div className="flex items-center gap-1 sm:hidden">
-                    {hasRegOpen && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />}
-                    {hasRegDeadline && <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />}
-                    {hasEventDay && <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />}
-                  </div>
-
-                  {/* Desktop badges */}
-                  <div className="hidden sm:block space-y-1">
-                    {milestones.slice(0, 2).map((m, idx) => {
-                      const colorClass =
-                        m.type === 'reg_open'
-                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                          : m.type === 'reg_deadline'
-                          ? 'bg-amber-50 text-amber-700 border-amber-200'
-                          : 'bg-[#EFF6FF] text-[#1E3A8A] border-[#BFDBFE]';
-
-                      const label =
-                        m.type === 'reg_open'
-                          ? '🚀 Buka Reg'
-                          : m.type === 'reg_deadline'
-                          ? '⏰ Deadline'
-                          : '🏆 Hari-H';
-
-                      return (
-                        <div
-                          key={idx}
-                          className={`text-[10px] font-heading font-semibold px-1.5 py-0.5 rounded-md border truncate leading-tight ${colorClass}`}
-                          title={`${m.competition.title} (${label})`}
-                        >
-                          {label}: {m.competition.title}
-                        </div>
-                      );
-                    })}
-
-                    {milestones.length > 2 && (
-                      <div className="text-[9px] font-display text-[#9CA3AF] font-bold pl-1">
-                        +{milestones.length - 2} event lagi
-                      </div>
-                    )}
-                  </div>
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Empty Month Notice */}
-        {monthEventCount === 0 && (
-          <div className="p-8 text-center bg-[#FAF8F5] border-t-2 border-[#E5E0D8]">
-            <p className="font-display font-bold text-[#18181B] text-sm mb-1">
-              Tidak ada jadwal kompetisi atau registrasi di bulan {MONTH_NAMES[currentMonth]} {currentYear}
-            </p>
-            <p className="font-body text-xs text-[#4B5563] max-w-sm mx-auto mb-3">
-              Gunakan panah navigasi di atas atau klik tombol di bawah untuk melompat ke bulan event terdekat.
-            </p>
-            <button
-              onClick={resetToDefault}
-              className="px-4 py-2 rounded-full bg-[#18181B] text-white font-display font-bold text-xs hover:bg-[#FF5E36] transition-all duration-300"
-            >
-              Lihat Event Terdekat
-            </button>
-          </div>
-        )}
+        {/* Legend */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-5 sm:px-6 py-3 bg-[#FAF8F5] text-[11px] font-body text-[#4B5563]">
+          <span className="flex items-center gap-2">
+            <span className="w-6 h-1.5 rounded-full bg-emerald-300" /> Masa registrasi
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-500 ring-2 ring-white" /> Deadline
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="w-6 h-3 rounded bg-[#FF5E36]" /> Hari-H
+          </span>
+        </div>
       </div>
 
-      {/* ─── Selected Date Event Preview ─── */}
-      {selectedDateStr && (
-        <div className="rounded-3xl border-2 border-[#2563EB]/20 bg-[#FFFDF9] p-6 shadow-md space-y-4">
-          <div className="flex items-center justify-between border-b-2 border-[#E5E0D8] pb-3">
-            <h3 className="font-display font-bold text-[#18181B] text-base flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FF5E36] animate-pulse" />
-              Event pada{' '}
-              {new Date(selectedDateStr + 'T00:00:00').toLocaleDateString('id-ID', {
-                weekday: 'long',
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-              })}
-            </h3>
-            <button
-              onClick={() => setSelectedDateStr(null)}
-              className="text-[#9CA3AF] hover:text-[#18181B] font-display font-bold text-xs"
-            >
-              ✕ Tutup
-            </button>
-          </div>
+      {/* ─── Agenda ─── */}
+      <aside className="rounded-3xl border-2 border-[#18181B] bg-[#FFFDF9] p-5 sm:p-6 shadow-[4px_4px_0_0_#18181B] lg:sticky lg:top-24">
+        <div className="flex items-center gap-2 mb-1">
+          <SmallSparkle size={14} color="#FF5E36" />
+          <span className="font-display font-bold text-[11px] uppercase tracking-[0.18em] text-[#4B5563]">
+            Agenda bulan ini
+          </span>
+        </div>
+        <h3 className="font-display font-extrabold text-xl text-[#18181B] mb-4">
+          {MONTH_NAMES[month]} {year}
+        </h3>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {selectedDateEvents.map((m, idx) => {
-              const c = m.competition;
-              const typeLabel =
-                m.type === 'reg_open'
-                  ? '🚀 Pembukaan Registrasi'
-                  : m.type === 'reg_deadline'
-                  ? '⏰ Deadline Registrasi'
-                  : '🏆 Hari-H Pelaksanaan Event';
-
-              const typeBadgeColor =
-                m.type === 'reg_open'
-                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                  : m.type === 'reg_deadline'
-                  ? 'bg-amber-50 text-amber-700 border-amber-200'
-                  : 'bg-[#EFF6FF] text-[#1E3A8A] border-[#BFDBFE]';
-
-              return (
-                <div
-                  key={idx}
-                  className="rounded-2xl border-2 border-[#E5E0D8] bg-[#FAF8F5] p-4 flex flex-col justify-between gap-3 hover:border-[#18181B]/20 transition-all"
+        {monthMilestones.length === 0 ? (
+          <div className="rounded-2xl border-2 border-dashed border-[#E5E0D8] p-5 text-center">
+            <p className="font-handwritten text-2xl text-[#9CA3AF] leading-tight mb-1">bulan ini sepi…</p>
+            <p className="font-body text-xs text-[#4B5563] mb-4">
+              Belum ada jadwal registrasi atau lomba di bulan ini.
+            </p>
+            <div className="flex flex-col gap-2">
+              {nextMilestone && (
+                <button
+                  onClick={() => jumpTo(nextMilestone.date)}
+                  className="w-full px-4 py-2.5 rounded-full bg-[#18181B] hover:bg-[#FF5E36] text-white font-display font-bold text-xs transition-colors"
                 >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-display font-bold border ${typeBadgeColor}`}
-                      >
-                        {typeLabel}
-                      </span>
-                      <span className="text-[11px] font-display font-bold text-[#9CA3AF] uppercase">
-                        {c.category}
-                      </span>
-                    </div>
-
-                    <h4 className="font-display font-extrabold text-base text-[#18181B] leading-snug">
-                      {c.title}
-                    </h4>
-
-                    {c.subtitle && (
-                      <p className="font-body text-xs text-[#4B5563] italic">{c.subtitle}</p>
-                    )}
-
-                    <div className="font-body text-xs text-[#4B5563] space-y-1 pt-1">
-                      {c.location && (
-                        <div className="flex items-center gap-1.5">
-                          <span>📍 {c.location}</span>
-                        </div>
-                      )}
-                      <div className="flex items-center gap-1.5">
-                        <span>
-                          📅 Hari-H:{' '}
-                          {new Date(c.date_start + 'T00:00:00').toLocaleDateString('id-ID', {
-                            day: 'numeric',
-                            month: 'short',
-                            year: 'numeric',
-                          })}
-                          {c.date_end
-                            ? ` - ${new Date(c.date_end + 'T00:00:00').toLocaleDateString(
-                                'id-ID',
-                                { day: 'numeric', month: 'short', year: 'numeric' }
-                              )}`
-                            : ''}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <Link
-                    href={`/competition/${c.id}`}
-                    className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-full bg-[#18181B] text-white font-display font-bold text-xs hover:bg-[#FF5E36] transition-all duration-300 mt-1"
+                  Loncat ke {dateParts(nextMilestone.date).monthLong} {dateParts(nextMilestone.date).year} →
+                </button>
+              )}
+              {!nextMilestone && prevMilestone && (
+                <button
+                  onClick={() => jumpTo(prevMilestone.date)}
+                  className="w-full px-4 py-2.5 rounded-full border-2 border-[#18181B] text-[#18181B] hover:bg-[#18181B] hover:text-white font-display font-bold text-xs transition-colors"
+                >
+                  ← Lihat event sebelumnya
+                </button>
+              )}
+            </div>
+          </div>
+        ) : (
+          <ol className="relative space-y-3 before:absolute before:left-[27px] before:top-3 before:bottom-3 before:w-0.5 before:bg-[#E5E0D8]">
+            {monthMilestones.map((m) => {
+              const s = MILESTONE_STYLE[m.type];
+              const d = dateParts(m.date);
+              const past = m.date < today;
+              return (
+                <li key={`${m.competition.id}-${m.type}`} className={`relative flex gap-3 ${past ? 'opacity-50' : ''}`}>
+                  <div
+                    className="relative z-10 w-14 shrink-0 rounded-xl border-2 bg-white text-center py-1.5"
+                    style={{ borderColor: s.color }}
                   >
-                    <span>Lihat Detail Event</span>
-                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </Link>
-                </div>
+                    <span className="block font-display font-extrabold text-lg leading-none text-[#18181B]">{d.day}</span>
+                    <span className="block font-display font-bold text-[10px] uppercase tracking-wider" style={{ color: s.color }}>
+                      {d.month}
+                    </span>
+                  </div>
+                  <div className="min-w-0 pt-0.5">
+                    <span className={`inline-block px-2 py-0.5 rounded-full border text-[10px] font-display font-bold ${s.chip}`}>
+                      {s.label}
+                      {m.type === 'event_start' && m.competition.date_end && m.competition.date_end !== m.date
+                        ? ` · s.d. ${fmtShort(m.competition.date_end, false)}`
+                        : ''}
+                    </span>
+                    <Link
+                      href={`/competition/${m.competition.id}`}
+                      className="block mt-1 font-display font-bold text-sm leading-snug text-[#18181B] hover:text-[#FF5E36] transition-colors"
+                    >
+                      {m.competition.title}
+                    </Link>
+                  </div>
+                </li>
               );
             })}
-          </div>
-        </div>
-      )}
+          </ol>
+        )}
+
+        {monthMilestones.length > 0 && nextMilestone && (
+          <button
+            onClick={() => jumpTo(nextMilestone.date)}
+            className="mt-5 w-full px-4 py-2.5 rounded-full border-2 border-[#18181B]/15 hover:border-[#18181B] font-display font-bold text-xs text-[#4B5563] hover:text-[#18181B] transition-colors"
+          >
+            Agenda berikutnya: {fmtShort(nextMilestone.date)} →
+          </button>
+        )}
+      </aside>
     </div>
   );
+}
+
+// ─── One event's lane inside a day cell ─────────────────────────────────────
+function Lane({
+  competition: c,
+  date,
+  weekday,
+  inMonth,
+}: {
+  competition: Competition;
+  date: string;
+  weekday: number;
+  inMonth: boolean;
+}) {
+  const eventStart = c.date_start;
+  const eventEnd = c.date_end || c.date_start;
+  const regStart = c.reg_open_date;
+  const regEnd = c.reg_deadline || (regStart ? addDays(eventStart, -1) : null);
+
+  const isEvent = date >= eventStart && date <= eventEnd;
+  const isReg = !!regStart && !!regEnd && date >= regStart && date <= regEnd;
+  const fade = inMonth ? '' : 'opacity-40';
+
+  if (isEvent) {
+    const first = date === eventStart || weekday === 0;
+    const last = date === eventEnd || weekday === 6;
+    return (
+      <Link
+        href={`/competition/${c.id}`}
+        title={`${c.title} — Hari-H`}
+        className={`block h-4 sm:h-6 bg-[#FF5E36] hover:bg-[#E84B25] text-white transition-colors ${fade} ${
+          first ? 'ml-1 rounded-l-md' : ''
+        } ${last ? 'mr-1 rounded-r-md' : ''}`}
+      >
+        {first && (
+          <span className="hidden sm:block px-1.5 text-[10px] leading-6 font-display font-bold truncate">
+            🏆 {c.title}
+          </span>
+        )}
+      </Link>
+    );
+  }
+
+  if (isReg) {
+    const first = date === regStart || weekday === 0;
+    const last = date === regEnd || weekday === 6;
+    const isOpen = date === regStart;
+    const isDeadline = date === c.reg_deadline;
+    return (
+      <Link
+        href={`/competition/${c.id}`}
+        title={`${c.title} — masa registrasi`}
+        className={`relative flex items-center h-4 sm:h-6 ${fade}`}
+      >
+        <span
+          className={`absolute top-1/2 -translate-y-1/2 h-1.5 bg-emerald-300 left-0 right-0 ${
+            first ? 'left-1.5 rounded-l-full' : ''
+          } ${last ? 'right-1.5 rounded-r-full' : ''}`}
+        />
+        {isOpen && (
+          <span className="relative ml-1 hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-500 text-white text-[10px] font-display font-bold truncate max-w-[calc(100%-8px)]">
+            Buka regis
+          </span>
+        )}
+        {isOpen && <span className="relative sm:hidden ml-1 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />}
+        {isDeadline && (
+          <span className="relative ml-auto mr-1 hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md bg-amber-500 text-white text-[10px] font-display font-bold">
+            Deadline
+          </span>
+        )}
+        {isDeadline && <span className="relative sm:hidden ml-auto mr-1 w-2.5 h-2.5 rounded-full bg-amber-500 ring-2 ring-white" />}
+      </Link>
+    );
+  }
+
+  return <span className="block h-4 sm:h-6" aria-hidden="true" />;
 }
