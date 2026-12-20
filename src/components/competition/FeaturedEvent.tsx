@@ -20,7 +20,7 @@ export default function FeaturedEvent({ competition: c }: { competition: Competi
         </span>
       </div>
 
-      <div className="relative grid grid-cols-1 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 md:gap-12 items-start rounded-[2rem] border-2 border-[#18181B] bg-[#FFFDF9] p-6 sm:p-10 shadow-[6px_6px_0_0_#18181B]">
+      <div className="relative grid grid-cols-1 md:grid-cols-[auto_minmax(0,1fr)] gap-8 lg:gap-12 items-center rounded-[2rem] border-2 border-[#18181B] bg-[#FFFDF9] p-6 sm:p-8 shadow-[6px_6px_0_0_#18181B]">
         <SparkleDoodle
           size={44}
           color="#FACC15"
@@ -30,7 +30,7 @@ export default function FeaturedEvent({ competition: c }: { competition: Competi
         {/* Poster */}
         <Link
           href={`/competition/${c.id}`}
-          className="group block w-full max-w-[300px] mx-auto md:mx-0 md:mt-2"
+          className="group block w-full max-w-[280px] md:w-[260px] lg:w-[320px] md:max-w-none mx-auto md:mx-0 md:ml-2"
           aria-label={`Lihat detail ${c.title}`}
         >
           <PosterFrame
